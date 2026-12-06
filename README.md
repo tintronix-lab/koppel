@@ -18,7 +18,6 @@ Typsnittet ligger lokalt i stället för att hämtas från Google Fonts, så att
 
 ## Innan sidan delas
 
-- [ ] Fyll i platshållarna: `[ORG.NR]` och `[E-POST]`
 - [ ] Koppla kölistan till ett e-postverktyg (till exempel Brevo eller Mailchimp). I dag visar formuläret bara ett tack och sparar ingenting. Se `TODO` i skriptet längst ned i `index.html`.
 - [ ] Lägg till integritetspolicy och tillgänglighetsredogörelse (länkarna i sidfoten pekar på `#`)
 - [ ] Byt namnet Koppel om varumärkeskontrollen (PRV/EUIPO) visar att det är upptaget
