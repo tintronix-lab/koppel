@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tillgänglighetsredogörelse – Koppel</title>
+<meta name="description" content="Hur tillgänglig Koppels app och webbplats är, vilka brister vi känner till och hur du rapporterar en brist.">
+<meta name="theme-color" content="#2E6B4F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/figtree-latin-800-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#F3F5F1;color:#16211B;font-family:Figtree,system-ui,-apple-system,sans-serif;font-size:1.125rem;line-height:1.65}
+a{color:#2E6B4F;text-underline-offset:.2em}a:hover{color:#1F4F39}
+:focus-visible{outline:3px solid #16211B;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:1rem;top:-100px;padding:.7rem 1rem;border-radius:12px;background:#16211B;color:#FFFFFF;font-weight:700;text-decoration:none}
+.skip:focus{top:.75rem;color:#FFFFFF}
+header,main,footer{width:min(42rem,100% - 2rem);margin-inline:auto}
+header{padding:1.25rem 0}
+.brand{display:inline-flex;align-items:center;gap:.6rem;color:#16211B;text-decoration:none;font-weight:800;font-size:1.4rem}
+.brand img{width:2.25rem;height:2.25rem}
+h1{font-weight:800;font-size:clamp(2.2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .5rem}
+h2{font-weight:800;font-size:1.45rem;line-height:1.2;margin:2.25rem 0 .5rem}
+h3{font-weight:700;font-size:1.15rem;line-height:1.3;margin:1.5rem 0 .25rem}
+.updated{color:#4A5A50;margin:0 0 1.5rem}
+ul{padding-left:1.25rem}li{margin:.3rem 0}
+.status{background:#FFFFFF;border:1px solid #DCE3DA;border-left:6px solid #F2B544;border-radius:20px;padding:1rem 1.25rem}
+.status p{margin:0}
+.ph{padding:0 .25em;border-radius:4px;background:#FCEFD6;color:#6B4508;font-weight:700}
+footer{margin-top:3.5rem;padding:1.5rem 0 3rem;border-top:1px solid #DCE3DA;color:#4A5A50;font-size:1rem}
+footer p{margin:0 0 .5rem}
+footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+footer nav a{display:inline-block;padding:.25rem 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#innehall">Hoppa till innehållet</a>
+<header><a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36">Koppel</a></header>
+<main id="innehall" tabindex="-1">
+  <h1>Tillgänglighet för Koppel</h1>
+  <p class="updated">Redogörelsen uppdaterades 7 december 2026.</p>
+
+  <p>RazTech Innovations står bakom Koppel. Vi vill att så många som möjligt ska kunna använda appen och webbplatsen, oavsett ålder, kropp, språk eller vana vid mobilen. Här beskriver vi hur tillgängliga de är, vilka brister vi känner till och hur du kan rapportera brister till oss så att vi kan åtgärda dem.</p>
+  <p>Redogörelsen gäller Koppels app för iPhone och Android, webbappen och den här webbplatsen, tintronix-lab.github.io/koppel. Den följer strukturen i mallen från Myndigheten för digital förvaltning (DIGG).</p>
+
+  <h2>Hur tillgängliga är appen och webbplatsen?</h2>
+  <div class="status"><p>Koppel är <strong>delvis förenlig</strong> med WCAG 2.2 nivå AA. Automatiska tester och vår egen kontroll är gjorda. Den manuella granskningen med skärmläsarna VoiceOver och TalkBack är inte gjord än.</p></div>
+  <p>Det här är inbyggt från början:</p>
+  <ul>
+    <li>Stor text som standard, och tre textstorlekar att välja på i appen, ovanpå telefonens egen inställning. Texten bryts i stället för att klippas.</li>
+    <li>Knappar och andra tryckytor är minst 44 punkter stora.</li>
+    <li>Viktiga flöden tar högst tre steg: logga in, be om en promenad, betala och betygsätta.</li>
+    <li>Alla knappar, länkar och reglage på de viktigaste skärmarna har en text som skärmläsare kan läsa upp. Betyg läses upp som &rdquo;4,9 av 5 stjärnor, 48 omdömen&rdquo;.</li>
+    <li>Laddning, fel och promenadens status meddelas till skärmläsare medan de händer.</li>
+    <li>Färg används aldrig ensam för att visa något. Varningar har både ikon och text.</li>
+    <li>Appen finns på svenska och engelska.</li>
+  </ul>
+
+  <h2>Vad kan du göra om du inte kan använda delar av Koppel?</h2>
+  <p>Behöver du innehåll från webbplatsen eller appen i ett annat format, eller hjälp att komma igång, mejla oss på <a href="mailto:raztechsupport@icloud.com">raztechsupport@icloud.com</a>. Vi svarar inom <span class="ph">[SVARSTID]</span>.</p>
+
+  <h2>Rapportera brister i tillgängligheten</h2>
+  <p>Vi strävar hela tiden efter att göra Koppel mer tillgängligt. Om du upptäcker problem som inte står på den här sidan, eller om du tycker att vi inte uppfyller kraven, mejla <a href="mailto:raztechsupport@icloud.com?subject=Tillg%C3%A4nglighet%20i%20Koppel">raztechsupport@icloud.com</a>. Berätta gärna vilken skärm eller sida det gäller och vilken telefon, webbläsare eller hjälpmedel du använder.</p>
+
+  <h2>Tillsyn</h2>
+  <p>Är du inte nöjd med hur vi hanterar dina synpunkter kan du vända dig till Post- och telestyrelsen (PTS). PTS har tillsyn över e-handelstjänster enligt lagen (2023:254) om vissa produkters och tjänsters tillgänglighet. Läs mer på <a href="https://www.pts.se">pts.se</a>.</p>
+  <p>Myndigheten för digital förvaltning (DIGG) har tillsyn över lagen om tillgänglighet till digital offentlig service, som gäller myndigheter och andra offentliga aktörer. Där kan du anmäla brister hos en offentlig aktör. Läs mer på <a href="https://www.digg.se">digg.se</a>.</p>
+
+  <h2>Teknisk information om tillgängligheten</h2>
+  <p>Koppel är delvis förenlig med WCAG 2.2 nivå AA, på grund av de brister och ogranskade delar som beskrivs nedan.</p>
+
+  <h3>Innehåll som inte är tillgängligt</h3>
+  <p>I appen och webbappen:</p>
+  <ul>
+    <li>Appen är inte granskad med skärmläsarna VoiceOver och TalkBack. Det kan finnas brister i läsordning, rubriker och hur reglage läses upp (WCAG 1.3.1, 2.4.3 och 4.1.2).</li>
+    <li>Vi har inte kontrollerat varje skärm med telefonens största textstorlek tillsammans med appens &rdquo;Extra stor text&rdquo;. Text kan klippas eller överlappa på enstaka skärmar (WCAG 1.4.4 och 1.4.10).</li>
+    <li>Webbappen är inte granskad med tangentbord och switchstyrning: fokusordning, synligt fokus och att fokus inte fastnar (WCAG 2.1.1, 2.1.2, 2.4.3 och 2.4.7).</li>
+    <li>Vi har inte kontrollerat hur appen fungerar med inställningen för minskad rörelse eller när telefonen vrids (WCAG 1.3.4).</li>
+    <li>Etiketterna i flikraden längst ned har samma storlek oavsett appens textstorlek, som i telefonens egna appar. Telefonens textstorlek gäller fortfarande.</li>
+    <li>Kartorna i Promenader i området och under promenaden är inte kopplade än. Platserna visas som text i stället.</li>
+    <li>Appen är inte provad på Android än, bara på iPhone och på webben.</li>
+  </ul>
+  <p>På webbplatsen:</p>
+  <ul>
+    <li>Skärmbilderna från appen har korta alternativa texter som beskriver skärmen, men återger inte all text i bilden (WCAG 1.1.1).</li>
+    <li>Formuläret för att ställa sig i kö öppnar ditt e-postprogram. Har du inget e-postprogram kan du mejla adressen som står bredvid formuläret.</li>
+  </ul>
+
+  <h2>Hur vi har testat</h2>
+  <p>Vi har gjort en självskattning (intern testning). Automatiska tester körs vid varje ändring av appen: de kontrollerar att alla färgpar för text når kontrastkravet 4,5:1, att knappar och andra komponenter når 3:1, att reglagen på de viktigaste skärmarna har en tillgänglig text och att svenska och engelska har samma texter. Webbplatsen har vi kontrollerat för hand i 375 pixlars och datorbredd: kontrast, rubriker, etiketter, tangentbord och synligt fokus.</p>
+  <p>Det som återstår:</p>
+  <ol>
+    <li>VoiceOver och TalkBack genom de fyra viktigaste flödena, på svenska och engelska.</li>
+    <li>Telefonens textstorlek 200 % med appens &rdquo;Extra stor text&rdquo; på varje skärm.</li>
+    <li>Tangentbord och switchstyrning i webbappen.</li>
+    <li>Minskad rörelse och vriden skärm.</li>
+    <li>Test med minst fem personer över 70 år.</li>
+  </ol>
+  <p>Den senaste bedömningen gjordes 7 december 2026. Vi uppdaterar redogörelsen efter varje granskning.</p>
+</main>
+<footer>
+  <p>Koppel · RazTech Innovations · <a href="mailto:raztechsupport@icloud.com">raztechsupport@icloud.com</a></p>
+  <nav aria-label="Villkor och policyer">
+    <a href="integritet.html">Integritetspolicy</a>
+    <a href="villkor.html">Användarvillkor</a>
+    <a href="tillganglighet.html" aria-current="page">Tillgänglighetsredogörelse</a>
+  </nav>
+</footer>
+</body>
+</html>
