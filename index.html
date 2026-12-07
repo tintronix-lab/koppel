@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koppel – allt för din hund, och grannar som hjälper till</title>
-<meta name="description" content="Koppel samlar hela hundlivet i en app: promenader, hundvakter, hunddagis, veterinär och försäkring, med hundpasset som nav. Lanseras 2027 i Sverige.">
+<meta name="description" content="Koppel samlar hela hundlivet i en app: promenader med grannar och hundvakter till deras eget pris, hundpasset, hunddagis, veterinär och försäkring. Öppnar i hela Stockholm.">
 <meta property="og:title" content="Koppel – allt för din hund">
-<meta property="og:description" content="Promenadvänner och betygsatta hundvakter nära dig, till deras eget pris. Lanseras 2027 i Sverige.">
-<meta property="og:image" content="assets/screens/02-hem.png">
+<meta property="og:description" content="Promenadvänner och betygsatta hundvakter nära dig, till deras eget pris. Öppnar i hela Stockholm.">
+<meta property="og:image" content="https://tintronix-lab.github.io/koppel/assets/screens/02-hem.png">
+<meta property="og:url" content="https://tintronix-lab.github.io/koppel/">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <meta name="theme-color" content="#2E6B4F">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,8 +20,16 @@
 @font-face{font-family:'Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/figtree-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Figtree';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/figtree-latin-800-normal.woff2) format('woff2')}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0}
 a{color:#2E6B4F}a:hover{color:#1F4F39}
+:focus-visible{outline:3px solid #16211B;outline-offset:3px}
+.on-dark :focus-visible{outline-color:#F2B544}
+.skip{position:absolute;left:16px;top:-100px;z-index:20;padding:12px 18px;font-family:'Figtree',system-ui,sans-serif;font-size:16px;border-radius:12px;background:#16211B;color:#FFFFFF;font-weight:700;text-decoration:none}
+.skip:focus{top:12px;color:#FFFFFF}
+details summary{display:flex;justify-content:space-between;gap:16px;align-items:center}
+details summary::after{content:"+";flex-shrink:0;font-size:24px;font-weight:600;line-height:1;color:#2E6B4F}
+details[open] summary::after{content:"\2212"}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -31,11 +41,12 @@ details summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
+<a class="skip" href="#innehall">Hoppa till innehållet</a>
 <div style="background: #F3F5F1; font-family: 'Figtree', system-ui, sans-serif; color: #16211B; min-height: 100vh">
 
 <header style="position: sticky; top: 0; z-index: 10; background: rgba(243,245,241,0.94); border-bottom: 1px solid #DDE3DC">
 <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #16211B">
+<a href="#top" aria-label="Koppel, till början av sidan" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #16211B">
 <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 12px; background: #2E6B4F; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>
 <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Koppel</span></a>
 <nav class="navlinks" aria-label="Huvudmeny" style="display: flex; gap: 28px; font-size: 16px; font-weight: 600">
@@ -43,7 +54,7 @@ details summary::-webkit-details-marker{display:none}
 <a href="#hundvakter" style="color: #16211B; text-decoration: none">Hundvakter</a>
 <a href="#se-appen" style="color: #16211B; text-decoration: none">Se appen</a>
 <a href="#trygghet" style="color: #16211B; text-decoration: none">Trygghet</a>
-<a href="#medlemskap" style="color: #16211B; text-decoration: none">Medlemskap</a>
+<a href="#medlemskap" style="color: #16211B; text-decoration: none">Priser</a>
 <a href="#partner" style="color: #16211B; text-decoration: none">För företag</a>
 <a href="#om-oss" style="color: #16211B; text-decoration: none">Om oss</a>
 </nav>
@@ -51,18 +62,19 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </header>
 
+<main id="innehall" tabindex="-1">
 <section id="top" class="wrap hero" style="display: flex; align-items: center; gap: 48px; padding-top: 72px; padding-bottom: 72px">
 <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 24px">
-<span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #FCEFD6; color: #6B4508; font-size: 14px; font-weight: 700">Lanseras 2027 · Sverige först</span>
+<span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #FCEFD6; color: #6B4508; font-size: 14px; font-weight: 700">Öppnar i hela Stockholm</span>
 <h1 style="margin: 0; font-size: clamp(40px, 5.6vw, 68px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em">Allt för din hund. Och grannar som hjälper till.</h1>
-<p style="margin: 0; max-width: 560px; font-size: 20px; line-height: 1.55; color: #3D4A43">Promenader, hunddagis, veterinär och försäkring i en app, med hundpasset som håller ihop allt. Boka en granne som gärna går ut med hunden, eller en hundvakt som andra hundägare har betygsatt. De sätter sitt eget pris.</p>
+<p style="margin: 0; max-width: 560px; font-size: 20px; line-height: 1.55; color: #3D4A43">Boka en granne som gärna går ut med hunden, eller en hundvakt som andra hundägare har betygsatt. De sätter sitt eget pris, och du ser hela priset innan du bokar. Hundpasset håller ihop resten: hunddagis, veterinär och försäkring.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#ko" style="display: flex; align-items: center; height: 56px; padding: 0 28px; border-radius: 28px; background: #2E6B4F; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none">Ställ dig i kö</a>
 <a href="#sa-funkar-det" style="display: flex; align-items: center; height: 56px; padding: 0 28px; border-radius: 28px; background: #FFFFFF; border: 1px solid #C9D1C8; color: #16211B; font-size: 17px; font-weight: 600; text-decoration: none">Så funkar det</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; font-weight: 600; color: #3D4A43">
-<span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Verifiering med e-legitimation</span>
-<span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Försäkring under promenaden</span>
+<span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Logga in med Apple eller Google</span>
+<span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hela priset innan du bokar</span>
 <span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Byggd för alla åldrar</span>
 <span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>I mobilen och på webben</span>
 </div>
@@ -72,7 +84,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </section>
 
-<section style="background: #16211B; color: #FFFFFF">
+<section class="on-dark" style="background: #16211B; color: #FFFFFF">
 <div class="wrap grid3" style="padding-top: 48px; padding-bottom: 48px">
 <div><p style="margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -0.02em; color: #F2B544">1 151 242</p><p style="margin: 6px 0 0; font-size: 16px; color: #CFD8D2">registrerade hundar i Sverige 2024</p></div>
 <div><p style="margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -0.02em; color: #F2B544">109</p><p style="margin: 6px 0 0; font-size: 16px; color: #CFD8D2">hundar per 1 000 invånare</p></div>
@@ -107,17 +119,17 @@ details summary::-webkit-details-marker{display:none}
 <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #2E6B4F">SÅ FUNKAR DET</p>
 <h2 style="margin: 10px 0 36px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Tre roller, en trygg gemenskap</h2>
 <div class="grid3">
-<article style="background: #2E6B4F; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<article class="on-dark" style="background: #2E6B4F; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 700">För hundägare</h3>
-<ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.6; color: #E3EEE7"><li>Verifiera dig och skapa hundpass</li><li>Få förslag på promenadvänner som passar din hund</li><li>Träffas först, följ sedan promenaden live</li><li>Få bild och rapport när hunden är hemma</li></ol>
+<ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.6; color: #E3EEE7"><li>Logga in med Apple eller Google och skapa hundpass</li><li>Få förslag på promenadvänner som passar din hund</li><li>Träffas först, boka och följ promenaden live</li><li>Få bild och rapport, och lämna ett betyg</li></ol>
 </article>
 <article style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 700">För promenadvänner</h3>
-<ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.6; color: #3D4A43"><li>Berätta om din takt och vilka hundar du gillar</li><li>Se hundar nära dig som passar just dig</li><li>Tacka ja och träffa ägaren</li><li>Gå när det passar dig och få betalt för varje promenad.</li></ol>
+<ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.6; color: #3D4A43"><li>Berätta om din takt, vilka hundar du gillar och ditt pris</li><li>Se hundar nära dig som passar just dig</li><li>Tacka ja och träffa ägaren</li><li>Gå när det passar dig och få betalt för varje promenad</li></ol>
 </article>
 <article style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 700">För vårdnadshavare</h3>
-<ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.6; color: #3D4A43"><li>Ditt barn ansöker från 15 år</li><li>Du godkänner med BankID</li><li>Du ser alla meddelanden</li><li>Du får besked när promenaden startar och slutar</li></ol>
+<ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.6; color: #3D4A43"><li>Ditt barn (15–17 år) ber dig om ett godkännande</li><li>Du loggar in och godkänner i appen</li><li>Du ser alla meddelanden</li><li>Du får besked när promenaden startar och slutar</li></ol>
 </article>
 </div>
 </section>
@@ -144,13 +156,13 @@ details summary::-webkit-details-marker{display:none}
 <div style="display: flex; align-items: center; gap: 10px"><span style="display: flex; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B544" stroke="#C98A12" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B544" stroke="#C98A12" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B544" stroke="#C98A12" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B544" stroke="#C98A12" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B544" stroke="#C98A12" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span style="font-size: 16px; font-weight: 600; color: #3D4A43">Betyg från riktiga bokningar</span></div>
 <div class="grid2" style="gap: 24px">
 <div><h3 style="margin: 0 0 10px; font-size: 19px; font-weight: 700">För hundägare</h3><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: #2B3832"><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Jämför</strong> betyg, pris och avstånd</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Läs omdömen</strong> från andra hundägare</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Betygsätt</strong> 1–5 stjärnor efter uppdraget</span></li></ul></div>
-<div><h3 style="margin: 0 0 10px; font-size: 19px; font-weight: 700">För hundvakter</h3><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: #2B3832"><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Sätt egna priser</strong> för promenader och passning</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Bygg ditt rykte</strong> med snittbetyg och omdömen</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Försäkrad</strong> under varje uppdrag</span></li></ul></div>
+<div><h3 style="margin: 0 0 10px; font-size: 19px; font-weight: 700">För hundvakter</h3><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: #2B3832"><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Sätt egna priser</strong> för promenader och passning</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Bygg ditt rykte</strong> med snittbetyg och omdömen</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Få betalt</strong> efter varje uppdrag</span></li></ul></div>
 </div>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4E5B53">Bara hundägare som har bokat en hundvakt kan lämna betyg. Alla hundvakter är verifierade med e-legitimation.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4E5B53">Bara hundägare som har bokat och fått en promenad kan lämna betyg, ett per bokning. Betyg och sökordning går aldrig att köpa.</p>
 <a href="#ko" style="align-self: flex-start; display: flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 26px; background: #2E6B4F; color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none">Bli hundvakt i Koppel</a>
 </div>
 <div style="flex: 0 1 340px; display: flex; justify-content: center">
-<img src="assets/screens/13-hundvaktens-profil.png" alt="Hundvaktens profil i appen med snittbetyg 4,9 av 5, fördelning av betyg, priser och ett omdöme" style="width: 300px; max-width: 100%; height: auto; display: block; border-radius: 38px; box-shadow: 0 24px 60px rgba(22,33,27,0.18)">
+<img src="assets/screens/13-hundvaktens-profil.png" alt="Hundvaktens profil i appen: snittbetyg 4,9 av 5 från 48 omdömen, fördelning av betyg, egna priser och ett omdöme" style="width: 300px; max-width: 100%; height: auto; display: block; border-radius: 38px; box-shadow: 0 24px 60px rgba(22,33,27,0.18)">
 </div>
 </div>
 </section>
@@ -159,10 +171,10 @@ details summary::-webkit-details-marker{display:none}
 <div class="wrap">
 <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #2E6B4F">SE APPEN</p>
 <h2 style="margin: 10px 0 8px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Så ser Koppel ut</h2>
-<p style="margin: 0 0 28px; font-size: 18px; color: #3D4A43">Hundägarens, promenadvännens, hundvaktens, dagisets och vårdnadshavarens vy. Skrolla i sidled.</p>
+<p style="margin: 0 0 28px; font-size: 18px; color: #3D4A43">Hundägarens, promenadvännens, hundvaktens, dagisets och vårdnadshavarens vy. Skrolla i sidled. Bilderna kommer från vår prototyp: namn, betyg och priser är exempel.</p>
 </div>
 <div role="region" aria-label="Skärmbilder från appen" tabindex="0" style="display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(24px, calc(50vw - 576px)); padding: 8px max(24px, calc(50vw - 576px)) 32px max(24px, calc(50vw - 576px))">
-<figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/01-valkommen.png" alt="Skärmen Välkommen" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Välkommen</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Välj roll, textstorlek och språk</span></figcaption></figure>
+<figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/01-valkommen.png" alt="Skärmen Välkommen" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Välkommen</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Logga in med Apple eller Google</span></figcaption></figure>
 <figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/02-hem.png" alt="Skärmen Hem" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Hem</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Dagens promenad och snabbval</span></figcaption></figure>
 <figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/03-hitta-promenadvan.png" alt="Skärmen Hitta promenadvän" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Hitta promenadvän</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Matchning efter hundens takt</span></figcaption></figure>
 <figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/20-promenader-i-omradet.png" alt="Skärmen Promenader i området" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Promenader i området</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Fråga om hunden får följa med</span></figcaption></figure>
@@ -177,11 +189,11 @@ details summary::-webkit-details-marker{display:none}
 <figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/06-promenadvannens-hem.png" alt="Skärmen Promenadvännens hem" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Promenadvännens hem</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Med extra stor text</span></figcaption></figure>
 <figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/19-jag-gar-en-runda.png" alt="Skärmen Jag går en runda" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Jag går en runda</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Annonsera en promenad i området</span></figcaption></figure>
 <figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/07-forfragan.png" alt="Skärmen Förfrågan" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Förfrågan</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Tacka ja till ett första möte</span></figcaption></figure>
-<figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/08-vardnadshavare.png" alt="Skärmen Vårdnadshavare" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Vårdnadshavare</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Godkänn med BankID</span></figcaption></figure>
+<figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/08-vardnadshavare.png" alt="Skärmen Vårdnadshavare" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Vårdnadshavare</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Godkänn i appen</span></figcaption></figure>
 <figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/14-erbjud-tjanster.png" alt="Skärmen Erbjud dina tjänster" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Erbjud dina tjänster</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Hundvakter sätter egna priser</span></figcaption></figure>
 <figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/18-koppel-foretag.png" alt="Skärmen Koppel Företag" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Koppel Företag</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Dagisets vy: dagens hundar</span></figcaption></figure>
 <figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/10-gemenskap.png" alt="Skärmen Gemenskap" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Gemenskap</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Gå tillsammans och efterlysningar</span></figcaption></figure>
-<figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/11-medlemskap.png" alt="Skärmen Medlemskap" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Medlemskap</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Försäkring och ingen bokningsavgift</span></figcaption></figure>
+<figure style="flex: 0 0 240px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><img src="assets/screens/11-medlemskap.png" alt="Skärmen Medlemskap" style="width: 240px; height: auto; display: block; border-radius: 30px; box-shadow: 0 12px 32px rgba(22,33,27,0.14)"><figcaption><span style="display: block; font-size: 17px; font-weight: 700">Medlemskap</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #3D4A43">Ingen bokningsavgift</span></figcaption></figure>
 </div>
 </section>
 
@@ -202,11 +214,11 @@ details summary::-webkit-details-marker{display:none}
 </div>
 <ul class="grid2" style="flex: 2 1 520px; margin: 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.45">
 <li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Stor text som standard</strong><br>Enkla flöden i högst tre steg</li>
-<li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Flera språk</strong><br>Svenska först, fler språk efter lansering</li>
-<li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Inte bara BankID</strong><br>Freja eID, pass eller verifiering via en organisation</li>
-<li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Stödmedlemskap</strong><br>Betalas av partner för ägare som behöver hjälp mest</li>
+<li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Svenska och engelska</strong><br>Fler språk kommer senare</li>
+<li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Inget nytt lösenord</strong><br>Logga in med Apple eller Google</li>
+<li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Stödmedlemskap</strong><br>För äldre och hundägare med funktionsnedsättning, betalt av partner</li>
 <li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Matchning efter förmåga</strong><br>Lugna, små hundar för den som behöver det</li>
-<li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Hjälp på telefon</strong><br>Vi hjälper dig att komma igång</li>
+<li style="background: #FFFFFF; border-radius: 18px; padding: 18px"><strong>Hjälp att komma igång</strong><br>Mejla oss så hjälper vi dig</li>
 </ul>
 </div>
 </div>
@@ -216,17 +228,17 @@ details summary::-webkit-details-marker{display:none}
 <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #2E6B4F">TRYGGHET</p>
 <h2 style="margin: 10px 0 36px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Tryggt för hund, ägare och promenadvän</h2>
 <div class="grid3">
-<div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Alla är verifierade</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">E-legitimation innan någon kan chatta eller träffas. Betyg 1–5 efter varje uppdrag.</p></div>
-<div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Försäkring ingår</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Ansvar och olycksfall under promenaden ingår i ägarens medlemskap.</p></div>
+<div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Betyg från riktiga bokningar</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Bara hundägare som har bokat kan betygsätta, 1–5 stjärnor. Profilen visar om personen loggat in med Apple eller Google.</p></div>
+<div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Försäkring under promenaden</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Ingår i ägarens medlemskap. Vilket försäkringsbolag och vad som täcks berättar vi innan appen öppnar.</p></div>
 <div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Första mötet med ägaren</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Ni träffas alltid först med ägaren på plats, dagtid.</p></div>
-<div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Skydd för unga</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Från 15 år med vårdnadshavarens godkännande och full insyn.</p></div>
+<div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Skydd för unga</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Från 15 år med vårdnadshavarens godkännande och full insyn. Promenader bara dagtid.</p></div>
 <div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Nödknapp</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Ett tryck ringer 112 under promenaden.</p></div>
-<div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Din data i EU</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Platsdata bara under promenaden. Allt lagras inom EU enligt GDPR.</p></div>
+<div style="border-top: 2px solid #2E6B4F; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px; font-weight: 700">Din data i EU</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Platsdata bara under promenaden. Allt lagras inom EU. <a href="integritet.html">Så hanterar vi dina uppgifter</a></p></div>
 </div>
 </section>
 
 <section id="medlemskap" class="wrap" style="padding-top: 72px; padding-bottom: 48px">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #2E6B4F">MEDLEMSKAP</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #2E6B4F">PRISER</p>
 <h2 style="margin: 10px 0 36px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Betalt för att gå. Enkelt att vara hundägare.</h2>
 <div class="grid4">
 <article style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
@@ -234,16 +246,16 @@ details summary::-webkit-details-marker{display:none}
 <p style="margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.02em">15 %</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Av varje bokning. Du får betalt för varje promenad och sätter ditt eget pris, med ett rekommenderat pris från Koppel som stöd. Ingen avgift för att gå med.</p>
 </article>
-<article style="background: #2E6B4F; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Hundägare</h3>
+<article class="on-dark" style="background: #2E6B4F; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Hundägare, medlem</h3>
 <p style="margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.02em">79 kr/mån</p>
 <p style="margin: -6px 0 0; font-size: 15px; font-weight: 600; color: #FCEFD6">eller 699 kr/år, spara 249 kr</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #E3EEE7">Försäkring under promenaden, obegränsat med promenadvänner, hundpass och påminnelser. Ingen bokningsavgift hos hundvakter. Ingen bindningstid.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #E3EEE7">Ingen bokningsavgift när du bokar en promenad. Försäkring under promenaden, hundpass och påminnelser. Ingen bindningstid.</p>
 </article>
 <article style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">Stödmedlemskap</h3>
 <p style="margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.02em">0 kr</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">För äldre hundägare och hundägare med funktionsnedsättning. Betalas av våra partner.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">För äldre hundägare och hundägare med funktionsnedsättning. Betalas av partner, till exempel kommuner. Vi söker partner nu.</p>
 </article>
 <article style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">Hundvakt</h3>
@@ -251,12 +263,12 @@ details summary::-webkit-details-marker{display:none}
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Av varje bokning. Du sätter dina egna priser, med ett rekommenderat pris från Koppel som stöd. Ingen fast kostnad och ingen avgift för att skapa profil.</p>
 </article>
 </div>
-<p style="margin: 16px 0 0; font-size: 14px; color: #4E5B53">Alla priser till privatpersoner inklusive moms.</p>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.55; color: #3D4A43">Hundägare utan medlemskap betalar promenadvännens eller hundvaktens pris plus 29 kr per bokning. Du ser hela priset innan du bokar och betalar först när promenaden är bokad. Avbokar du innan promenaden får du tillbaka allt. Alla priser till privatpersoner inklusive moms. <a href="villkor.html">Användarvillkor</a></p>
 </section>
 
 <section id="partner" style="padding-top: 72px; padding-bottom: 72px">
 <div class="wrap">
-<div style="background: #16211B; color: #FFFFFF; border-radius: 32px; padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; gap: 28px">
+<div class="on-dark" style="background: #16211B; color: #FFFFFF; border-radius: 32px; padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; gap: 28px">
 <div>
 <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #F2B544">KOPPEL FÖRETAG</p>
 <h2 style="margin: 10px 0 12px; max-width: 820px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Där hundägarna redan finns</h2>
@@ -269,7 +281,7 @@ details summary::-webkit-details-marker{display:none}
 <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 19px; font-weight: 700">Hundvakter</h3><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #F2B544">15 %</p><p style="margin: -4px 0 0; font-size: 14px; font-weight: 600; color: #CFD8D2">per bokning, ingen fast kostnad</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: #CFD8D2">Egna priser, betyg från riktiga bokningar och försäkring under uppdraget.</p></div>
 </div>
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #CFD8D2">Kommuner, regioner och organisationer kan bekosta stödmedlemskap för äldre och personer med funktionsnedsättning. Priser för företag exklusive moms. Pilotpartner får tre månader utan kostnad.</p>
-<a href="mailto:raztechsupport@icloud.com" style="align-self: flex-start; display: flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 26px; background: #F2B544; color: #16211B; font-size: 16px; font-weight: 700; text-decoration: none">Bli pilotpartner</a>
+<a href="mailto:raztechsupport@icloud.com?subject=Pilotpartner%20i%20Koppel" style="align-self: flex-start; display: flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 26px; background: #F2B544; color: #16211B; font-size: 16px; font-weight: 700; text-decoration: none">Bli pilotpartner</a>
 </div>
 </div>
 </section>
@@ -280,14 +292,15 @@ details summary::-webkit-details-marker{display:none}
 <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #2E6B4F">OM BOLAGET</p>
 <h2 style="margin: 10px 0 16px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Svenskt bolag, med hundar i hjärtat</h2>
 <p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #3D4A43">Koppel utvecklas av RazTech Innovations i Sverige. Vi tror att varje hund förtjänar sina promenader, och att ingen ska behöva lämna bort sin hund för att kroppen inte orkar.</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3D4A43">Vi börjar i en svensk pilotstad och växer sedan över hela Sverige, därefter i Norden och EU.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3D4A43">Vi börjar i Stockholm och växer sedan till fler städer i Sverige, därefter i Norden och EU.</p>
 </div>
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 700">Färdplan</h3>
-<div style="display: flex; gap: 16px; align-items: baseline; background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 16px 20px"><span style="min-width: 120px; font-size: 15px; font-weight: 700; color: #2E6B4F">Jan–feb 2027</span><span style="font-size: 17px">Intervjuer, partnersamtal och kölista</span></div>
-<div style="display: flex; gap: 16px; align-items: baseline; background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 16px 20px"><span style="min-width: 120px; font-size: 15px; font-weight: 700; color: #2E6B4F">Mar–maj 2027</span><span style="font-size: 17px">Vi bygger appen och testar med äldre användare</span></div>
-<div style="display: flex; gap: 16px; align-items: baseline; background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 16px 20px"><span style="min-width: 120px; font-size: 15px; font-weight: 700; color: #2E6B4F">Jun–sep 2027</span><span style="font-size: 17px">Pilot i en svensk stad</span></div>
-<div style="display: flex; gap: 16px; align-items: baseline; background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 16px 20px"><span style="min-width: 120px; font-size: 15px; font-weight: 700; color: #2E6B4F">Från okt 2027</span><span style="font-size: 17px">Lansering i hela Sverige</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 16px 20px"><span style="min-width: 120px; font-size: 15px; font-weight: 700; color: #2E6B4F">Nu</span><span style="font-size: 17px">Appen är byggd och testas, i mobilen och på webben</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 16px 20px"><span style="min-width: 120px; font-size: 15px; font-weight: 700; color: #2E6B4F">Härnäst</span><span style="font-size: 17px">Koppel 1.0 öppnar i hela Stockholm</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 16px 20px"><span style="min-width: 120px; font-size: 15px; font-weight: 700; color: #2E6B4F">Sedan</span><span style="font-size: 17px">Fler städer i Sverige</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline; background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 16px 20px"><span style="min-width: 120px; font-size: 15px; font-weight: 700; color: #2E6B4F">Därefter</span><span style="font-size: 17px">Norden och EU</span></div>
+<p style="margin: 4px 0 0; font-size: 15px; color: #3D4A43">Vi sätter inga datum förrän de är säkra. Ställ dig i kö så hör du av oss först.</p>
 </div>
 </div>
 </section>
@@ -297,49 +310,69 @@ details summary::-webkit-details-marker{display:none}
 <h2 style="margin: 10px 0 24px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Frågor och svar</h2>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Får jag betalt för att gå med hundar?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Ja. Alla promenadvänner får betalt för varje promenad. Du sätter ditt eget pris, och Koppel visar ett rekommenderat pris som stöd. Koppel tar 15 % av varje bokning. Det kostar inget att gå med.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Hur fungerar betygen?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Efter varje uppdrag betygsätter hundägaren hundvakten med 1–5 stjärnor och kan skriva ett omdöme. Bara den som har bokat kan lämna betyg, och snittbetyget visas på hundvaktens profil.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Hur fungerar betygen?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Efter varje bokad promenad kan hundägaren ge 1–5 stjärnor och skriva ett omdöme. Bara den som har bokat och fått promenaden kan betygsätta, en gång per bokning. Har någon färre än tre betyg står det Ny i stället för ett snitt. Den som får ett omdöme kan svara en gång, och alla kan anmäla ett omdöme som bryter mot reglerna. Betyg och sökordning går aldrig att köpa.</p></details>
 <details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Kan jag tjäna pengar som hundvakt?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Ja. Du sätter dina egna priser för promenader och hundpassning. Koppel tar 15 % av varje bokning. Ingen fast kostnad och ingen avgift för att skapa profil.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Vad kostar en promenad?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Promenadvännen eller hundvakten sätter sitt eget pris, och du ser hela priset innan du bokar. Som medlem betalar du ingen bokningsavgift. Utan medlemskap tillkommer 29 kr per bokning.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Vad kostar en promenad?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Promenadvännen eller hundvakten sätter sitt eget pris, med ett rekommenderat pris från Koppel som stöd. Du ser hela priset innan du bokar. Som medlem betalar du ingen bokningsavgift. Utan medlemskap tillkommer 29 kr per bokning.</p></details>
 <details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Vem ser min hunds uppgifter?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Bara de du väljer. Du delar hundpasset med en promenadvän, ett dagis, en klinik eller ett försäkringsbolag och kan ta tillbaka delningen när du vill. Allt lagras inom EU.</p></details>
 <details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Finns Koppel på webben?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Ja. Koppel finns för iPhone och Android och som webbapp i datorn, med samma konto. Dagis och kliniker använder Koppel Företag i webbläsaren.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Vad händer om något går fel under promenaden?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Försäkring för ansvar och olycksfall ingår i ägarens medlemskap. I appen finns en nödknapp som ringer 112.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Hur gammal måste man vara?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Från 15 år med vårdnadshavarens godkännande. Från 18 år kan du gå med på egen hand.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Jag har inte BankID. Kan jag vara med?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Ja. Du kan verifiera dig med Freja eID, med pass eller genom en organisation som vi samarbetar med.</p></details>
-<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">När kan jag börja använda Koppel?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Vi startar en pilot sommaren 2027. Ställ dig i kö så hör vi av oss när vi öppnar nära dig.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Vad händer om något går fel under promenaden?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">I appen finns en nödknapp som ringer 112. Försäkring under promenaden ingår i ägarens medlemskap. Vilket försäkringsbolag och exakt vad som täcks berättar vi innan appen öppnar.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Hur gammal måste man vara?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Du kan gå med hundar från 15 år. Är du 15–17 år behöver du godkännande av en vårdnadshavare, som ser dina meddelanden och får besked när promenaden börjar och slutar. Du går då bara dagtid, och första mötet sker alltid med hundens ägare på plats. Från 18 år går du med på egen hand.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">Hur loggar jag in? Behöver jag BankID?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Du loggar in med ditt Apple- eller Google-konto, och första gången anger du förnamn och födelseår. Du behöver inte BankID och inget nytt lösenord. Verifiering med BankID eller Freja eID kommer senare som ett extra val.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 18px; padding: 18px 22px"><summary style="font-size: 18px; font-weight: 700">När kan jag börja använda Koppel?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #3D4A43">Koppel 1.0 öppnar i hela Stockholm. Vi har inget datum än. Ställ dig i kö så mejlar vi när appen finns i App Store och Google Play.</p></details>
 </div>
 </section>
 
-<section id="ko" class="wrap" style="padding-top: 72px; padding-bottom: 96px">
-<div style="background: #2E6B4F; color: #FFFFFF; border-radius: 32px; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<section id="ko" class="wrap" style="padding-top: 72px; padding-bottom: 96px" aria-labelledby="ko-rubrik">
+<div class="on-dark" style="background: #2E6B4F; color: #FFFFFF; border-radius: 32px; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <div style="flex: 1 1 360px">
-<h2 style="margin: 0 0 12px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Var med från början</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #E3EEE7">Ställ dig i kö så hör vi av oss när Koppel öppnar nära dig.</p>
+<h2 id="ko-rubrik" style="margin: 0 0 12px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Var med från början</h2>
+<p style="margin: 0 0 12px; font-size: 18px; line-height: 1.55; color: #E3EEE7">Ställ dig i kö så mejlar vi när Koppel öppnar i Stockholm.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #E3EEE7">Vi använder adressen bara för att berätta om Koppel, och tar bort den när du ber oss.</p>
 </div>
-<p id="ko-tack" role="status" tabindex="-1" hidden style="flex: 1 1 360px; margin: 0; padding: 20px; border-radius: 20px; background: #FFFFFF; color: #1F4F39; font-size: 18px; font-weight: 700">Tack! Du står nu i kö. Vi hör av oss.</p>
-<form id="ko-form" style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">E-postadress<input type="email" name="email" required autocomplete="email" placeholder="namn@exempel.se" style="height: 52px; padding: 0 16px; border-radius: 14px; border: none; font-family: inherit; font-size: 17px; color: #16211B"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Jag är intresserad som<select name="roll" style="height: 52px; padding: 0 12px; border-radius: 14px; border: none; font-family: inherit; font-size: 17px; color: #16211B"><option>Hundägare</option><option>Promenadvän</option><option>Hundvakt</option><option>Hunddagis eller pensionat</option><option>Veterinärklinik</option><option>Försäkringsbolag</option><option>Annan partner</option></select></label>
-<button type="submit" style="height: 56px; border: none; border-radius: 28px; background: #F2B544; color: #16211B; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Ställ mig i kö</button>
+<div id="ko-tack" role="status" tabindex="-1" hidden style="flex: 1 1 360px; margin: 0; padding: 20px; border-radius: 20px; background: #FFFFFF; color: #1F4F39; font-size: 18px; line-height: 1.5"><p style="margin: 0 0 8px; font-weight: 700">Nu öppnas ditt e-postprogram.</p><p style="margin: 0">Skicka mejlet så står du i kö. Öppnades inget? Mejla <a href="mailto:raztechsupport@icloud.com?subject=K%C3%B6%20till%20Koppel">raztechsupport@icloud.com</a>.</p></div>
+<!--
+  TODO(e-postverktyg): Kön har ingen backend. Formuläret öppnar i dag besökarens e-postprogram
+  (mailto) med ett färdigt mejl till raztechsupport@icloud.com. Inget e-postverktyg är valt.
+  När ett verktyg finns (med servrar inom EU och ett personuppgiftsbiträdesavtal): sätt formulärets
+  action till verktygets adress, ta bort enctype och mailto-koden i skriptet längst ned, och lägg till
+  kölistan i integritet.html.
+-->
+<form id="ko-form" action="mailto:raztechsupport@icloud.com?subject=K%C3%B6%20till%20Koppel" method="post" enctype="text/plain" style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
+<label for="ko-epost" style="font-size: 16px; font-weight: 700">E-postadress</label>
+<input id="ko-epost" type="email" name="epost" required autocomplete="email" inputmode="email" aria-describedby="ko-epost-hint" style="height: 52px; margin-top: -6px; padding: 0 16px; border-radius: 14px; border: 2px solid #FFFFFF; font-family: inherit; font-size: 17px; color: #16211B">
+<span id="ko-epost-hint" style="margin-top: -4px; font-size: 15px; color: #E3EEE7">Till exempel namn@exempel.se</span>
+<label for="ko-roll" style="font-size: 16px; font-weight: 700">Jag är intresserad som</label>
+<select id="ko-roll" name="roll" style="height: 52px; margin-top: -6px; padding: 0 12px; border-radius: 14px; border: 2px solid #FFFFFF; font-family: inherit; font-size: 17px; color: #16211B"><option>Hundägare</option><option>Promenadvän</option><option>Hundvakt</option><option>Hunddagis eller pensionat</option><option>Veterinärklinik</option><option>Försäkringsbolag</option><option>Annan partner</option></select>
+<button type="submit" style="height: 56px; margin-top: 4px; border: none; border-radius: 28px; background: #F2B544; color: #16211B; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer" aria-describedby="ko-hur">Ställ mig i kö</button>
+<p id="ko-hur" style="margin: 0; font-size: 15px; line-height: 1.5; color: #E3EEE7">Knappen öppnar ditt e-postprogram med ett färdigt mejl. Skicka det så står du i kö. Inget e-postprogram? Mejla <a href="mailto:raztechsupport@icloud.com?subject=K%C3%B6%20till%20Koppel" style="color: #FFFFFF; font-weight: 700">raztechsupport@icloud.com</a> med ämnet &rdquo;Kö till Koppel&rdquo;.</p>
 </form>
 </div>
 </section>
+</main>
 
 <footer style="border-top: 1px solid #DDE3DC">
 <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-top: 32px; padding-bottom: 40px; font-size: 15px; color: #3D4A43">
 <div><p style="margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #16211B">Koppel</p><p style="margin: 0">RazTech Innovations · Sverige</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="mailto:raztechsupport@icloud.com">raztechsupport@icloud.com</a><a href="integritet.html">Integritetspolicy</a><a href="#">Tillgänglighetsredogörelse</a></div>
+<!-- TODO(lansering): lägg till märkena för App Store och Google Play här och i hero när appen finns i butikerna. -->
+<nav aria-label="Kontakt och villkor" style="display: flex; flex-wrap: wrap; gap: 8px 20px; line-height: 2"><a href="mailto:raztechsupport@icloud.com">raztechsupport@icloud.com</a><a href="integritet.html">Integritetspolicy</a><a href="villkor.html">Användarvillkor</a><a href="tillganglighet.html">Tillgänglighetsredogörelse</a></nav>
 </div>
 </footer>
 </div>
 <script>
 (function () {
+  // TODO(e-postverktyg): byt mailto mot ett e-postverktyg när ett är valt (se kommentaren vid formuläret).
   var form = document.getElementById('ko-form');
   var thanks = document.getElementById('ko-tack');
   if (!form || !thanks) return;
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    // TODO: koppla till ett e-postverktyg (t.ex. Brevo eller Mailchimp) innan sidan delas.
+    var email = form.elements.epost.value.trim();
+    var role = form.elements.roll.value;
+    var body = 'Hej!\n\nJag vill stå i kö till Koppel.\n\nE-post: ' + email + '\nJag är intresserad som: ' + role + '\n';
+    window.location.href = 'mailto:raztechsupport@icloud.com'
+      + '?subject=' + encodeURIComponent('Kö till Koppel: ' + role)
+      + '&body=' + encodeURIComponent(body);
     form.hidden = true;
     thanks.hidden = false;
     thanks.focus();

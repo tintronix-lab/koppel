@@ -4,7 +4,7 @@
 
 Koppel är appen för allt kring livet med hund: promenader, hunddagis, veterinär och försäkring, samlat kring ett digitalt hundpass. Boka en granne som gärna går ut med hunden, eller en hundvakt som andra hundägare har betygsatt. Alla som går med hundar får betalt och sätter sitt eget pris.
 
-Lanseras 2027, i Sverige först. För iPhone, Android och som webbapp i datorn, med samma konto.
+Koppel 1.0 öppnar i hela Stockholm. För iPhone, Android och som webbapp i datorn, med samma konto. Du loggar in med Apple eller Google.
 
 **Webbplats:** https://tintronix-lab.github.io/koppel/
 
@@ -28,7 +28,7 @@ Lanseras 2027, i Sverige först. För iPhone, Android och som webbapp i datorn, 
 
 **För hundägare**
 
-1. Verifiera dig och skapa hundpass.
+1. Logga in med Apple eller Google och skapa hundpass.
 2. Få förslag på promenadvänner och hundvakter som passar din hund.
 3. Träffas först, boka och följ sedan promenaden live.
 4. Få bild och rapport när hunden är hemma, och lämna ett betyg.
@@ -46,23 +46,23 @@ Alla priser till privatpersoner är inklusive moms.
 
 | | Pris | Vad ingår |
 | --- | --- | --- |
-| **Hundägare, medlemskap** | 79 kr/mån eller 699 kr/år | Försäkring under promenaden, hundpass och påminnelser, ingen bokningsavgift. Ingen bindningstid. |
+| **Hundägare, medlemskap** | 79 kr/mån eller 699 kr/år | Ingen bokningsavgift, försäkring under promenaden, hundpass och påminnelser. Ingen bindningstid. |
 | **Hundägare utan medlemskap** | 29 kr per bokning | Plus promenadvännens eller hundvaktens eget pris. |
 | **Stödmedlemskap** | 0 kr för medlemmen | För äldre hundägare och hundägare med funktionsnedsättning. Betalas av våra partner. |
 | **Promenadvän eller hundvakt** | 15 % av varje bokning | Du sätter ditt eget pris. Ingen fast kostnad och ingen avgift för att gå med. |
 
 ## Trygghet
 
-- **Alla är verifierade** med e-legitimation innan någon kan chatta eller träffas. BankID, Freja eID, pass eller verifiering via en organisation.
+- **Inloggning med Apple eller Google.** Profilen visar hur personen har loggat in. Verifiering med BankID eller Freja eID kommer senare.
 - **Första mötet sker alltid med ägaren på plats,** dagtid.
-- **Försäkring under promenaden** (ansvar och olycksfall) ingår i ägarens medlemskap.
+- **Försäkring under promenaden** ingår i ägarens medlemskap. Försäkringsbolag och villkor meddelas innan appen öppnar.
 - **Skydd för unga:** från 15 år med vårdnadshavarens godkännande och full insyn. Från 18 år på egen hand.
 - **Nödknapp** som ringer 112 under promenaden.
 - **Din data stannar i EU.** Platsdata bara under promenaden, och allt lagras enligt GDPR.
 
 ## Byggd för alla
 
-Stor text som standard, enkla flöden i högst tre steg, svenska först och fler språk efter lansering, matchning efter förmåga och hjälp på telefon. Koppel ska fungera oavsett ålder, kropp, språk, plånbok eller vana vid mobilen.
+Stor text som standard, enkla flöden i högst tre steg, svenska och engelska, matchning efter förmåga och hjälp att komma igång. Koppel ska fungera oavsett ålder, kropp, språk, plånbok eller vana vid mobilen.
 
 ## Koppel Företag
 
@@ -80,3 +80,5 @@ Kommuner, regioner och organisationer kan bekosta stödmedlemskap för äldre oc
 
 Koppel utvecklas av **RazTech Innovations**.
 Frågor, support och pilotpartner: [raztechsupport@icloud.com](mailto:raztechsupport@icloud.com)
+
+[Integritetspolicy](https://tintronix-lab.github.io/koppel/integritet.html) · [Användarvillkor](https://tintronix-lab.github.io/koppel/villkor.html) · [Tillgänglighetsredogörelse](https://tintronix-lab.github.io/koppel/tillganglighet.html)
