@@ -48,8 +48,7 @@ Alla priser till privatpersoner är inklusive moms.
 | --- | --- | --- |
 | **Hundägare, medlemskap** | 79 kr/mån eller 699 kr/år | Ingen bokningsavgift, försäkring under promenaden, hundpass och påminnelser. Ingen bindningstid. |
 | **Hundägare utan medlemskap** | 29 kr per bokning | Plus promenadvännens eller hundvaktens eget pris. |
-| **Stödmedlemskap** | 0 kr för medlemmen | För äldre hundägare och hundägare med funktionsnedsättning. Betalas av våra partner. |
-| **Promenadvän eller hundvakt** | 15 % av varje bokning | Du sätter ditt eget pris. Ingen fast kostnad och ingen avgift för att gå med. |
+| **Promenadvän eller hundvakt** | Koppel tar 15 % av varje bokning | Du sätter ditt eget pris och får 85 %. Ingen fast kostnad och ingen avgift för att gå med. |
 
 ## Trygghet
 
@@ -73,8 +72,6 @@ Hunddagis, veterinärer, försäkringsbolag och hundvakter möter sina kunder i 
 | **Hunddagis och pensionat** | 495 kr per anläggning och månad | Bokningar, in- och utcheckning, dagliga rapporter med bilder och vaccinationskoll från hundpasset. |
 | **Veterinärkliniker** | 795 kr per klinik och månad | Tidsbokning, hundpass och journal före besöket, intyg tillbaka till ägaren och påminnelser. |
 | **Försäkringsbolag** | Partneravtal, provision per tecknad försäkring | Engagerade hundägare, skadeanmälningar med kvitto och journal, och försäkring av promenaderna. |
-
-Kommuner, regioner och organisationer kan bekosta stödmedlemskap för äldre och personer med funktionsnedsättning.
 
 ## Kontakt
 
