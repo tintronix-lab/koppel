@@ -89,6 +89,10 @@ Frågor, support och företag som vill vara med från början: [raztechsupport@i
 
 - `index.html`: the product page.
 - `pitch.html`: "Koppel på 60 sekunder", the elevator pitch with screenshots from the app.
-- `integritet.html`, `villkor.html`, `tillganglighet.html`: privacy, terms and accessibility.
+- `integritet.html` (Swedish) and `privacy.html` (English): the privacy policy.
+  - https://tintronix-lab.github.io/koppel/integritet
+  - https://tintronix-lab.github.io/koppel/privacy
+  Use these as the privacy policy URL in App Store Connect and Google Play.
+- `villkor.html`, `tillganglighet.html`: terms and accessibility.
 
 Packages for promenadvänner and hundvakter (39/89/179 kr a month, fee 12/10/8 %) follow ADR 0053 in the app repo.
