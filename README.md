@@ -48,7 +48,8 @@ Alla priser till privatpersoner är inklusive moms.
 | --- | --- | --- |
 | **Hundägare, medlemskap** | 79 kr/mån eller 699 kr/år | Ingen bokningsavgift, försäkring under promenaden, hundpass och påminnelser. Ingen bindningstid. |
 | **Hundägare utan medlemskap** | 29 kr per bokning | Plus promenadvännens eller hundvaktens eget pris. |
-| **Promenadvän eller hundvakt** | Koppel tar 15 % av varje bokning | Du sätter ditt eget pris och får 85 %. Ingen fast kostnad och ingen avgift för att gå med. |
+| **Promenadvän** | Koppel tar 15 % av varje bokning | Du sätter ditt eget pris och får 85 %. Ingen fast kostnad och ingen avgift för att gå med. |
+| **Hundvakt med företag** | 15 % utan paket, 12 % brons, 10 % silver, 8 % guld | Du får 85–92 % av varje bokning, beroende på företagets paket. |
 
 ## Trygghet
 
@@ -73,7 +74,7 @@ Hunddagis, pensionat, hundvaktsföretag och veterinärkliniker möter sina kunde
 | **Silver** | 449 kr per månad (4 490 kr per år) | Allt i brons, en stor bild, tre höjdpunkter, egen beskrivning och märket Silvermedlem. |
 | **Guld** | 699 kr per månad (6 990 kr per år) | Allt i silver, upp till tre bilder, lediga platser per dag, vanliga frågor och märket Guldmedlem. |
 
-Ingen provision på bokningar: hundägaren betalar bokningsavgiften. Klinikkedjor: pris på förfrågan. Försäkringsbolag: partneravtal. Enskilda hundvakter betalar ingen fast kostnad, bara 15 % per bokning.
+Ingen provision på bokningar: hundägaren betalar bokningsavgiften. Klinikkedjor: pris på förfrågan. Försäkringsbolag: partneravtal. Hundvaktsföretag får lägre avgift per bokning ju högre paket: 15 % utan paket, 12 % brons, 10 % silver, 8 % guld.
 
 **Grundare i Stockholm:** brons är gratis fram till sex månader efter lanseringen, och priset 249 kr är sedan låst.
 
