@@ -65,17 +65,21 @@ Stor text som standard, enkla flöden i högst tre steg, svenska och engelska, m
 
 ## Koppel Företag
 
-Hunddagis, veterinärer, försäkringsbolag och hundvakter möter sina kunder i samma app. Priser exklusive moms. Pilotpartner får tre månader utan kostnad.
+Hunddagis, pensionat, hundvaktsföretag och veterinärkliniker möter sina kunder i samma app, i tre paket. Paketen ger fler sätt att visa upp verksamheten och ett märke, aldrig en högre plats i listan. Priser per anläggning och månad, exklusive moms. Betala per år och få två månader gratis.
 
-| | Pris | Vad ingår |
+| Paket | Pris | Vad ingår |
 | --- | --- | --- |
-| **Hunddagis och pensionat** | 495 kr per anläggning och månad | Bokningar, in- och utcheckning, dagliga rapporter med bilder och vaccinationskoll från hundpasset. |
-| **Veterinärkliniker** | 795 kr per klinik och månad | Tidsbokning, hundpass och journal före besöket, intyg tillbaka till ägaren och påminnelser. |
-| **Försäkringsbolag** | Partneravtal, provision per tecknad försäkring | Engagerade hundägare, skadeanmälningar med kvitto och journal, och försäkring av promenaderna. |
+| **Brons** | 249 kr per månad (2 490 kr per år) | Kort i appen med lediga dagar och pris, ansökan och bokning direkt i kortet, hundpass och vaccinationer när ägaren delar dem, meddelanden, dagsrapporter och kalender. |
+| **Silver** | 449 kr per månad (4 490 kr per år) | Allt i brons, en stor bild, tre höjdpunkter, egen beskrivning och märket Silvermedlem. |
+| **Guld** | 699 kr per månad (6 990 kr per år) | Allt i silver, upp till tre bilder, lediga platser per dag, vanliga frågor och märket Guldmedlem. |
+
+Ingen provision på bokningar: hundägaren betalar bokningsavgiften. Klinikkedjor: pris på förfrågan. Försäkringsbolag: partneravtal. Enskilda hundvakter betalar ingen fast kostnad, bara 15 % per bokning.
+
+**Grundare i Stockholm:** brons är gratis fram till sex månader efter lanseringen, och priset 249 kr är sedan låst.
 
 ## Kontakt
 
 Koppel utvecklas av **RazTech Innovations**.
-Frågor, support och pilotpartner: [raztechsupport@icloud.com](mailto:raztechsupport@icloud.com)
+Frågor, support och företag som vill vara med från början: [raztechsupport@icloud.com](mailto:raztechsupport@icloud.com)
 
 [Integritetspolicy](https://tintronix-lab.github.io/koppel/integritet.html) · [Användarvillkor](https://tintronix-lab.github.io/koppel/villkor.html) · [Tillgänglighetsredogörelse](https://tintronix-lab.github.io/koppel/tillganglighet.html)
