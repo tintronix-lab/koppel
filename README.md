@@ -84,3 +84,11 @@ Koppel utvecklas av **RazTech Innovations**.
 Frågor, support och företag som vill vara med från början: [raztechsupport@icloud.com](mailto:raztechsupport@icloud.com)
 
 [Integritetspolicy](https://tintronix-lab.github.io/koppel/integritet.html) · [Användarvillkor](https://tintronix-lab.github.io/koppel/villkor.html) · [Tillgänglighetsredogörelse](https://tintronix-lab.github.io/koppel/tillganglighet.html)
+
+## Pages
+
+- `index.html`: the product page.
+- `pitch.html`: "Koppel på 60 sekunder", the elevator pitch with screenshots from the app.
+- `integritet.html`, `villkor.html`, `tillganglighet.html`: privacy, terms and accessibility.
+
+Packages for promenadvänner and hundvakter (39/89/179 kr a month, fee 12/10/8 %) follow ADR 0053 in the app repo.
