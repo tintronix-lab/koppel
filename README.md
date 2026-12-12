@@ -81,7 +81,7 @@ Ingen provision på bokningar: hundägaren betalar bokningsavgiften. Klinikkedjo
 ## Kontakt
 
 Koppel utvecklas av **RazTech Innovations**.
-Frågor, support och företag som vill vara med från början: [raztechsupport@icloud.com](mailto:raztechsupport@icloud.com)
+Frågor, support och företag som vill vara med från början: [support@koppel.nu](mailto:support@koppel.nu)
 
 [Integritetspolicy](https://tintronix-lab.github.io/koppel/integritet.html) · [Användarvillkor](https://tintronix-lab.github.io/koppel/villkor.html) · [Tillgänglighetsredogörelse](https://tintronix-lab.github.io/koppel/tillganglighet.html)
 
