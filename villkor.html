@@ -97,11 +97,11 @@ footer nav a{display:inline-block;padding:.25rem 0}
   <h2 id="bokning">5. Bokning, pris och betalning</h2>
   <ul>
     <li>Varje promenad är en bokning. Promenadvännen eller hundvakten sätter sitt eget pris. Koppel visar ett rekommenderat pris som stöd, men var och en väljer själv.</li>
-    <li>Du ser hela priset, med Koppels avgift, innan du bokar. Är du inte medlem tillkommer en bokningsavgift på 29 kr per bokning. Medlemmar betalar ingen bokningsavgift.</li>
-    <li>Du betalar när promenaden är bokad. Pengarna reserveras och dras först när promenaden är klar.</li>
+    <li>Du ser hela priset, med bokningsavgiften, innan du bokar. Är du inte medlem tillkommer en bokningsavgift på 29 kr per bokning. Medlemmar betalar ingen bokningsavgift.</li>
+    <li>Du betalar när promenadvännen har accepterat bokningen. Pengarna dras direkt, och Koppel håller dem tills promenaden är klar.</li>
     <li>Avbokar du senast 24 timmar före promenadens starttid får du tillbaka hela beloppet. Avbokar du senare än så, eller är du och hunden inte på plats, betalar du halva promenadpriset. Den delen går till promenadvännen eller hundvakten, med Koppels avgift avdragen. Resten och bokningsavgiften får du tillbaka.</li>
     <li>Avbokar promenadvännen eller hundvakten får du alltid tillbaka hela beloppet.</li>
-    <li>Betalningen sköts av <span class="ph">[BETALLEVERANTÖR]</span>. Kvittot finns i appen.</li>
+    <li>Betalningen sköts av Stripe. Kvittot finns i appen.</li>
     <li>Koppel förmedlar promenaden i promenadvännens namn: promenadvännen säljer promenaden till dig, och Koppel säljer sina egna tjänster. Promenadens pris innehåller moms bara om promenadvännen är momsregistrerad; då står momsen och promenadvännens momsnummer på kvittot.</li>
     <li>Koppels avgifter – bokningsavgiften till hundägare och Koppels avgift till promenadvänner – innehåller 25 % moms. Koppels momsnummer är SE559513166401.</li>
     <li>Om promenaden inte blir av eller går fel: <span class="ph">[REKLAMATION OCH ÅTERBETALNING]</span>.</li>
@@ -112,13 +112,16 @@ footer nav a{display:inline-block;padding:.25rem 0}
     <li>Medlemskapet för hundägare kostar 79 kr per månad eller 699 kr per år, inklusive 25 % moms. Det har ingen bindningstid. Avslutar du gäller det till periodens slut.</li>
     <li>Köper du medlemskapet i iPhone-appen är det Apple som säljer det, tar ut momsen och skickar kvittot.</li>
     <li>I medlemskapet ingår försäkring under promenaden, hundpass och påminnelser, och ingen bokningsavgift. Försäkringsbolag: <span class="ph">[FÖRSÄKRINGSBOLAG]</span>. Vad försäkringen täcker: <span class="ph">[VILLKOR]</span>.</li>
-    <li>Hur du köper och betalar medlemskapet: <span class="ph">[BETALSÄTT FÖR MEDLEMSKAP]</span>. Ångerrätt: <span class="ph">[ÅNGERRÄTT]</span>.</li>
+    <li>På webben betalar du medlemskapet med kort via Stripe. I iPhone-appen köper du det i App Store. I Android-appen går det inte att köpa än. Ångerrätt: <span class="ph">[ÅNGERRÄTT]</span>.</li>
+    <li>Erbjudande vid start: nya hundägare får medlemskapet gratis i 6 månader. Det gäller den som går med senast <span class="ph">[SISTA DAG FÖR ERBJUDANDET]</span>. Medlemskapet slutar av sig självt efter de 6 månaderna och blir inte betalt utan att du väljer det.</li>
   </ul>
 
   <h2 id="promenadvan">7. Om du går med hundar</h2>
   <ul>
     <li>Du sätter ditt eget pris i hela kronor. Det kostar inget att gå med eller skapa profil.</li>
-    <li>Koppel tar 15 % av varje bokning. Resten betalas ut till dig efter promenaden. Utbetalning sker <span class="ph">[UTBETALNINGSTID]</span> via <span class="ph">[BETALLEVERANTÖR]</span>.</li>
+    <li>Koppel tar 15 % av varje bokning utan paket, och 12 %, 10 % eller 8 % med paketen Brons, Silver eller Guld. Avgiften innehåller 25 % moms. Resten betalas ut till dig.</li>
+    <li>För att få betalt kopplar du ett konto hos Stripe i appen. Pengarna förs över till ditt Stripe-konto 24 timmar efter promenaden, om ingen har anmält ett problem med den. Stripe betalar sedan ut till din bank varje måndag.</li>
+    <li>Är du 15–17 år betalas pengarna ut till din vårdnadshavares Stripe-konto.</li>
     <li>Du ansvarar själv för att deklarera din inkomst. Koppel kan behöva lämna uppgifter om dina inkomster till Skatteverket enligt lagen om plattformsrapportering (DAC7). Driver du företag anger du om du har F-skatt. Det visas som din egen uppgift.</li>
     <li>Berätta ärligt om din takt, din erfarenhet och vilka hundar du klarar. Koppel matchar efter det och föreslår aldrig en hund som inte passar.</li>
     <li>Du ansvarar för att ha de tillstånd som krävs för det du gör, till exempel Länsstyrelsens tillstånd om du tar hand om många hundar.</li>
