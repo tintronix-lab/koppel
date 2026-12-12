@@ -6,7 +6,7 @@ Koppel är appen för allt kring livet med hund: promenader, hunddagis, veterin�
 
 Koppel 1.0 öppnar i hela Stockholm. För iPhone, Android och som webbapp i datorn, med samma konto. Du loggar in med Apple eller Google.
 
-**Webbplats:** https://tintronix-lab.github.io/koppel/
+**Webbplats:** https://koppel.nu
 
 ## Vad Koppel gör
 
@@ -80,18 +80,18 @@ Ingen provision på bokningar: hundägaren betalar bokningsavgiften. Klinikkedjo
 
 ## Kontakt
 
-Koppel utvecklas av **RazTech Innovations**.
+Koppel utvecklas av **Raztech Innovations AB**.
 Frågor, support och företag som vill vara med från början: [support@koppel.nu](mailto:support@koppel.nu)
 
-[Integritetspolicy](https://tintronix-lab.github.io/koppel/integritet.html) · [Användarvillkor](https://tintronix-lab.github.io/koppel/villkor.html) · [Tillgänglighetsredogörelse](https://tintronix-lab.github.io/koppel/tillganglighet.html)
+[Integritetspolicy](https://koppel.nu/integritet) · [Användarvillkor](https://koppel.nu/villkor) · [Tillgänglighetsredogörelse](https://koppel.nu/tillganglighet)
 
 ## Pages
 
 - `index.html`: the product page.
 - `pitch.html`: "Koppel på 60 sekunder", the elevator pitch with screenshots from the app.
 - `integritet.html` (Swedish) and `privacy.html` (English): the privacy policy.
-  - https://tintronix-lab.github.io/koppel/integritet
-  - https://tintronix-lab.github.io/koppel/privacy
+  - https://koppel.nu/integritet
+  - https://koppel.nu/privacy
   Use these as the privacy policy URL in App Store Connect and Google Play.
 - `villkor.html`, `tillganglighet.html`: terms and accessibility.
 
