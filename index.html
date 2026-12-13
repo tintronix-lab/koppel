@@ -51,10 +51,25 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{display:block;width:100px;height:auto}
-.navlinks{display:flex;gap:22px;font-size:16px;font-weight:600}
+.navlinks{display:flex;gap:20px;font-size:16px;font-weight:600}
+.navlinks a,.head-cta .btn{white-space:nowrap}
 .navlinks a{color:var(--ink);text-decoration:none;padding:12px 0}
 .navlinks a:hover{color:var(--green);text-decoration:underline;text-underline-offset:6px}
-@media (max-width:1000px){.navlinks{display:none}}
+@media (max-width:1180px){.navlinks{display:none}}
+/* The same links in a "Meny" drop-down where the row does not fit: details/summary, no script. */
+.navmenu{position:relative}
+.navmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;color:var(--green);font-size:15px;font-weight:700;box-shadow:inset 0 0 0 2px var(--green);white-space:nowrap}
+.navmenu summary::-webkit-details-marker{display:none}
+.site-head .navmenu summary::after,.site-head .navmenu summary::before{content:none;display:none}
+.navmenu summary:hover{background:#E3EDE7}
+.navmenu summary svg{width:18px;height:18px}
+.navmenu[open] summary{background:var(--mint)}
+.navmenu-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;display:flex;flex-direction:column;padding:8px;border-radius:20px;background:#FFFFFF;border:1px solid var(--line);box-shadow:0 12px 32px rgba(22,33,27,0.14)}
+.navmenu-panel a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}
+.navmenu-panel a:hover{background:var(--mint);color:var(--green-d)}
+@media (min-width:1181px){.navmenu{display:none}}
+/* On a phone the list spans the screen under the header instead of hanging off the button. */
+@media (max-width:600px){.navmenu{position:static}.navmenu-panel{left:12px;right:12px;top:calc(100% + 6px);min-width:0}}
 @media (max-width:600px){.site-head .wrap{height:68px}.brand img{width:84px}.head-cta .btn-ghost{display:none}}
 
 /* Sections */
@@ -309,9 +324,20 @@ details[open] summary::after{content:"\2212"}
 <a href="#se-appen">Se appen</a>
 <a href="#medlemskap">Priser</a>
 <a href="#partner">För företag</a>
-<a href="pitch.html">Koppel på 60 sekunder</a>
 </nav>
 <div class="head-cta">
+<details class="navmenu">
+<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Meny</summary>
+<nav class="navmenu-panel" aria-label="Huvudmeny">
+<a href="#sa-funkar-det">Så funkar det</a>
+<a href="#promenadvan">Bli promenadvän</a>
+<a href="#trygghet">Trygghet</a>
+<a href="#se-appen">Se appen</a>
+<a href="#medlemskap">Priser</a>
+<a href="#partner">För företag</a>
+<a href="pitch.html">Koppel på 60 sekunder</a>
+</nav>
+</details>
 <a class="btn btn-sm btn-ghost" href="https://app.koppel.nu/">Öppna webbappen</a>
 <a class="btn btn-sm" href="#ko">Ställ dig i kö</a>
 </div>
@@ -852,6 +878,9 @@ details[open] summary::after{content:"\2212"}
     });
   });
 })();
+</script>
+<script>
+document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});
 </script>
 </body>
 </html>
