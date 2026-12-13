@@ -96,3 +96,12 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
 - `villkor.html`, `tillganglighet.html`: terms and accessibility.
 
 Packages for promenadvänner and hundvakter (39/89/179 kr a month, fee 12/10/8 %) follow ADR 0053 in the app repo.
+
+## Launch day switch
+
+`index.html` has `<body data-launch="waitlist">` until the App Store approves Koppel 1.0. Change it
+to `<body data-launch="live">` on launch day (one line): the header and hero button becomes
+"Ladda ner i App Store", and "Ställ dig i kö" becomes "Bor du utanför Stockholm? Säg till när
+Koppel kommer till din stad" with a city choice. Elements for one state carry `data-show="waitlist"`
+or `data-show="live"`. The queue posts to the Edge Function `launch-waitlist` on
+https://app.koppel.nu (ADR 0179 in the app repo); deploy it before publishing the form.

@@ -287,6 +287,20 @@ details[open] summary::after{content:"\2212"}
 .safe-sub{margin:40px 0 16px;font-size:20px;font-weight:800}
 .safe h4{margin:0;font-size:18px;font-weight:700;line-height:1.3}
 .field{height:52px;padding:0 16px;border-radius:14px;border:2px solid #FFFFFF;font-family:inherit;font-size:17px;color:var(--ink);background:#FFFFFF}
+/* Launch day (ADR 0179 in koppelCode): <body data-launch="waitlist"> before the App Store launch,
+   data-launch="live" after it. Each state's parts carry data-show; the other state's are hidden. */
+body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data-show="waitlist"]{display:none!important}
+/* Ställ dig i kö: the form sits in a white card in the green box, with the walker form's styles. */
+.ko-box{flex:1 1 360px;background:#FFFFFF;color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,28px);box-sizing:border-box}
+.ko-box [hidden]{display:none!important}
+.ko-box :focus-visible{outline-color:var(--ink)}
+.ko-box .join-form{gap:18px}
+.ko-box .join-done{margin:0}
+.ko-lead{margin:0 0 12px;font-size:18px;line-height:1.55;color:#E3EEE7}
+.ko-small{margin:12px 0 0;font-size:16px;line-height:1.55;color:#E3EEE7}
+.ko-store{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;margin:4px 0 16px;padding:0 26px;border-radius:999px;background:var(--amber);color:var(--ink);font-size:17px;font-weight:800;text-decoration:none}
+.ko-store:hover{background:#F6C76B;color:var(--ink)}
+.ko-store svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Footer */
 .site-foot{border-top:1px solid var(--line);margin-top:8px}
@@ -295,7 +309,8 @@ details[open] summary::after{content:"\2212"}
 .site-foot nav a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
-<body>
+<!-- Launch day: change data-launch="waitlist" to data-launch="live" (App Store button, and the queue for other cities). -->
+<body data-launch="waitlist">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
 <symbol id="i-feet" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
@@ -339,7 +354,8 @@ details[open] summary::after{content:"\2212"}
 </nav>
 </details>
 <a class="btn btn-sm btn-ghost" href="https://app.koppel.nu/">Öppna webbappen</a>
-<a class="btn btn-sm" href="#ko">Ställ dig i kö</a>
+<a class="btn btn-sm" href="#ko" data-show="waitlist">Ställ dig i kö</a>
+<a class="btn btn-sm" href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Ladda ner i App Store</a>
 </div>
 </div>
 </header>
@@ -347,11 +363,12 @@ details[open] summary::after{content:"\2212"}
 <main id="innehall" tabindex="-1">
 <section id="top" class="wrap hero" aria-labelledby="hero-rubrik">
 <div class="hero-text">
-<span class="pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Öppnar i hela Stockholm</span>
+<span class="pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-show="waitlist">Öppnar i hela Stockholm</span><span data-show="live">Nu i hela Stockholm</span></span>
 <h1 id="hero-rubrik"><span>Hunden vill ut.</span> <span class="accent">Grannen går gärna.</span></h1>
 <p class="hero-sub">Boka en promenadvän nära dig till deras eget pris, följ promenaden live och samla hela hundlivet i en app.</p>
 <div class="hero-cta">
-<a class="btn" href="#ko">Ställ dig i kö</a>
+<a class="btn" href="#ko" data-show="waitlist">Ställ dig i kö</a>
+<a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Ladda ner i App Store</a>
 <a class="btn btn-ghost" href="https://app.koppel.nu/">Öppna webbappen</a>
 <a class="textlink" href="pitch.html">Koppel på 60 sekunder</a>
 </div>
@@ -420,7 +437,7 @@ details[open] summary::after{content:"\2212"}
 <div class="join">
 <div class="join-intro">
 <h2 class="h2" id="promenadvan-rubrik">Vill du bli promenadvän?</h2>
-<p>Koppel kommer snart till App Store. Anmäl ditt intresse nu, så mejlar vi dig när du kan börja gå med hundar nära dig.</p>
+<p><span data-show="waitlist">Koppel kommer snart till App Store.</span><span data-show="live">Koppel finns nu i App Store.</span> Anmäl ditt intresse nu, så mejlar vi dig när du kan börja gå med hundar nära dig.</p>
 <ul>
 <li>Du sätter ditt eget pris och får betalt för varje promenad</li>
 <li>Ung, äldre eller proffs: alla som gillar hundar är välkomna. För att få betalt behöver du F-skatt</li>
@@ -659,17 +676,19 @@ details[open] summary::after{content:"\2212"}
 <details><summary>Vem ser min hunds uppgifter?</summary><p>Bara de du väljer. Du delar per mottagare och kan ta tillbaka delningen när du vill. Allt lagras inom EU.</p></details>
 <details><summary>Hur gammal måste man vara?</summary><p>Från 15 år. Är du 15–17 år behöver du godkännande av en vårdnadshavare, som ser dina meddelanden och får besked när promenaden börjar och slutar. Varje promenad är betald, och för att få betalt via Koppel behöver du F-skatt. Den kan man få från 16 år, så under 16 år kan du skapa profil men inte bli bokad ännu. <a href="villkor.html#alder">Läs mer i villkoren</a></p></details>
 <details><summary>Hur loggar jag in? Behöver jag BankID?</summary><p>Du loggar in med Apple eller Google och anger förnamn och födelseår första gången. BankID eller Freja eID kommer senare som ett extra val.</p></details>
-<details><summary>När kan jag börja använda Koppel?</summary><p>Koppel 1.0 öppnar i hela Stockholm. Vi har inget datum än. Ställ dig i kö så mejlar vi när appen finns i App Store och Google Play.</p></details>
+<details><summary>När kan jag börja använda Koppel?</summary><p data-show="waitlist">Koppel 1.0 öppnar i hela Stockholm. Vi har inget datum än. Ställ dig i kö så mejlar vi när appen finns i App Store och Google Play.</p><p data-show="live">Nu, i hela Stockholm. <a href="https://apps.apple.com/se/app/koppel/id6843917349">Ladda ner Koppel i App Store</a> eller <a href="https://app.koppel.nu/">öppna webbappen</a>. Bor du utanför Stockholm? <a href="#ko">Säg till</a> så mejlar vi när Koppel kommer till din stad.</p></details>
 </div>
 </section>
 
 <section id="ko" class="wrap" style="padding-top:88px;padding-bottom:64px" aria-labelledby="ko-rubrik">
 <div class="queue on-dark">
 <div style="flex:1 1 360px">
-<h2 id="ko-rubrik" style="margin:0 0 12px;font-size:clamp(32px,4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-0.025em">Var med från början</h2>
-<p style="margin:0 0 12px;font-size:18px;line-height:1.55;color:#E3EEE7">Ställ dig i kö så mejlar vi när Koppel öppnar i Stockholm.</p>
-<p style="margin:0;font-size:16px;line-height:1.55;color:#E3EEE7">Vi använder adressen bara för att berätta om Koppel, och tar bort den när du ber oss.</p>
-<p style="margin:12px 0 0;font-size:16px;line-height:1.55;color:#E3EEE7">Vill du gå med hundar? <a href="#promenadvan" style="color:#FFFFFF;font-weight:700">Anmäl dig som promenadvän</a>.</p>
+<h2 id="ko-rubrik" style="margin:0 0 12px;font-size:clamp(32px,4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-0.025em"><span data-show="waitlist">Var med från början</span><span data-show="live">Koppel finns i App Store</span></h2>
+<p class="ko-lead" data-show="waitlist">Ställ dig i kö så mejlar vi när Koppel öppnar i Stockholm.</p>
+<p class="ko-lead" data-show="live">Bor du i Stockholm? Ladda ner appen och kom igång.</p>
+<a class="ko-store" href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Ladda ner i App Store</a>
+<p class="ko-lead" data-show="live" style="font-weight:700;color:#FFFFFF">Bor du utanför Stockholm? Säg till när Koppel kommer till din stad.</p>
+<p class="ko-small">Vill du gå med hundar? <a href="#promenadvan" style="color:#FFFFFF;font-weight:700">Anmäl dig som promenadvän</a>.</p>
 <svg class="queue-dog" viewBox="20 30 210 200" aria-hidden="true" focusable="false" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
 <path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
@@ -684,23 +703,62 @@ details[open] summary::after{content:"\2212"}
 <circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/>
 </svg>
 </div>
-<div id="ko-tack" role="status" tabindex="-1" hidden style="flex:1 1 360px;margin:0;padding:20px;border-radius:20px;background:#FFFFFF;color:#1F4F39;font-size:18px;line-height:1.5"><p style="margin:0 0 8px;font-weight:700">Nu öppnas ditt e-postprogram.</p><p style="margin:0">Skicka mejlet så står du i kö. Öppnades inget? Mejla <a href="mailto:support@koppel.nu?subject=K%C3%B6%20till%20Koppel">support@koppel.nu</a>.</p></div>
-<!--
-  TODO(e-postverktyg): Kön har ingen backend. Formuläret öppnar i dag besökarens e-postprogram
-  (mailto) med ett färdigt mejl till support@koppel.nu. Inget e-postverktyg är valt.
-  När ett verktyg finns (med servrar inom EU och ett personuppgiftsbiträdesavtal): sätt formulärets
-  action till verktygets adress, ta bort enctype och mailto-koden i skriptet längst ned, och lägg till
-  kölistan i integritet.html.
--->
-<form id="ko-form" action="mailto:support@koppel.nu?subject=K%C3%B6%20till%20Koppel" method="post" enctype="text/plain" style="flex:1 1 360px;display:flex;flex-direction:column;gap:12px">
-<label for="ko-epost" style="font-size:16px;font-weight:700">E-postadress</label>
-<input id="ko-epost" class="field" type="email" name="epost" required autocomplete="email" inputmode="email" aria-describedby="ko-epost-hint" style="margin-top:-6px">
-<span id="ko-epost-hint" style="margin-top:-4px;font-size:15px;color:#E3EEE7">Till exempel namn@exempel.se</span>
-<label for="ko-roll" style="font-size:16px;font-weight:700">Jag är intresserad som</label>
-<select id="ko-roll" class="field" name="roll" style="margin-top:-6px;padding:0 12px"><option>Hundägare</option><option>Hunddagis eller pensionat</option><option>Veterinärklinik</option><option>Försäkringsbolag</option><option>Annan partner</option></select>
-<button type="submit" style="height:56px;margin-top:4px;border:none;border-radius:28px;background:#F2B544;color:#16211B;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer" aria-describedby="ko-hur">Ställ mig i kö</button>
-<p id="ko-hur" style="margin:0;font-size:15px;line-height:1.5;color:#E3EEE7">Knappen öppnar ditt e-postprogram med ett färdigt mejl. Skicka det så står du i kö. Inget e-postprogram? Mejla <a href="mailto:support@koppel.nu?subject=K%C3%B6%20till%20Koppel" style="color:#FFFFFF;font-weight:700">support@koppel.nu</a> med ämnet &rdquo;Kö till Koppel&rdquo;.</p>
+<div class="ko-box">
+<noscript><p class="join-small" style="font-size:17px">Formuläret behöver JavaScript. Slå på JavaScript i webbläsaren och ladda om sidan, eller mejla <a href="mailto:support@koppel.nu?subject=K%C3%B6%20till%20Koppel">support@koppel.nu</a> med ämnet &rdquo;Kö till Koppel&rdquo; och din stad.</p></noscript>
+<div id="ko-klart" class="join-done" role="status" tabindex="-1" hidden><h3>Tack! Du står i kö.</h3><p><span id="ko-klart-text">Vi mejlar dig när Koppel öppnar i Stockholm.</span> Vill du inte stå kvar? Mejla <a href="mailto:support@koppel.nu?subject=Ta%20bort%20mig%20fr%C3%A5n%20k%C3%B6n">support@koppel.nu</a>, så tar vi bort dig.</p></div>
+<!-- Skickas till Edge Function launch-waitlist på Koppels server (koppelCode, ADR 0179). Publicera inte sidan förrän funktionen finns i produktion. -->
+<form id="ko-form" class="join-form" action="https://app.koppel.nu/functions/v1/launch-waitlist" method="post" novalidate hidden>
+<div id="ko-fel" class="err-summary" tabindex="-1" hidden></div>
+<div class="f">
+<label for="ko-epost">E-postadress</label>
+<span id="ko-epost-hint" class="hint">Till exempel namn@exempel.se</span>
+<input id="ko-epost" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="ko-epost-hint ko-epost-fel">
+<p id="ko-epost-fel" class="err" hidden></p>
+</div>
+<div class="f" data-show="live">
+<label for="ko-stad">Stad</label>
+<span id="ko-stad-hint" class="hint">Där du vill använda Koppel</span>
+<select id="ko-stad" name="city_choice" aria-describedby="ko-stad-hint ko-stad-fel">
+<option value="">Välj stad</option>
+<option>Göteborg</option>
+<option>Malmö</option>
+<option>Uppsala</option>
+<option>Västerås</option>
+<option>Örebro</option>
+<option>Linköping</option>
+<option>Helsingborg</option>
+<option>Jönköping</option>
+<option>Norrköping</option>
+<option>Lund</option>
+<option>Umeå</option>
+<option>Gävle</option>
+<option value="annan">Annan ort</option>
+</select>
+<p id="ko-stad-fel" class="err" hidden></p>
+</div>
+<div class="f" id="ko-ort-falt" hidden>
+<label for="ko-ort">Ort</label>
+<input id="ko-ort" name="city_other" type="text" maxlength="60" autocomplete="address-level2" aria-describedby="ko-ort-fel">
+<p id="ko-ort-fel" class="err" hidden></p>
+</div>
+<div class="f">
+<label for="ko-roll">Jag är intresserad som (valfritt)</label>
+<select id="ko-roll" name="wants">
+<option value="">Välj om du vill</option>
+<option value="owner">Hundägare</option>
+<option value="walker">Promenadvän</option>
+<option value="business">Hunddagis, veterinär eller försäkring</option>
+</select>
+</div>
+<div class="trap" aria-hidden="true"><label for="ko-webbplats">Lämna tomt</label><input id="ko-webbplats" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="f">
+<div class="check"><input id="ko-samtycke" name="consent" type="checkbox" required aria-describedby="ko-samtycke-hint ko-samtycke-fel"><label for="ko-samtycke"><span data-show="waitlist">Mejla mig när Koppel öppnar</span><span data-show="live">Mejla mig när Koppel kommer till min stad</span></label></div>
+<span id="ko-samtycke-hint" class="hint">Vi använder adressen bara för att berätta när Koppel öppnar, och tar bort den när du ber oss eller 30 dagar efter att vi mejlat. <a href="integritet.html#ko">Så hanterar vi uppgifterna</a></span>
+<p id="ko-samtycke-fel" class="err" hidden></p>
+</div>
+<button type="submit" class="btn"><span data-show="waitlist">Ställ mig i kö</span><span data-show="live">Säg till mig</span></button>
 </form>
+</div>
 </div>
 </section>
 </main>
@@ -708,28 +766,199 @@ details[open] summary::after{content:"\2212"}
 <footer class="site-foot">
 <div class="wrap">
 <div><p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#16211B">Koppel</p><p style="margin:0">Raztech Innovations AB · Sverige</p></div>
-<!-- TODO(lansering): lägg till märkena för App Store och Google Play här och i hero när appen finns i butikerna. -->
-<nav aria-label="Kontakt och villkor"><a href="https://app.koppel.nu/">Webbappen</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="integritet.html">Integritetspolicy</a><a href="villkor.html">Användarvillkor</a><a href="tillganglighet.html">Tillgänglighetsredogörelse</a></nav>
+<!-- App Store-länken visas med data-launch="live" på body. TODO(lansering): Google Play när appen finns där. -->
+<nav aria-label="Kontakt och villkor"><a href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Koppel i App Store</a><a href="https://app.koppel.nu/">Webbappen</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="integritet.html">Integritetspolicy</a><a href="villkor.html">Användarvillkor</a><a href="tillganglighet.html">Tillgänglighetsredogörelse</a></nav>
 </div>
 </footer>
 <script>
+// Ställ dig i kö (ADR 0179 i koppelCode). Skickar e-post, stad, roll (valfri) och samtycke till
+// Koppels Edge Function launch-waitlist (formulärets action). Före lanseringen (body
+// data-launch="waitlist") är staden alltid Stockholm; efter den (data-launch="live") väljer man en
+// annan stad eller skriver sin ort. Utan JavaScript visas en <noscript>-text.
 (function () {
-  // TODO(e-postverktyg): byt mailto mot ett e-postverktyg när ett är valt (se kommentaren vid formuläret).
   var form = document.getElementById('ko-form');
-  var thanks = document.getElementById('ko-tack');
-  if (!form || !thanks) return;
+  var done = document.getElementById('ko-klart');
+  var doneText = document.getElementById('ko-klart-text');
+  var summary = document.getElementById('ko-fel');
+  if (!form || !done || !summary || !window.fetch) return;
+  form.hidden = false;
+  var live = document.body.getAttribute('data-launch') === 'live';
+  // Datumet på integritetspolicyn som formuläret hänvisar till (Edge Functionen känner igen det).
+  var CONSENT_VERSION = '2026-12-13';
+  var button = form.querySelector('button[type="submit"]');
+  var buttonText = button.innerHTML;
+  var choice = form.elements.city_choice;
+  var other = form.elements.city_other;
+  var otherField = document.getElementById('ko-ort-falt');
+  var fields = [
+    { name: 'email', id: 'ko-epost' },
+    { name: 'city', id: 'ko-stad' },
+    { name: 'city_other', id: 'ko-ort' },
+    { name: 'consent', id: 'ko-samtycke' }
+  ];
+  var MESSAGES = {
+    email: { missing: 'Skriv din e-postadress.', invalid: 'Skriv e-postadressen som namn@exempel.se.' },
+    city: { missing: 'Välj en stad.', invalid: 'Välj en stad i listan.' },
+    city_other: {
+      missing: 'Skriv vilken ort du bor i.',
+      invalid: 'Skriv orten med bokstäver, till exempel Kiruna.',
+      stockholm: 'Koppel finns redan i Stockholm. Ladda ner appen i App Store.'
+    },
+    consent: { missing: 'Kryssa i rutan om du vill att vi mejlar dig.', invalid: 'Kryssa i rutan om du vill att vi mejlar dig.' }
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function showOther() {
+    var annan = live && choice.value === 'annan';
+    otherField.hidden = !annan;
+    if (!annan) other.value = '';
+  }
+  choice.addEventListener('change', showOther);
+  showOther();
+
+  // En ort skriven med bara små eller bara stora bokstäver får stor bokstav först (som i Koppel).
+  function tidy(text) {
+    if (text !== text.toLowerCase() && text !== text.toUpperCase()) return text;
+    return text.toLowerCase().replace(/(^|[ -])(\S)/g, function (m, sep, ch) { return sep + ch.toUpperCase(); });
+  }
+
+  // Staden som skickas: Stockholm före lanseringen, annars den valda eller den skrivna orten.
+  function city() {
+    if (!live) return 'Stockholm';
+    if (choice.value === 'annan') return tidy(other.value.replace(/\s+/g, ' ').trim());
+    return choice.value;
+  }
+
+  function check() {
+    var errors = {};
+    var email = form.elements.email.value.trim();
+    if (!email) errors.email = MESSAGES.email.missing;
+    else if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) errors.email = MESSAGES.email.invalid;
+    if (live) {
+      if (!choice.value) errors.city = MESSAGES.city.missing;
+      else if (choice.value === 'annan') {
+        var typed = city();
+        if (!typed) errors.city_other = MESSAGES.city_other.missing;
+        else if (typed.length > 60 || !/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ .'’-]*$/.test(typed)) errors.city_other = MESSAGES.city_other.invalid;
+        else if (/^(stockholm|sthlm)$/i.test(typed)) errors.city_other = MESSAGES.city_other.stockholm;
+      }
+    }
+    if (!form.elements.consent.checked) errors.consent = MESSAGES.consent.missing;
+    return errors;
+  }
+
+  function clearErrors() {
+    fields.forEach(function (f) {
+      var input = el(f.id);
+      var message = el(f.id + '-fel');
+      input.removeAttribute('aria-invalid');
+      message.textContent = '';
+      message.hidden = true;
+    });
+    summary.hidden = true;
+    summary.textContent = '';
+    summary.removeAttribute('role');
+  }
+
+  function showErrors(errors) {
+    var list = document.createElement('ul');
+    fields.forEach(function (f) {
+      if (!errors[f.name]) return;
+      var input = el(f.id);
+      var message = el(f.id + '-fel');
+      input.setAttribute('aria-invalid', 'true');
+      message.textContent = errors[f.name];
+      message.hidden = false;
+      var item = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = '#' + f.id;
+      link.textContent = errors[f.name];
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        input.focus();
+      });
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+    var title = document.createElement('h3');
+    title.textContent = 'Rätta det här först';
+    summary.appendChild(title);
+    summary.appendChild(list);
+    summary.hidden = false;
+    summary.focus();
+  }
+
+  function showProblem(text) {
+    var title = document.createElement('h3');
+    title.textContent = 'Det gick inte att skicka';
+    var body = document.createElement('p');
+    body.innerHTML = text;
+    summary.appendChild(title);
+    summary.appendChild(body);
+    summary.setAttribute('role', 'alert');
+    summary.hidden = false;
+    summary.focus();
+  }
+
+  var MAIL = 'mejla <a href="mailto:support@koppel.nu?subject=K%C3%B6%20till%20Koppel">support@koppel.nu</a>';
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    if (!form.reportValidity()) return;
-    var email = form.elements.epost.value.trim();
-    var role = form.elements.roll.value;
-    var body = 'Hej!\n\nJag vill stå i kö till Koppel.\n\nE-post: ' + email + '\nJag är intresserad som: ' + role + '\n';
-    window.location.href = 'mailto:support@koppel.nu'
-      + '?subject=' + encodeURIComponent('Kö till Koppel: ' + role)
-      + '&body=' + encodeURIComponent(body);
-    form.hidden = true;
-    thanks.hidden = false;
-    thanks.focus();
+    clearErrors();
+    var errors = check();
+    if (Object.keys(errors).length > 0) {
+      showErrors(errors);
+      return;
+    }
+    var chosen = city();
+    button.disabled = true;
+    button.textContent = 'Skickar …';
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: form.elements.email.value.trim(),
+        city: chosen,
+        wants: form.elements.wants.value || null,
+        consent: form.elements.consent.checked,
+        consent_version: CONSENT_VERSION,
+        website: form.elements.website.value
+      })
+    }).then(function (response) {
+      if (response.ok) {
+        doneText.textContent = live
+          ? 'Vi mejlar dig när Koppel kommer till ' + chosen + '.'
+          : 'Vi mejlar dig när Koppel öppnar i Stockholm.';
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        return;
+      }
+      if (response.status === 400) {
+        return response.json().then(function (body) {
+          var bad = {};
+          (body && body.fields || []).forEach(function (name) {
+            if (name === 'city' && live) {
+              if (choice.value === 'annan') bad.city_other = MESSAGES.city_other.invalid;
+              else bad.city = MESSAGES.city.invalid;
+            } else if (MESSAGES[name] && name !== 'city') bad[name] = MESSAGES[name].invalid;
+          });
+          if (Object.keys(bad).length > 0) showErrors(bad);
+          else showProblem('Något i formuläret blev fel. Ladda om sidan och försök igen. Fungerar det inte, ' + MAIL + '.');
+        });
+      }
+      if (response.status === 429) {
+        showProblem('Du har skickat flera gånger på kort tid. Vänta en timme och försök igen.');
+        return;
+      }
+      showProblem('Försök igen om en stund. Fungerar det inte, ' + MAIL + '.');
+    }).catch(function () {
+      showProblem('Kontrollera din internetanslutning och försök igen. Fungerar det inte, ' + MAIL + '.');
+    }).then(function () {
+      button.disabled = false;
+      button.innerHTML = buttonText;
+    });
   });
 })();
 </script>
