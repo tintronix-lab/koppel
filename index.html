@@ -273,6 +273,12 @@ details[open] summary::after{content:"\2212"}
 .join-form button{border:none;cursor:pointer;font-family:inherit;align-self:flex-start}
 .join-form button[disabled]{cursor:progress;opacity:.8}
 .trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.f textarea{width:100%;min-height:120px;padding:12px 16px;border-radius:14px;border:2px solid #5A6760;font-family:inherit;font-size:18px;line-height:1.5;color:var(--ink);background:#FFFFFF;box-sizing:border-box;resize:vertical}
+/* Grundare (ADR 0184): the white form inside the dark Koppel Företag block keeps dark text and a dark focus ring. */
+.gr-box{color:var(--ink);align-self:stretch}
+.on-dark .gr-box :focus-visible{outline-color:var(--ink)}
+.gr-box h3{margin:0;font-size:22px;font-weight:800}
+.gr-open{align-self:flex-start;height:52px;padding:0 24px;background:#F2B544;color:#16211B;font-size:16px;border:none;cursor:pointer;font-family:inherit}
 .err-summary{border:2px solid #B3261E;border-radius:16px;padding:16px 18px;background:#FDECEA;color:var(--ink)}
 .err-summary h3{margin:0 0 6px;font-size:18px;font-weight:800}
 .err-summary ul{margin:0;padding-left:22px;font-size:16px;line-height:1.7}
@@ -645,7 +651,68 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 </div>
 <p style="margin:0;font-size:15px;line-height:1.6;color:#CFD8D2">Priser exklusive moms, per anläggning. Betala per år och få två månader gratis. Hundvaktsföretag betalar också lägre avgift per bokning ju högre paket: 12 % med brons, 10 % med silver och 8 % med guld. Klinikkedjor: pris på förfrågan. Försäkringsbolag: partneravtal. Paketen ger märke och fler sätt att visa upp er, aldrig en plats i listan.</p>
 <p style="margin:0;padding:12px 16px;border-radius:14px;background:rgba(242,181,68,0.14);font-size:16px;line-height:1.55;color:#FFFFFF"><strong>Grundare i Stockholm:</strong> brons är gratis fram till sex månader efter lanseringen, och priset 249 kr är sedan låst för er.</p>
-<a href="mailto:support@koppel.nu?subject=Grundare%20i%20Koppel%20F%C3%B6retag" class="btn" style="align-self:flex-start;height:52px;padding:0 24px;background:#F2B544;color:#16211B;font-size:16px">Bli grundare i Koppel</a>
+<noscript><a href="mailto:support@koppel.nu?subject=Grundare%20i%20Koppel%20F%C3%B6retag" class="btn" style="align-self:flex-start;height:52px;padding:0 24px;background:#F2B544;color:#16211B;font-size:16px">Bli grundare i Koppel</a></noscript>
+<button type="button" id="gr-oppna" class="btn gr-open" aria-expanded="false" aria-controls="gr" hidden>Bli grundare i Koppel</button>
+<div id="gr" class="join-box gr-box" hidden>
+<div id="gr-klart" class="join-done" role="status" tabindex="-1" hidden><h3>Tack! Vi hör av oss.</h3><p>Vi har skickat ett mejl till dig. Vill du komma igång direkt kan du <a href="https://app.koppel.nu/portal/business/signup/">anmäla verksamheten</a> redan nu. Läs gärna <a href="villkor-foretag.html">villkoren för Koppel Företag</a>.</p></div>
+<!-- Skickas till Edge Function founder-interest på Koppels server (koppelCode, ADR 0184). Publicera inte sidan förrän funktionen finns i produktion. -->
+<form id="gr-form" class="join-form" action="https://app.koppel.nu/functions/v1/founder-interest" method="post" novalidate aria-labelledby="gr-rubrik">
+<h3 id="gr-rubrik">Bli grundare i Koppel</h3>
+<p class="join-small">Berätta om verksamheten så hör vi av oss. Alla fält måste fyllas i om inget annat står.</p>
+<div id="gr-fel" class="err-summary" tabindex="-1" hidden></div>
+<div class="f">
+<label for="gr-namn">Verksamhetens namn</label>
+<input id="gr-namn" name="business_name" type="text" required maxlength="100" autocomplete="organization" aria-describedby="gr-namn-fel">
+<p id="gr-namn-fel" class="err" hidden></p>
+</div>
+<div class="f">
+<label for="gr-typ">Typ av verksamhet</label>
+<select id="gr-typ" name="business_type" required aria-describedby="gr-typ-fel">
+<option value="">Välj typ</option>
+<option value="daycare">Hunddagis</option>
+<option value="boarding">Hundpensionat</option>
+<option value="clinic">Veterinärklinik</option>
+<option value="walker_company">Hundvaktsföretag</option>
+<option value="other">Annat</option>
+</select>
+<p id="gr-typ-fel" class="err" hidden></p>
+</div>
+<div class="f">
+<label for="gr-fornamn">Ditt förnamn</label>
+<input id="gr-fornamn" name="first_name" type="text" required maxlength="50" autocomplete="given-name" aria-describedby="gr-fornamn-fel">
+<p id="gr-fornamn-fel" class="err" hidden></p>
+</div>
+<div class="f">
+<label for="gr-epost">E-postadress</label>
+<span id="gr-epost-hint" class="hint">Till exempel namn@exempel.se</span>
+<input id="gr-epost" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="gr-epost-hint gr-epost-fel">
+<p id="gr-epost-fel" class="err" hidden></p>
+</div>
+<div class="f">
+<label for="gr-telefon">Telefon (valfritt)</label>
+<input id="gr-telefon" name="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="gr-telefon-fel">
+<p id="gr-telefon-fel" class="err" hidden></p>
+</div>
+<div class="f">
+<label for="gr-ort">Ort eller område</label>
+<input id="gr-ort" name="city" type="text" required maxlength="60" autocomplete="address-level2" aria-describedby="gr-ort-fel">
+<p id="gr-ort-fel" class="err" hidden></p>
+</div>
+<div class="f">
+<label for="gr-meddelande">Meddelande (valfritt)</label>
+<span id="gr-meddelande-hint" class="hint">Högst 1 000 tecken. Skriv inga personnummer.</span>
+<textarea id="gr-meddelande" name="message" maxlength="1000" aria-describedby="gr-meddelande-hint gr-meddelande-fel"></textarea>
+<p id="gr-meddelande-fel" class="err" hidden></p>
+</div>
+<div class="trap" aria-hidden="true"><label for="gr-webbplats">Lämna tomt</label><input id="gr-webbplats" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="f">
+<div class="check"><input id="gr-samtycke" name="consent" type="checkbox" required aria-describedby="gr-samtycke-hint gr-samtycke-fel"><label for="gr-samtycke">Kontakta mig om att bli grundare</label></div>
+<span id="gr-samtycke-hint" class="hint">Vi sparar uppgifterna tills vi har hört av oss, och högst 18 månader. <a href="integritet.html#grundare">Så hanterar vi uppgifterna</a></span>
+<p id="gr-samtycke-fel" class="err" hidden></p>
+</div>
+<button type="submit" class="btn">Skicka</button>
+</form>
+</div>
 <a class="textlink" href="https://app.koppel.nu/portal/" style="align-self:flex-start;color:#FFFFFF">Logga in i Koppel Företag</a>
 <a class="textlink" href="villkor-foretag.html" style="align-self:flex-start;color:#FFFFFF">Villkor för Koppel Företag</a>
 </div>
@@ -1105,6 +1172,184 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
     }).then(function () {
       button.disabled = false;
       button.textContent = 'Anmäl intresse';
+    });
+  });
+})();
+</script>
+<script>
+// Bli grundare i Koppel (ADR 0184). Knappen öppnar formuläret, som skickar verksamhet, kontakt och
+// samtycke till Koppels Edge Function founder-interest (formulärets action). Utan JavaScript visas
+// den gamla mejllänken (<noscript>).
+(function () {
+  var open = document.getElementById('gr-oppna');
+  var box = document.getElementById('gr');
+  var form = document.getElementById('gr-form');
+  var done = document.getElementById('gr-klart');
+  var summary = document.getElementById('gr-fel');
+  if (!open || !box || !form || !done || !summary || !window.fetch) return;
+  open.hidden = false;
+  open.addEventListener('click', function () {
+    var show = box.hidden;
+    box.hidden = !show;
+    open.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (show && !form.hidden) document.getElementById('gr-namn').focus();
+  });
+  // Datumet på integritetspolicyn som formuläret hänvisar till (Edge Functionen känner igen det).
+  var CONSENT_VERSION = '2026-12-14';
+  var button = form.querySelector('button[type="submit"]');
+  var MAIL = 'mejla <a href="mailto:support@koppel.nu?subject=Grundare%20i%20Koppel%20F%C3%B6retag">support@koppel.nu</a>';
+  var fields = [
+    { name: 'business_name', id: 'gr-namn' },
+    { name: 'business_type', id: 'gr-typ' },
+    { name: 'first_name', id: 'gr-fornamn' },
+    { name: 'email', id: 'gr-epost' },
+    { name: 'phone', id: 'gr-telefon' },
+    { name: 'city', id: 'gr-ort' },
+    { name: 'message', id: 'gr-meddelande' },
+    { name: 'consent', id: 'gr-samtycke' }
+  ];
+  var MESSAGES = {
+    business_name: { missing: 'Skriv verksamhetens namn.', invalid: 'Skriv 2–100 tecken, utan < och >.' },
+    business_type: { missing: 'Välj typ av verksamhet.', invalid: 'Välj en typ i listan.' },
+    first_name: { missing: 'Skriv ditt förnamn.', invalid: 'Skriv högst 50 tecken, utan < och >.' },
+    email: { missing: 'Skriv din e-postadress.', invalid: 'Skriv e-postadressen som namn@exempel.se.' },
+    phone: { invalid: 'Skriv bara siffror, mellanslag, bindestreck och plus.' },
+    city: { missing: 'Skriv orten eller området.', invalid: 'Skriv orten med bokstäver, till exempel Sollentuna.' },
+    message: { invalid: 'Skriv högst 1 000 tecken, utan < och >.' },
+    consent: { missing: 'Kryssa i rutan så att vi får kontakta dig.', invalid: 'Kryssa i rutan så att vi får kontakta dig.' }
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function value(name) { return form.elements[name].value.trim(); }
+
+  function check() {
+    var errors = {};
+    var name = value('business_name');
+    if (!name) errors.business_name = MESSAGES.business_name.missing;
+    else if (name.length < 2 || name.length > 100 || /[<>\u0000-\u001f\u007f]/.test(name)) errors.business_name = MESSAGES.business_name.invalid;
+    if (!form.elements.business_type.value) errors.business_type = MESSAGES.business_type.missing;
+    var first = value('first_name');
+    if (!first) errors.first_name = MESSAGES.first_name.missing;
+    else if (first.length > 50 || /[<>\u0000-\u001f\u007f]/.test(first)) errors.first_name = MESSAGES.first_name.invalid;
+    var email = value('email');
+    if (!email) errors.email = MESSAGES.email.missing;
+    else if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) errors.email = MESSAGES.email.invalid;
+    var phone = value('phone');
+    if (phone && !/^\+?[0-9 ()-]{6,20}$/.test(phone)) errors.phone = MESSAGES.phone.invalid;
+    var city = value('city');
+    if (!city) errors.city = MESSAGES.city.missing;
+    else if (city.length > 60 || !/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ .'’-]*$/.test(city)) errors.city = MESSAGES.city.invalid;
+    var message = value('message');
+    if (message.length > 1000 || /[<>]/.test(message)) errors.message = MESSAGES.message.invalid;
+    if (!form.elements.consent.checked) errors.consent = MESSAGES.consent.missing;
+    return errors;
+  }
+
+  function clearErrors() {
+    fields.forEach(function (f) {
+      var input = el(f.id);
+      var message = el(f.id + '-fel');
+      input.removeAttribute('aria-invalid');
+      message.textContent = '';
+      message.hidden = true;
+    });
+    summary.hidden = true;
+    summary.textContent = '';
+    summary.removeAttribute('role');
+  }
+
+  function showErrors(errors) {
+    var list = document.createElement('ul');
+    fields.forEach(function (f) {
+      if (!errors[f.name]) return;
+      var input = el(f.id);
+      var message = el(f.id + '-fel');
+      input.setAttribute('aria-invalid', 'true');
+      message.textContent = errors[f.name];
+      message.hidden = false;
+      var item = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = '#' + f.id;
+      link.textContent = errors[f.name];
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        input.focus();
+      });
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+    var title = document.createElement('h3');
+    title.textContent = 'Rätta det här först';
+    summary.appendChild(title);
+    summary.appendChild(list);
+    summary.hidden = false;
+    summary.focus();
+  }
+
+  function showProblem(text) {
+    var title = document.createElement('h3');
+    title.textContent = 'Det gick inte att skicka';
+    var body = document.createElement('p');
+    body.innerHTML = text;
+    summary.appendChild(title);
+    summary.appendChild(body);
+    summary.setAttribute('role', 'alert');
+    summary.hidden = false;
+    summary.focus();
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    clearErrors();
+    var errors = check();
+    if (Object.keys(errors).length > 0) {
+      showErrors(errors);
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Skickar …';
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        business_name: value('business_name'),
+        business_type: form.elements.business_type.value,
+        first_name: value('first_name'),
+        email: value('email'),
+        phone: value('phone'),
+        city: value('city'),
+        message: value('message'),
+        consent: form.elements.consent.checked,
+        consent_version: CONSENT_VERSION,
+        website: form.elements.website.value
+      })
+    }).then(function (response) {
+      if (response.ok) {
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        return;
+      }
+      if (response.status === 400) {
+        return response.json().then(function (body) {
+          var bad = {};
+          (body && body.fields || []).forEach(function (name) {
+            if (MESSAGES[name]) bad[name] = MESSAGES[name].invalid;
+          });
+          if (Object.keys(bad).length > 0) showErrors(bad);
+          else showProblem('Något i formuläret blev fel. Ladda om sidan och försök igen.');
+        });
+      }
+      if (response.status === 429) {
+        showProblem('Du har skickat flera gånger på kort tid. Vänta en timme och försök igen.');
+        return;
+      }
+      showProblem('Försök igen om en stund. Fungerar det inte, ' + MAIL + '.');
+    }).catch(function () {
+      showProblem('Kontrollera din internetanslutning och försök igen. Fungerar det inte, ' + MAIL + '.');
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = 'Skicka';
     });
   });
 })();
