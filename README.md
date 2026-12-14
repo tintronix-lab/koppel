@@ -12,10 +12,10 @@ Koppel 1.0 öppnar i hela Stockholm. För iPhone, Android och som webbapp i dato
 
 | | |
 | --- | --- |
-| **Promenader** | Boka en promenadvän eller hundvakt nära dig. De sätter sitt eget pris, med ett rekommenderat pris från Koppel som stöd, och du ser hela priset innan du bokar. |
-| **Promenader i området** | Promenadvänner och hundvakter annonserar när de går en runda. Få en notis och fråga om din hund får följa med. |
+| **Promenader** | Boka en hundvakt nära dig. De sätter sitt eget pris, med ett rekommenderat pris från Koppel som stöd, och du ser hela priset innan du bokar. |
+| **Promenader i området** | Hundvakter annonserar när de går en runda. Få en notis och fråga om din hund får följa med. |
 | **Hundpass** | Chipnummer, vaccinationer, försäkring, veterinär och beteende på ett ställe. Du väljer vad som delas, med vem, och kan ta tillbaka delningen när du vill. |
-| **Smart matchning** | Hundens storlek, energi och dragkraft matchas mot promenadvännens takt och vana. |
+| **Smart matchning** | Hundens storlek, energi och dragkraft matchas mot hundvaktens takt och vana. |
 | **Promenad i realtid** | Se var hunden är, få en bild under vägen och en rapport när promenaden är klar. |
 | **Betyg** | Hundägare betygsätter med 1–5 stjärnor efter varje bokning. Bara den som har bokat kan lämna betyg. |
 | **Hunddagis** | Dagens rapport med bilder, in- och utcheckning och lediga platser nära dig. |
@@ -29,11 +29,11 @@ Koppel 1.0 öppnar i hela Stockholm. För iPhone, Android och som webbapp i dato
 **För hundägare**
 
 1. Logga in med Apple eller Google och skapa hundpass.
-2. Få förslag på promenadvänner och hundvakter som passar din hund.
+2. Få förslag på hundvakter som passar din hund.
 3. Träffas först, boka och följ sedan promenaden live.
 4. Få bild och rapport när hunden är hemma, och lämna ett betyg.
 
-**För promenadvänner och hundvakter**
+**För hundvakter**
 
 1. Berätta om din takt, vilka hundar du gillar och ditt pris.
 2. Se hundar nära dig som passar just dig.
@@ -47,8 +47,8 @@ Alla priser till privatpersoner är inklusive moms.
 | | Pris | Vad ingår |
 | --- | --- | --- |
 | **Hundägare, medlemskap** | 79 kr/mån eller 699 kr/år | Ingen bokningsavgift, försäkring under promenaden, hundpass och påminnelser. Ingen bindningstid. |
-| **Hundägare utan medlemskap** | 29 kr per bokning | Plus promenadvännens eller hundvaktens eget pris. |
-| **Promenadvän** | Koppel tar 15 % av varje bokning | Du sätter ditt eget pris och får 85 %. Ingen fast kostnad och ingen avgift för att gå med. |
+| **Hundägare utan medlemskap** | 29 kr per bokning | Plus hundvaktens eget pris. |
+| **Hundvakt** | Koppel tar 15 % av varje bokning | Du sätter ditt eget pris och får 85 %. Ingen fast kostnad och ingen avgift för att gå med. |
 | **Hundvakt med företag** | 15 % utan paket, 12 % brons, 10 % silver, 8 % guld | Du får 85–92 % av varje bokning, beroende på företagets paket. |
 
 ## Trygghet
@@ -95,7 +95,7 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
   Use these as the privacy policy URL in App Store Connect and Google Play.
 - `villkor.html`, `tillganglighet.html`: terms and accessibility.
 
-Packages for promenadvänner and hundvakter (39/89/179 kr a month, fee 12/10/8 %) follow ADR 0053 in the app repo.
+Packages for hundvakter (dog walkers) (39/89/179 kr a month, fee 12/10/8 %) follow ADR 0053 in the app repo.
 
 ## Launch day switch
 
