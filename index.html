@@ -274,7 +274,7 @@ details[open] summary::after{content:"\2212"}
 .join-form button[disabled]{cursor:progress;opacity:.8}
 .trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 .f textarea{width:100%;min-height:120px;padding:12px 16px;border-radius:14px;border:2px solid #5A6760;font-family:inherit;font-size:18px;line-height:1.5;color:var(--ink);background:#FFFFFF;box-sizing:border-box;resize:vertical}
-/* Grundare (ADR 0184): the white form inside the dark Koppel Företag block keeps dark text and a dark focus ring. */
+/* Grundare (ADR 0185): the white form inside the dark Koppel Företag block keeps dark text and a dark focus ring. */
 .gr-box{color:var(--ink);align-self:stretch}
 .on-dark .gr-box :focus-visible{outline-color:var(--ink)}
 .gr-box h3{margin:0;font-size:22px;font-weight:800}
@@ -655,7 +655,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <button type="button" id="gr-oppna" class="btn gr-open" aria-expanded="false" aria-controls="gr" hidden>Bli grundare i Koppel</button>
 <div id="gr" class="join-box gr-box" hidden>
 <div id="gr-klart" class="join-done" role="status" tabindex="-1" hidden><h3>Tack! Vi hör av oss.</h3><p>Vi har skickat ett mejl till dig. Vill du komma igång direkt kan du <a href="https://app.koppel.nu/portal/business/signup/">anmäla verksamheten</a> redan nu. Läs gärna <a href="villkor-foretag.html">villkoren för Koppel Företag</a>.</p></div>
-<!-- Skickas till Edge Function founder-interest på Koppels server (koppelCode, ADR 0184). Publicera inte sidan förrän funktionen finns i produktion. -->
+<!-- Skickas till Edge Function founder-interest på Koppels server (koppelCode, ADR 0185). Publicera inte sidan förrän funktionen finns i produktion. -->
 <form id="gr-form" class="join-form" action="https://app.koppel.nu/functions/v1/founder-interest" method="post" novalidate aria-labelledby="gr-rubrik">
 <h3 id="gr-rubrik">Bli grundare i Koppel</h3>
 <p class="join-small">Berätta om verksamheten så hör vi av oss. Alla fält måste fyllas i om inget annat står.</p>
@@ -1177,7 +1177,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 })();
 </script>
 <script>
-// Bli grundare i Koppel (ADR 0184). Knappen öppnar formuläret, som skickar verksamhet, kontakt och
+// Bli grundare i Koppel (ADR 0185). Knappen öppnar formuläret, som skickar verksamhet, kontakt och
 // samtycke till Koppels Edge Function founder-interest (formulärets action). Utan JavaScript visas
 // den gamla mejllänken (<noscript>).
 (function () {
