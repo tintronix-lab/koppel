@@ -456,7 +456,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <div class="join">
 <div class="join-intro">
 <h2 class="h2" id="promenadvan-rubrik">Vill du bli hundvakt?</h2>
-<p><span data-show="waitlist">Koppel kommer snart till App Store.</span><span data-show="live">Koppel finns nu i App Store.</span> Anmäl ditt intresse nu, så mejlar vi dig när du kan börja gå med hundar nära dig.</p>
+<p><span data-show="waitlist">Koppel kommer snart till App Store.</span><span data-show="live">Koppel finns nu i App Store.</span> Anmäl ditt intresse nu, så mejlar vi dig när du kan börja gå med hundar nära dig. Bor du utanför Stockholm? <a href="#ko">Ställ dig i kö för din stad</a> och välj Hundvakt.</p>
 <ul>
 <li>Du sätter ditt eget pris och får betalt för varje promenad</li>
 <li>Ung, äldre eller proffs: alla som gillar hundar är välkomna</li>
@@ -766,7 +766,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <details><summary>Vem ser min hunds uppgifter?</summary><p>Bara de du väljer. Du delar per mottagare och kan ta tillbaka delningen när du vill. Allt lagras inom EU.</p></details>
 <details><summary>Hur gammal måste man vara?</summary><p>Från 15 år. Är du 15–17 år behöver du godkännande av en vårdnadshavare, som ser dina meddelanden och får besked när promenaden börjar och slutar. Varje promenad är betald, och för att få betalt via Koppel behöver du F-skatt. Den kan man få från 16 år, så under 16 år kan du skapa profil men inte bli bokad ännu. <a href="villkor.html#alder">Läs mer i villkoren</a></p></details>
 <details><summary>Hur loggar jag in? Behöver jag BankID?</summary><p>Du loggar in med Apple eller Google och anger förnamn och födelseår första gången. BankID eller Freja eID kommer senare som ett extra val.</p></details>
-<details><summary>När kan jag börja använda Koppel?</summary><p data-show="waitlist">Koppel 1.0 öppnar i hela Stockholm. Vi har inget datum än. Ställ dig i kö så mejlar vi när appen finns i App Store och Google Play.</p><p data-show="live">Nu, i hela Stockholm. <a href="https://apps.apple.com/se/app/koppel/id6843917349">Ladda ner Koppel i App Store</a> eller <a href="https://app.koppel.nu/">öppna webbappen</a>. Bor du utanför Stockholm? <a href="#ko">Säg till</a> så mejlar vi när Koppel kommer till din stad.</p></details>
+<details><summary>När kan jag börja använda Koppel?</summary><p data-show="waitlist">Koppel 1.0 öppnar i hela Stockholm. Vi har inget datum än. Ställ dig i kö så mejlar vi när appen finns i App Store och Google Play. Bor du utanför Stockholm? Välj din stad i kön, så mejlar vi när Koppel kommer dit.</p><p data-show="live">Nu, i hela Stockholm. <a href="https://apps.apple.com/se/app/koppel/id6843917349">Ladda ner Koppel i App Store</a> eller <a href="https://app.koppel.nu/">öppna webbappen</a>. Bor du utanför Stockholm? <a href="#ko">Säg till</a> så mejlar vi när Koppel kommer till din stad.</p></details>
 </div>
 </section>
 
@@ -774,11 +774,11 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <div class="queue on-dark">
 <div style="flex:1 1 360px">
 <h2 id="ko-rubrik" style="margin:0 0 12px;font-size:clamp(32px,4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-0.025em"><span data-show="waitlist">Var med från början</span><span data-show="live">Koppel finns i App Store</span></h2>
-<p class="ko-lead" data-show="waitlist">Ställ dig i kö så mejlar vi när Koppel öppnar i Stockholm.</p>
+<p class="ko-lead" data-show="waitlist">Koppel öppnar först i Stockholm. Ställ dig i kö för din stad, så mejlar vi när Koppel öppnar där.</p>
 <p class="ko-lead" data-show="live">Bor du i Stockholm? Ladda ner appen och kom igång.</p>
 <a class="ko-store" href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Ladda ner i App Store</a>
 <p class="ko-lead" data-show="live" style="font-weight:700;color:#FFFFFF">Bor du utanför Stockholm? Säg till när Koppel kommer till din stad.</p>
-<p class="ko-small">Vill du gå med hundar? <a href="#promenadvan" style="color:#FFFFFF;font-weight:700">Anmäl dig som hundvakt</a>.</p>
+<p class="ko-small">Vill du gå med hundar i Stockholm? <a href="#promenadvan" style="color:#FFFFFF;font-weight:700">Anmäl dig som hundvakt</a>. Bor du någon annanstans? Välj din stad här och Hundvakt.</p>
 <svg class="queue-dog" viewBox="20 30 210 200" aria-hidden="true" focusable="false" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
 <path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
@@ -805,11 +805,12 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <input id="ko-epost" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="ko-epost-hint ko-epost-fel">
 <p id="ko-epost-fel" class="err" hidden></p>
 </div>
-<div class="f" data-show="live">
+<div class="f">
 <label for="ko-stad">Stad</label>
 <span id="ko-stad-hint" class="hint">Där du vill använda Koppel</span>
 <select id="ko-stad" name="city_choice" aria-describedby="ko-stad-hint ko-stad-fel">
 <option value="">Välj stad</option>
+<option id="ko-stad-sthlm">Stockholm</option>
 <option>Göteborg</option>
 <option>Malmö</option>
 <option>Uppsala</option>
@@ -922,7 +923,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
   function el(id) { return document.getElementById(id); }
 
   function showOther() {
-    var annan = live && choice.value === 'annan';
+    var annan = choice.value === 'annan';
     otherField.hidden = !annan;
     if (!annan) other.value = '';
   }
@@ -935,9 +936,14 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
     return text.toLowerCase().replace(/(^|[ -])(\S)/g, function (m, sep, ch) { return sep + ch.toUpperCase(); });
   }
 
-  // Staden som skickas: Stockholm före lanseringen, annars den valda eller den skrivna orten.
+  // Efter lanseringen finns Koppel redan i Stockholm: då är kön bara för andra städer.
+  if (live) {
+    var sthlm = document.getElementById('ko-stad-sthlm');
+    if (sthlm) sthlm.remove();
+  }
+
+  // Staden som skickas: den valda eller den skrivna orten (före lanseringen också Stockholm).
   function city() {
-    if (!live) return 'Stockholm';
     if (choice.value === 'annan') return tidy(other.value.replace(/\s+/g, ' ').trim());
     return choice.value;
   }
@@ -947,14 +953,12 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
     var email = form.elements.email.value.trim();
     if (!email) errors.email = MESSAGES.email.missing;
     else if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) errors.email = MESSAGES.email.invalid;
-    if (live) {
-      if (!choice.value) errors.city = MESSAGES.city.missing;
-      else if (choice.value === 'annan') {
-        var typed = city();
-        if (!typed) errors.city_other = MESSAGES.city_other.missing;
-        else if (typed.length > 60 || !/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ .'’-]*$/.test(typed)) errors.city_other = MESSAGES.city_other.invalid;
-        else if (/^(stockholm|sthlm)$/i.test(typed)) errors.city_other = MESSAGES.city_other.stockholm;
-      }
+    if (!choice.value) errors.city = MESSAGES.city.missing;
+    else if (choice.value === 'annan') {
+      var typed = city();
+      if (!typed) errors.city_other = MESSAGES.city_other.missing;
+      else if (typed.length > 60 || !/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ .'’-]*$/.test(typed)) errors.city_other = MESSAGES.city_other.invalid;
+      else if (live && /^(stockholm|sthlm)$/i.test(typed)) errors.city_other = MESSAGES.city_other.stockholm;
     }
     if (!form.elements.consent.checked) errors.consent = MESSAGES.consent.missing;
     return errors;
@@ -1041,7 +1045,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
       if (response.ok) {
         doneText.textContent = live
           ? 'Vi mejlar dig när Koppel kommer till ' + chosen + '.'
-          : 'Vi mejlar dig när Koppel öppnar i Stockholm.';
+          : 'Vi mejlar dig när Koppel öppnar i ' + (/^(stockholm|sthlm)$/i.test(chosen) ? 'Stockholm' : chosen) + '.';
         form.hidden = true;
         done.hidden = false;
         done.focus();
