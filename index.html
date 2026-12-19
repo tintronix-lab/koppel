@@ -291,6 +291,15 @@ details[open] summary::after{content:"\2212"}
 .story .soon{margin-bottom:10px}
 .soon-note{margin:-8px 0 24px;max-width:760px;padding:14px 18px;border-radius:16px;background:var(--cream);color:#4A3206;font-size:16px;line-height:1.55}
 .safe-sub{margin:40px 0 16px;font-size:20px;font-weight:800}
+/* Under the hero's buttons: the way in for walkers, and the short tour (website review 2026-12-19). */
+.hero-also{margin:14px 0 0;font-size:17px;line-height:1.5}
+.hero-also a{font-weight:700}
+/* F-skatt, answered before it reads as a hurdle (website review 2026-12-19). */
+.fskatt-help{margin:20px 0 0;padding:18px 20px;border-radius:20px;background:var(--cream);color:#4A3206}
+.fskatt-help h3{margin:0 0 8px;font-size:19px;font-weight:800;color:#4A3206}
+.fskatt-help ol{margin:0;padding-left:22px;font-size:16px;line-height:1.55}
+.fskatt-help li+li{margin-top:4px}
+.fskatt-help a{color:#4A3206;font-weight:700}
 .safe h4{margin:0;font-size:18px;font-weight:700;line-height:1.3}
 .field{height:52px;padding:0 16px;border-radius:14px;border:2px solid #FFFFFF;font-family:inherit;font-size:17px;color:var(--ink);background:#FFFFFF}
 /* Launch day (ADR 0179 in koppelCode): <body data-launch="waitlist"> before the App Store launch,
@@ -314,6 +323,10 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 .site-foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
 .site-foot nav a{display:inline-flex;align-items:center;min-height:44px}
 </style>
+<!-- Structured data (website review 2026-12-19): who runs the site. Only facts the page already shows. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Koppel","legalName":"Raztech Innovations AB","url":"https://koppel.nu/","logo":"https://koppel.nu/assets/logo.svg","email":"support@koppel.nu","areaServed":"Stockholm","sameAs":["https://app.koppel.nu/"]}
+</script>
 </head>
 <!-- Launch day: change data-launch="waitlist" to data-launch="live" (App Store button, and the queue for other cities). -->
 <body data-launch="waitlist">
@@ -376,8 +389,8 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <a class="btn" href="#ko" data-show="waitlist">Ställ dig i kö</a>
 <a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Ladda ner i App Store</a>
 <a class="btn btn-ghost" href="https://app.koppel.nu/">Öppna webbappen</a>
-<a class="textlink" href="pitch.html">Koppel på 60 sekunder</a>
 </div>
+<p class="hero-also">Vill du gå med hundar? <a href="#promenadvan">Bli hundvakt</a>. Ny här? <a href="pitch.html">Koppel på 60 sekunder</a>.</p>
 <ul class="ticks">
 <li>Hela priset innan du bokar</li>
 <li>Logga in med Apple eller Google</li>
@@ -412,7 +425,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <div><p class="fact-n">109</p><p class="fact-t">hundar per 1 000 invånare</p></div>
 <div><p class="fact-n">0 kr</p><p class="fact-t">att gå med som hundvakt</p></div>
 </div>
-<p class="wrap src">Källa: Jordbruksverket via Konsumentguiden, 2024.</p>
+<p class="wrap src">Hundar i hela Sverige, inte Koppels användare. Källa: Jordbruksverket via Konsumentguiden, 2024.</p>
 </section>
 
 <section id="for-vem" class="wrap sec who" aria-labelledby="for-vem-rubrik">
@@ -446,9 +459,17 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <p><span data-show="waitlist">Koppel kommer snart till App Store.</span><span data-show="live">Koppel finns nu i App Store.</span> Anmäl ditt intresse nu, så mejlar vi dig när du kan börja gå med hundar nära dig.</p>
 <ul>
 <li>Du sätter ditt eget pris och får betalt för varje promenad</li>
-<li>Ung, äldre eller proffs: alla som gillar hundar är välkomna. För att få betalt behöver du F-skatt</li>
+<li>Ung, äldre eller proffs: alla som gillar hundar är välkomna</li>
 <li>Vi mejlar en gång, när du kan börja</li>
 </ul>
+<div class="fskatt-help">
+<h3>Vi hjälper dig med F-skatt</h3>
+<ol>
+<li>Ansök om F-skatt hos Skatteverket. Det kostar inget, och du kan ansöka från 16 år. <a href="https://skatteverket.se/foretag/drivaforetag/startaochregistrera/fochfaskatt">Så ansöker du</a></li>
+<li>Skriv i appen om du har enskild firma eller bolag.</li>
+<li>Koppel kollar din F-skatt i Skatteverkets register. Sedan kan hundägare boka dig, och du får betalt för varje promenad.</li>
+</ol>
+</div>
 </div>
 <div class="join-box">
 <noscript><p class="join-small" style="font-size:17px">Formuläret behöver JavaScript. Slå på JavaScript i webbläsaren och ladda om sidan, eller mejla <a href="mailto:support@koppel.nu?subject=Promenadv%C3%A4n">support@koppel.nu</a> med ditt förnamn och område.</p></noscript>
@@ -737,6 +758,8 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <div class="faq">
 <details><summary>Får jag betalt för att gå med hundar?</summary><p>Ja, för varje promenad. Du sätter ditt eget pris, med ett rekommenderat pris som stöd. För att få betalt via Koppel behöver du F-skatt; du sköter då själv skatten på det du tjänar. Koppel behåller 15 %, eller mindre med ett paket: 12 % med brons, 10 % med silver och 8 % med guld.</p></details>
 <details><summary>Vilket paket ska jag välja som hundvakt?</summary><p>Inget alls om du går ibland. Brons lönar sig från ungefär 1 300 kr i bokningar i månaden, silver från 2 500 kr och guld från 4 500 kr. Appen visar vad du hade behållit, och du kan byta eller sluta varje månad.</p></details>
+<details><summary>Är promenaderna försäkrade?</summary><p>Nej, inte via Koppel. Du som äger hunden ansvarar för skador som hunden orsakar, även när någon annan går med den. Kolla att din hemförsäkring eller hundförsäkring gäller då. En hundvakt med F-skatt driver en egen verksamhet och bör ha en ansvarsförsäkring. <a href="villkor.html#ansvar">Läs mer i villkoren</a></p></details>
+<details><summary>Hur skaffar jag F-skatt?</summary><p>Du ansöker hos Skatteverket, och det kostar inget. Du kan få F-skatt från 16 år. När du har den skriver du i appen om du har enskild firma eller bolag, och Koppel kollar den i Skatteverkets register. <a href="https://skatteverket.se/foretag/drivaforetag/startaochregistrera/fochfaskatt">Skatteverket om F-skatt</a></p></details>
 <details><summary>Vad händer om jag avbokar?</summary><p>Senast 24 timmar före får du tillbaka allt. Senare betalar du halva promenadpriset, som går till hundvakten. Avbokar hundvakten får du alltid tillbaka allt.</p></details>
 <details><summary>Hur fungerar betygen?</summary><p>Efter varje bokad promenad kan hundägaren ge 1–5 stjärnor och ett omdöme, en gång per bokning. Med färre än tre betyg står det Ny i stället för ett snitt. Betyg och sökordning går aldrig att köpa.</p></details>
 <details><summary>Kan flera i familjen dela samma hund?</summary><p>Ja. Bjud in fler ägare. Alla ser promenaderna och hundpasset, får notiserna och kan boka.</p></details>
@@ -838,6 +861,28 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 </div>
 </footer>
 <script>
+// Frågor och svar as structured data (FAQPage), read from the page itself: the same words as the
+// visible answers, and only the launch state that shows (data-launch on body).
+(function () {
+  var live = document.body.getAttribute('data-launch') === 'live';
+  var items = [];
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    var q = d.querySelector('summary');
+    var ps = Array.prototype.filter.call(d.querySelectorAll('p'), function (p) {
+      var show = p.getAttribute('data-show');
+      return !show || show === (live ? 'live' : 'waitlist');
+    });
+    if (!q || !ps.length) return;
+    var a = ps.map(function (p) { return p.textContent.trim(); }).join(' ');
+    items.push({ '@type': 'Question', name: q.textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: a } });
+  });
+  if (!items.length) return;
+  var el = document.createElement('script');
+  el.type = 'application/ld+json';
+  el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items });
+  document.head.appendChild(el);
+})();
+
 // Ställ dig i kö (ADR 0179 i koppelCode). Skickar e-post, stad, roll (valfri) och samtycke till
 // Koppels Edge Function launch-waitlist (formulärets action). Före lanseringen (body
 // data-launch="waitlist") är staden alltid Stockholm; efter den (data-launch="live") väljer man en
