@@ -12,6 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <meta name="theme-color" content="#2E6B4F">
+<link rel="canonical" href="https://koppel.nu/">
+<link rel="alternate" hreflang="sv" href="https://koppel.nu/">
+<link rel="alternate" hreflang="en" href="https://koppel.nu/en/">
+<link rel="alternate" hreflang="x-default" href="https://koppel.nu/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -44,6 +48,9 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 .btn-ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
 .btn-ghost:hover{background:#E3EDE7;color:var(--green-d)}
 .head-cta{display:flex;align-items:center;gap:10px}
+/* Language switch: a slim row above the sticky header, right-aligned like on the privacy pages. */
+.langbar .wrap{display:flex;justify-content:flex-end}
+.langlink{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .textlink{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
 /* Header */
@@ -348,6 +355,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
 </svg>
 <a class="skip" href="#innehall">Hoppa till innehållet</a>
+<div class="langbar"><div class="wrap"><a class="langlink" href="en/" lang="en" hreflang="en">In English</a></div></div>
 <header class="site-head">
 <div class="wrap">
 <a class="brand" href="#top" aria-label="Koppel, till början av sidan"><img src="assets/logo.svg" alt="" width="124" height="82"></a>

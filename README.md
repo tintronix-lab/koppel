@@ -87,7 +87,11 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
 
 ## Pages
 
-- `index.html`: the product page.
+- `index.html`: the product page (Swedish).
+- `en/index.html`: the same page in English (https://koppel.nu/en/). Keep the two in step: a copy or price change
+  on one goes on the other. Both have hreflang links to each other and a language link above the header. The
+  English forms post to the same Edge Functions with `"lang": "en"`; districts and city names stay Swedish.
+  The terms, the accessibility statement and `pitch.html` are Swedish only; the English page says so where it links to them.
 - `pitch.html`: "Koppel på 60 sekunder", the elevator pitch with screenshots from the app.
 - `integritet.html` (Swedish) and `privacy.html` (English): the privacy policy.
   - https://koppel.nu/integritet
@@ -99,7 +103,7 @@ Packages for hundvakter (dog walkers) (39/89/179 kr a month, fee 12/10/8 %) foll
 
 ## Launch day switch
 
-`index.html` has `<body data-launch="waitlist">` until the App Store approves Koppel 1.0. Change it
+`index.html` and `en/index.html` have `<body data-launch="waitlist">` until the App Store approves Koppel 1.0. Change it
 to `<body data-launch="live">` on launch day (one line): the header and hero button becomes
 "Ladda ner i App Store", and "Ställ dig i kö" becomes "Bor du utanför Stockholm? Säg till när
 Koppel kommer till din stad" with a city choice. Elements for one state carry `data-show="waitlist"`
