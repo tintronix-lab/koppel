@@ -78,6 +78,9 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 /* On a phone the list spans the screen under the header instead of hanging off the button. */
 @media (max-width:600px){.navmenu{position:static}.navmenu-panel{left:12px;right:12px;top:calc(100% + 6px);min-width:0}}
 @media (max-width:600px){.site-head .wrap{height:68px}.brand img{width:84px}.head-cta .btn-ghost{display:none}}
+/* After the launch the App Store button is wider than the queue button was: on phones it is the
+   first button under the heading, so the header keeps the logo and Meny (no overflow at 320 px). */
+@media (max-width:600px){body[data-launch="live"] .head-cta .btn:not(.btn-ghost){display:none}}
 
 /* Sections */
 .sec{padding-top:88px}
