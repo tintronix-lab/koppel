@@ -124,25 +124,26 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 }
 @keyframes leash{to{stroke-dashoffset:0}}
 @keyframes wag{from{transform:rotate(0)}to{transform:rotate(-10deg)}}
-/* Click or tap the dog (Enter or Space too): it curls up and spins after its tail, then sits as before. */
-.dog{cursor:pointer}
-.dog:focus{outline:none}
-.dog .hit{stroke:none}
-.dog:focus-visible .hit{stroke:#2E6B4F;stroke-width:2;stroke-dasharray:6 6;opacity:.6}
-.dog .sit{transform-box:fill-box;transform-origin:50% 100%}
-.dog .spin{opacity:0}
-.dog .curl,.dog .whooshes{transform-box:fill-box;transform-origin:50% 50%}
+/* Click or tap the dog (Enter or Space too): it turns round on the spot after its tail, twice, then sits as before. */
+.dogspin{position:absolute;left:5.646%;top:67.383%;width:32.854%;height:29.45%;cursor:pointer;transform-origin:50% 100%;border-radius:24px;-webkit-tap-highlight-color:transparent}
+.dogspin:focus{outline:none}
+.dogspin:focus-visible{outline:2px dashed #2E6B4F;outline-offset:4px}
 @media (prefers-reduced-motion:no-preference){
-  .dog.chase .sit{animation:sit-away 2.4s ease-in-out}
-  .dog.chase .spin{animation:spin-show 2.4s ease-in-out}
-  .dog.chase .curl{animation:spin 2.4s cubic-bezier(.5,0,.35,1)}
-  .dog.chase .whooshes{animation:whoosh 2.4s cubic-bezier(.5,0,.35,1)}
-  .dog.chase .tail{animation:wag .16s ease-in-out 2.2s 6 alternate}
+  .dogspin.chase{animation:turn 1.8s cubic-bezier(.45,.05,.35,1)}
+  .dogspin.chase .tail{animation:wag .1s ease-in-out 0s 18 alternate}
 }
-@keyframes sit-away{0%{opacity:1;transform:none}10%{opacity:0;transform:scale(.8) rotate(-8deg)}84%{opacity:0;transform:scale(.8)}92%{opacity:1;transform:translateY(-10px)}100%{opacity:1;transform:none}}
-@keyframes spin-show{0%,6%{opacity:0}14%,80%{opacity:1}88%,100%{opacity:0}}
-@keyframes spin{0%,8%{transform:rotate(0) scale(.85)}20%{transform:rotate(-200deg) scale(1)}80%{transform:rotate(-1060deg) scale(1)}90%,100%{transform:rotate(-1080deg) scale(.85)}}
-@keyframes whoosh{0%,8%{transform:rotate(0);opacity:0}25%,70%{opacity:.45}82%,100%{transform:rotate(-1260deg);opacity:0}}
+@keyframes turn{
+  0%{transform:perspective(800px) rotateY(0)}
+  12%{transform:perspective(800px) translateY(-5%) rotateY(-90deg) rotate(-2deg)}
+  24%{transform:perspective(800px) translateY(0) rotateY(-180deg)}
+  36%{transform:perspective(800px) translateY(-8%) rotateY(-270deg) rotate(2deg)}
+  48%{transform:perspective(800px) translateY(0) rotateY(-360deg)}
+  60%{transform:perspective(800px) translateY(-8%) rotateY(-450deg) rotate(-2deg)}
+  72%{transform:perspective(800px) translateY(0) rotateY(-540deg)}
+  84%{transform:perspective(800px) translateY(-5%) rotateY(-630deg)}
+  94%{transform:perspective(800px) translateY(0) rotateY(-720deg)}
+  97%{transform:perspective(800px) translateY(-2%) rotateY(-720deg)}
+  100%{transform:perspective(800px) rotateY(-720deg)}
 }
 
 /* Facts strip */
@@ -646,12 +647,14 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 </div>
 <div class="hero-art">
 <img src="assets/screens/02-hem.png" alt="Koppels hemskärm: Molly och Sixten, var och en med knappen Gå ut med hunden, och hundarnas år i promenader" width="270" height="584" fetchpriority="high">
-<svg viewBox="0 0 480 600" focusable="false" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<path class="leash" aria-hidden="true" pathLength="1" d="M105 454C70 430 22 392 40 334C56 284 132 292 130 240C128 192 52 196 50 152C48 116 84 98 112 92C138 86 150 64 138 48C126 32 100 40 104 60C107 76 124 86 112 92" stroke-width="3"/>
+<svg viewBox="0 0 480 600" aria-hidden="true" focusable="false" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path class="leash" pathLength="1" d="M105 454C70 430 22 392 40 334C56 284 132 292 130 240C128 192 52 196 50 152C48 116 84 98 112 92C138 86 150 64 138 48C126 32 100 40 104 60C107 76 124 86 112 92" stroke-width="3"/>
 <g transform="translate(-28 372) scale(.95)">
-<g class="dog" role="button" tabindex="0" aria-label="Låt hunden jaga sin svans">
-<rect class="hit" x="58" y="34" width="166" height="186" rx="24" fill="none" pointer-events="all"/>
-<g class="sit">
+<path d="M34 220H200" stroke-width="2" opacity=".3"/>
+</g>
+</svg>
+<div class="dogspin" role="button" tabindex="0" aria-label="Låt hunden jaga sin svans">
+<svg viewBox="58 34 166 186" aria-hidden="true" focusable="false" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
 <path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
 <circle cx="186" cy="58" r="2.6" fill="#2E6B4F" stroke="none"/>
@@ -663,35 +666,8 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <path class="tail" d="M98 208C80 208 66 198 62 182C59 170 63 160 70 155"/>
 <path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
 <circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/>
-</g>
-<g class="spin" transform="translate(30 20)">
-<g class="curl">
-<path d="M126 70C150 74 166 96 164 122C162 152 138 172 108 172C80 172 58 154 54 130C52 118 54 108 58 100"/>
-<path d="M118 92C132 98 140 110 138 124C136 140 122 150 106 150C92 150 82 142 78 130C76 122 78 114 82 108"/>
-<path d="M58 100C62 92 72 90 78 96C80 100 82 104 82 108"/>
-<path class="ctail" d="M64 94C56 80 58 64 70 56"/>
-<path d="M126 70C124 58 114 50 102 50C94 50 88 52 84 56C80 58 78 62 80 66C82 70 88 70 94 72C102 76 112 82 118 92"/>
-<circle cx="80" cy="60" r="3" fill="#2E6B4F" stroke="none"/>
-<path d="M84 67C88 69 92 69 96 66"/>
-<circle cx="100" cy="60" r="2.4" fill="#2E6B4F" stroke="none"/>
-<path d="M104 52C110 42 124 38 134 44C142 50 138 60 128 60C120 60 112 58 108 56"/>
-<path d="M121 69C124 78 122 86 118 92" stroke="#F2B544" stroke-width="5"/>
-<circle cx="124" cy="82" r="4" fill="#F2B544" stroke="none"/>
-<path d="M160 104C168 102 174 106 174 112"/>
-<path d="M162 140C170 142 172 150 168 154"/>
-<path d="M98 172C96 180 100 186 106 186"/>
-<path d="M66 156C60 162 60 170 66 172"/>
-</g>
-<g class="whooshes" stroke-width="2" opacity=".45">
-<path d="M178 92C186 108 186 128 178 146"/>
-<path d="M150 186C134 194 112 196 94 190"/>
-<path d="M44 150C38 136 38 118 44 104"/>
-</g>
-</g>
-</g>
-<path aria-hidden="true" d="M34 220H200" stroke-width="2" opacity=".3"/>
-</g>
 </svg>
+</div>
 </div>
 </section>
 
@@ -1762,9 +1738,10 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});
 </script>
 <script>
-// The hero dog curls up and spins after its tail when clicked or tapped (Enter or Space with the keyboard), then sits as before.
+// The hero dog turns round on the spot after its tail when clicked or tapped (Enter or Space with
+// the keyboard), then sits as before.
 (function () {
-  var dog = document.querySelector('.hero-art .dog');
+  var dog = document.querySelector('.hero-art .dogspin');
   if (!dog) return;
   var timer = 0;
   function chase() {
@@ -1772,8 +1749,7 @@ document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventList
     dog.classList.remove('chase');
     void dog.getBoundingClientRect();
     dog.classList.add('chase');
-    // The spin takes 2.4 s and the wag after it ends by 3.2 s.
-    timer = setTimeout(function () { dog.classList.remove('chase'); }, 3300);
+    timer = setTimeout(function () { dog.classList.remove('chase'); }, 1900);
   }
   dog.addEventListener('click', chase);
   dog.addEventListener('keydown', function (e) {
