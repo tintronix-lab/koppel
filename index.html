@@ -1784,9 +1784,8 @@ document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventList
   var dog = document.querySelector('.hero-art .dogspin');
   if (!dog) return;
   var timer = 0;
-  // The leash follows the collar: its dog end stays on the same point of the collar (where the
-  // collar starts, at the back of the neck) in whichever pose is on show, and is put back exactly
-  // when the dog sits again.
+  // The leash follows the collar: its dog end stays on the collar's left end (where it is clipped
+  // when the dog sits) in whichever pose is on show, and is put back exactly when the dog sits.
   var art = dog.parentNode;
   var svg = art.querySelector('svg');
   var leash = svg && svg.querySelector('.leash');
@@ -1802,12 +1801,17 @@ document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventList
     return dog.querySelector('.p-sit path[stroke="#F2B544"]');
   }
   function clipPoint() {
+    // The collar's left end on screen: the side the leash is clipped to when the dog sits, also
+    // when the chasing pose draws the collar mirrored.
     var c = collar();
-    var start = c.getPointAtLength(0);
-    var pt = svg.createSVGPoint();
-    pt.x = start.x;
-    pt.y = start.y;
-    return pt.matrixTransform(c.getScreenCTM()).matrixTransform(svg.getScreenCTM().inverse());
+    var toSvg = svg.getScreenCTM().inverse().multiply(c.getScreenCTM());
+    var ends = [c.getPointAtLength(0), c.getPointAtLength(c.getTotalLength())].map(function (e) {
+      var pt = svg.createSVGPoint();
+      pt.x = e.x;
+      pt.y = e.y;
+      return pt.matrixTransform(toSvg);
+    });
+    return ends[0].x <= ends[1].x ? ends[0] : ends[1];
   }
   var ticker = 0;
   function follow() {
