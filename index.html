@@ -124,6 +124,26 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 }
 @keyframes leash{to{stroke-dashoffset:0}}
 @keyframes wag{from{transform:rotate(0)}to{transform:rotate(-10deg)}}
+/* Click or tap the dog (Enter or Space too): it turns after its tail a few times, then stands as before. */
+.dog{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
+.dog:focus{outline:none}
+.dog .hit{stroke:none}
+.dog:focus-visible .hit{stroke:#2E6B4F;stroke-width:2;stroke-dasharray:6 6;opacity:.6}
+@media (prefers-reduced-motion:no-preference){
+  .dog.chase{animation:chase 1.7s cubic-bezier(.45,.05,.3,1)}
+  .dog.chase .tail{animation:wag .12s ease-in-out 0s 14 alternate}
+}
+@keyframes chase{
+  0%{transform:translateY(0) scaleX(1)}
+  14%{transform:translateY(-12px) scaleX(-1) rotate(-4deg)}
+  28%{transform:translateY(0) scaleX(1)}
+  42%{transform:translateY(-12px) scaleX(-1) rotate(-4deg)}
+  56%{transform:translateY(0) scaleX(1)}
+  70%{transform:translateY(-8px) scaleX(-1) rotate(-3deg)}
+  84%{transform:translateY(0) scaleX(1)}
+  92%{transform:translateY(-3px) scaleX(1)}
+  100%{transform:translateY(0) scaleX(1)}
+}
 
 /* Facts strip */
 .facts{background:var(--ink);color:#FFFFFF;margin-top:56px}
@@ -626,9 +646,11 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 </div>
 <div class="hero-art">
 <img src="assets/screens/02-hem.png" alt="Koppels hemskärm: Molly och Sixten, var och en med knappen Gå ut med hunden, och hundarnas år i promenader" width="270" height="584" fetchpriority="high">
-<svg viewBox="0 0 480 600" aria-hidden="true" focusable="false" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<path class="leash" pathLength="1" d="M105 454C70 430 22 392 40 334C56 284 132 292 130 240C128 192 52 196 50 152C48 116 84 98 112 92C138 86 150 64 138 48C126 32 100 40 104 60C107 76 124 86 112 92" stroke-width="3"/>
+<svg viewBox="0 0 480 600" focusable="false" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path class="leash" aria-hidden="true" pathLength="1" d="M105 454C70 430 22 392 40 334C56 284 132 292 130 240C128 192 52 196 50 152C48 116 84 98 112 92C138 86 150 64 138 48C126 32 100 40 104 60C107 76 124 86 112 92" stroke-width="3"/>
 <g transform="translate(-28 372) scale(.95)">
+<g class="dog" role="button" tabindex="0" aria-label="Låt hunden jaga sin svans">
+<rect class="hit" x="58" y="34" width="166" height="186" rx="24" fill="none" pointer-events="all"/>
 <path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
 <path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
 <circle cx="186" cy="58" r="2.6" fill="#2E6B4F" stroke="none"/>
@@ -640,7 +662,8 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <path class="tail" d="M98 208C80 208 66 198 62 182C59 170 63 160 70 155"/>
 <path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
 <circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/>
-<path d="M34 220H200" stroke-width="2" opacity=".3"/>
+</g>
+<path aria-hidden="true" d="M34 220H200" stroke-width="2" opacity=".3"/>
 </g>
 </svg>
 </div>
@@ -1711,6 +1734,25 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 </script>
 <script>
 document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});
+</script>
+<script>
+// The hero dog chases its tail when clicked or tapped (Enter or Space with the keyboard), then stands as before.
+(function () {
+  var dog = document.querySelector('.hero-art .dog');
+  if (!dog) return;
+  function chase() {
+    dog.classList.remove('chase');
+    void dog.getBoundingClientRect();
+    dog.classList.add('chase');
+  }
+  dog.addEventListener('click', chase);
+  dog.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chase(); }
+  });
+  dog.addEventListener('animationend', function (e) {
+    if (e.animationName === 'chase') dog.classList.remove('chase');
+  });
+})();
 </script>
 </body>
 </html>
