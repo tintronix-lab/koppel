@@ -124,26 +124,34 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 }
 @keyframes leash{to{stroke-dashoffset:0}}
 @keyframes wag{from{transform:rotate(0)}to{transform:rotate(-10deg)}}
-/* Click or tap the dog (Enter or Space too): it turns round on the spot after its tail, twice, then sits as before. */
+/* Click or tap the dog (Enter or Space too): it gets up, looks back at its tail, runs round after it
+   twice, then sits down again. The standing and chasing poses are drawn from the sitting dog's parts. */
 .dogspin{position:absolute;left:5.646%;top:67.383%;width:32.854%;height:29.45%;cursor:pointer;transform-origin:50% 100%;border-radius:24px;-webkit-tap-highlight-color:transparent}
 .dogspin:focus{outline:none}
 .dogspin:focus-visible{outline:2px dashed #2E6B4F;outline-offset:4px}
+.dogspin .p-stand,.dogspin .p-chase{opacity:0}
 @media (prefers-reduced-motion:no-preference){
-  .dogspin.chase{animation:turn 1.8s cubic-bezier(.45,.05,.35,1)}
-  .dogspin.chase .tail{animation:wag .1s ease-in-out 0s 18 alternate}
+  .dogspin.chase{animation:circle 3s linear}
+  .dogspin.chase .p-sit{animation:p-sit 3s linear}
+  .dogspin.chase .p-stand{animation:p-stand 3s linear}
+  .dogspin.chase .p-chase{animation:p-chase 3s linear}
+  .dogspin.chase .p-chase .tail{animation:wag .12s ease-in-out .45s 18 alternate}
 }
-@keyframes turn{
-  0%{transform:perspective(800px) rotateY(0)}
-  12%{transform:perspective(800px) translateY(-5%) rotateY(-90deg) rotate(-2deg)}
-  24%{transform:perspective(800px) translateY(0) rotateY(-180deg)}
-  36%{transform:perspective(800px) translateY(-8%) rotateY(-270deg) rotate(2deg)}
-  48%{transform:perspective(800px) translateY(0) rotateY(-360deg)}
-  60%{transform:perspective(800px) translateY(-8%) rotateY(-450deg) rotate(-2deg)}
-  72%{transform:perspective(800px) translateY(0) rotateY(-540deg)}
-  84%{transform:perspective(800px) translateY(-5%) rotateY(-630deg)}
-  94%{transform:perspective(800px) translateY(0) rotateY(-720deg)}
-  97%{transform:perspective(800px) translateY(-2%) rotateY(-720deg)}
-  100%{transform:perspective(800px) rotateY(-720deg)}
+@keyframes p-sit{0%,5.9%{opacity:1}6%,91.9%{opacity:0}92%,100%{opacity:1}}
+@keyframes p-stand{0%,5.9%{opacity:0}6%,12.9%{opacity:1}13%,85.9%{opacity:0}86%,91.9%{opacity:1}92%,100%{opacity:0}}
+@keyframes p-chase{0%,12.9%{opacity:0}13%,85.9%{opacity:1}86%,100%{opacity:0}}
+@keyframes circle{
+  0%,4%{transform:none}
+  6%{transform:translateY(-4%)}
+  9%,16%{transform:perspective(800px) rotateY(0)}
+  25%{transform:perspective(800px) translateX(-7%) translateY(-6%) rotateY(-90deg)}
+  33%{transform:perspective(800px) translateX(0) translateY(0) rotateY(-180deg) scale(.94)}
+  42%{transform:perspective(800px) translateX(7%) translateY(-6%) rotateY(-270deg)}
+  50%{transform:perspective(800px) translateX(0) translateY(0) rotateY(-360deg)}
+  59%{transform:perspective(800px) translateX(-7%) translateY(-6%) rotateY(-450deg)}
+  67%{transform:perspective(800px) translateX(0) translateY(0) rotateY(-540deg) scale(.94)}
+  76%{transform:perspective(800px) translateX(7%) translateY(-6%) rotateY(-630deg)}
+  85%,100%{transform:perspective(800px) translateX(0) translateY(0) rotateY(-720deg)}
 }
 
 /* Facts strip */
@@ -655,6 +663,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 </svg>
 <div class="dogspin" role="button" tabindex="0" aria-label="Låt hunden jaga sin svans">
 <svg viewBox="58 34 166 186" aria-hidden="true" focusable="false" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<g class="p-sit">
 <path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
 <path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
 <circle cx="186" cy="58" r="2.6" fill="#2E6B4F" stroke="none"/>
@@ -666,6 +675,33 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <path class="tail" d="M98 208C80 208 66 198 62 182C59 170 63 160 70 155"/>
 <path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
 <circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/>
+</g>
+<g class="p-stand">
+<path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
+<path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
+<circle cx="186" cy="58" r="2.6" fill="#2E6B4F" stroke="none"/>
+<path d="M158 44C146 48 140 62 142 78C143 88 150 94 156 90C162 86 164 70 164 56"/>
+<path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
+<circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/>
+<path d="M172 104C180 120 182 134 180 150L180 212C180 214 182 216 186 216L194 216"/>
+<path d="M164 150L164 212C164 214 166 216 170 216L174 216"/>
+<path d="M136 78C126 96 112 104 92 106C78 107 64 110 58 122C54 136 60 152 64 164L64 212C64 214 66 216 70 216L78 216"/>
+<path d="M164 150C140 160 114 160 98 150"/>
+<path d="M98 150C88 160 84 176 86 190L86 212C86 214 88 216 92 216L100 216"/>
+<path class="tail" d="M60 116C44 108 38 92 44 78"/>
+</g>
+<g class="p-chase">
+<g><g transform="translate(306 8) scale(-1 1)"><path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
+<path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
+<circle cx="186" cy="58" r="2.6" fill="#2E6B4F" stroke="none"/>
+<path d="M158 44C146 48 140 62 142 78C143 88 150 94 156 90C162 86 164 70 164 56"/><path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
+<circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/></g><path d="M170 88C180 106 182 132 180 150L180 212C180 214 182 216 186 216L194 216"/>
+<path d="M164 150L164 212C164 214 166 216 170 216L174 216"/>
+<path d="M134 112C120 108 106 106 92 106C78 107 64 110 58 122C54 136 60 152 64 164L64 212C64 214 66 216 70 216L78 216"/>
+<path d="M164 150C140 160 114 160 98 150"/>
+<path d="M98 150C88 160 84 176 86 190L86 212C86 214 88 216 92 216L100 216"/>
+<path class="tail" d="M60 114C46 96 56 74 78 70"/></g>
+</g>
 </svg>
 </div>
 </div>
@@ -1738,8 +1774,8 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});
 </script>
 <script>
-// The hero dog turns round on the spot after its tail when clicked or tapped (Enter or Space with
-// the keyboard), then sits as before.
+// The hero dog gets up and runs round after its tail when clicked or tapped (Enter or Space with
+// the keyboard), then sits down again.
 (function () {
   var dog = document.querySelector('.hero-art .dogspin');
   if (!dog) return;
@@ -1749,7 +1785,7 @@ document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventList
     dog.classList.remove('chase');
     void dog.getBoundingClientRect();
     dog.classList.add('chase');
-    timer = setTimeout(function () { dog.classList.remove('chase'); }, 1900);
+    timer = setTimeout(function () { dog.classList.remove('chase'); }, 3100);
   }
   dog.addEventListener('click', chase);
   dog.addEventListener('keydown', function (e) {
