@@ -244,6 +244,39 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 .biz-who{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .biz-who li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:15px;font-weight:600;color:#FFFFFF}
 .biz-who .i{width:18px;height:18px;color:var(--amber)}
+/* Partner types (tabs when scripts run; four stacked panels without them) */
+.ptabs{display:flex;flex-direction:column;gap:14px}
+.ptab-list{display:flex;flex-wrap:wrap;gap:8px}
+.ptab-list[hidden]{display:none}
+.ptab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font:inherit;font-size:15px;font-weight:700;color:#FFFFFF;cursor:pointer}
+.ptab .i{width:18px;height:18px;color:var(--amber)}
+.ptab:hover{background:rgba(255,255,255,.14)}
+.ptab[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.ptab[aria-selected="true"] .i{color:var(--ink)}
+.ppanels{display:grid;gap:14px}
+.ppanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px 36px;padding:clamp(20px,2.6vw,32px);border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.ppanel h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-0.01em;color:#FFFFFF}
+.ppanel .pain{margin:6px 0 0;font-size:17px;line-height:1.5;color:#CFD8D2}
+.ppanel .price{margin:14px 0 0;font-size:15px;line-height:1.5;font-weight:700;color:var(--amber)}
+.pgets{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.pgets li{position:relative;padding-left:30px;font-size:16px;line-height:1.5;color:#FFFFFF}
+.pgets li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:rgba(242,181,68,.18);box-shadow:inset 0 0 0 2px var(--amber)}
+.pgets li::after{content:"";position:absolute;left:6px;top:8px;width:5px;height:8px;border:solid var(--amber);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.js-ptabs .ppanel[hidden]{display:none}
+.pshot{grid-column:1/-1;margin:8px 0 0}
+.pshot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pshot figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:#CFD8D2}
+.psteps-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.psteps{margin:0;padding:clamp(20px,2.4vw,28px);border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:14px}
+.psteps h3{margin:0;font-size:19px;font-weight:800;color:#FFFFFF}
+.psteps ol{margin:0;padding:0;list-style:none;counter-reset:ps;display:flex;flex-direction:column;gap:12px}
+.psteps li{counter-increment:ps;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.5;color:#CFD8D2}
+.psteps li::before{content:counter(ps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);font-weight:800;color:var(--amber)}
+.psteps li strong{display:block;color:#FFFFFF}
+.biz-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.btn-ondark{background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn-ondark:hover{background:rgba(255,255,255,.1);color:#FFFFFF}
+@media (max-width:760px){.ppanel,.psteps-wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* About */
 .road{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
@@ -662,19 +695,83 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <h2 class="h2" id="partner-rubrik" style="color:#FFFFFF">Koppel Företag: where the dog owners already are</h2>
 <p style="margin:0;max-width:760px;font-size:18px;line-height:1.55;color:#CFD8D2">Meet your customers in the same app, with the dog passport when the owner shares it. Less admin and fewer missed appointments.</p>
 </div>
-<ul class="biz-who" aria-label="Which businesses it is for">
-<li><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Dog daycares and boarding kennels</li>
-<li><svg class="i" aria-hidden="true"><use href="#i-feet"/></svg>Dog-walking companies</li>
-<li><svg class="i" aria-hidden="true"><use href="#i-steth"/></svg>Veterinary clinics</li>
-<li><svg class="i" aria-hidden="true"><use href="#i-umbrella"/></svg>Insurance companies</li>
+<div class="ptabs" id="ptabs">
+<div class="ptab-list" role="tablist" aria-label="Choose your type of business" hidden>
+<button type="button" class="ptab" role="tab" id="ptab-dagis" aria-controls="ppanel-dagis" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Dog daycares and boarding kennels</button>
+<button type="button" class="ptab" role="tab" id="ptab-hundvakt" aria-controls="ppanel-hundvakt" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-feet"/></svg>Dog-walking companies</button>
+<button type="button" class="ptab" role="tab" id="ptab-klinik" aria-controls="ppanel-klinik" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-steth"/></svg>Veterinary clinics</button>
+<button type="button" class="ptab" role="tab" id="ptab-forsakring" aria-controls="ppanel-forsakring" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-umbrella"/></svg>Insurance companies</button>
+</div>
+<div class="ppanels">
+<div class="ppanel" role="tabpanel" id="ppanel-dagis" aria-labelledby="ptab-dagis" tabindex="0">
+<div><h3>Dog daycares and boarding kennels</h3><p class="pain">No more paper lists, chasing vaccination certificates or daily updates by text message.</p><p class="price">Brons, silver or guld per location.</p></div>
+<ul class="pgets">
+<li>Owners apply for a place and book days in the app, where your card shows free days and the price.</li>
+<li>Scan the dog's QR code at drop-off and pick-up. The owner is told at once.</li>
+<li>Vaccinations and the dog passport when the owner shares them with you.</li>
+<li>Daily reports with photos, messages, and invoices to the owners for the booked days.</li>
 </ul>
+<figure class="pshot"><a href="../assets/foretag/foretag-dagis.jpg" aria-label="Open the picture in full size"><img src="../assets/foretag/foretag-dagis.jpg" width="1400" height="940" loading="lazy" decoding="async" alt="Koppel Företag for a dog daycare: the Dagen tab with a message from a dog owner waiting for an answer, and the day&rsquo;s dogs to check in."></a><figcaption>The day in Koppel Företag: messages waiting and today&rsquo;s dogs. Example with made-up details; the portal is in Swedish.</figcaption></figure>
+</div>
+<div class="ppanel" role="tabpanel" id="ppanel-hundvakt" aria-labelledby="ptab-hundvakt" tabindex="0">
+<div><h3>Dog-walking companies</h3><p class="pain">Be seen by dog owners nearby and keep your walkers together in one company.</p><p class="price">Brons, silver or guld, and a lower fee per booking: 12, 10 or 8 percent.</p></div>
+<ul class="pgets">
+<li>Your walkers join the company with a code and are shown as walkers for your company in the app.</li>
+<li>The company&rsquo;s package gives your walkers the lower fee once we have checked your permit.</li>
+<li>The owner follows the walk live and rates it afterwards. You see how many walks each walker has done this month.</li>
+<li>Scan the dog&rsquo;s QR code at pick-up on group walks.</li>
+</ul>
+<figure class="pshot"><a href="../assets/foretag/foretag-hundvakt.jpg" aria-label="Open the picture in full size"><img src="../assets/foretag/foretag-hundvakt.jpg" width="1400" height="940" loading="lazy" decoding="async" alt="Koppel Företag for a dog-walking company: the Hundvakter tab with the company&rsquo;s linked walkers, the fee they get and codes for new walkers."></a><figcaption>Walkers in Koppel Företag: linked walkers and codes for new ones. Example with made-up details; the portal is in Swedish.</figcaption></figure>
+</div>
+<div class="ppanel" role="tabpanel" id="ppanel-klinik" aria-labelledby="ptab-klinik" tabindex="0">
+<div><h3>Veterinary clinics</h3><p class="pain">Fewer missed appointments, less time on the phone, and the history at hand before the visit.</p><p class="price">Brons, silver or guld per clinic. Clinic chains: price on request.</p></div>
+<ul class="pgets">
+<li>Owners write to you and ask for a time in the app, and a vaccination reminder leads straight to you.</li>
+<li>The dog passport and history before the visit, when the owner shares health with you. The owner&rsquo;s own notes on symptoms come with it.</li>
+<li>Records and certificates that end up in the dog&rsquo;s passport.</li>
+<li>Scan the dog&rsquo;s QR code when it arrives and when the visit is done.</li>
+</ul>
+<figure class="pshot"><a href="../assets/foretag/foretag-klinik.jpg" aria-label="Open the picture in full size"><img src="../assets/foretag/foretag-klinik.jpg" width="1400" height="940" loading="lazy" decoding="async" alt="Koppel Företag for a veterinary clinic: the Bokningar tab with a question from a dog owner waiting for an answer and bookings sorted by state."></a><figcaption>Bookings in Koppel Företag: questions from owners and bookings by state. Example with made-up details; the portal is in Swedish.</figcaption></figure>
+</div>
+<div class="ppanel" role="tabpanel" id="ppanel-forsakring" aria-labelledby="ptab-forsakring" tabindex="0">
+<div><h3>Insurance companies</h3><p class="pain">Fewer paper claims, and dog owners who keep the dog&rsquo;s whole history in one place.</p><p class="price">Partner agreement. Contact support@koppel.nu.</p></div>
+<ul class="pgets">
+<li>Claims with the receipt and the vet record attached, in your own inbox in Koppel Företag.</li>
+<li>You see only what the owner chooses to share with you, and every opening is logged.</li>
+<li>The policy is shown in the dog passport, so the owner finds the terms and letters when needed.</li>
+</ul>
+<figure class="pshot"><a href="../assets/foretag/foretag-forsakring.jpg" aria-label="Open the picture in full size"><img src="../assets/foretag/foretag-forsakring.jpg" width="1400" height="940" loading="lazy" decoding="async" alt="Koppel Företag for an insurance company: the Skadeanmälningar tab with a list of claims, the date of the incident, the amount and the state."></a><figcaption>Claims in Koppel Företag, with the receipt and vet record from customers. Example with made-up details; the portal is in Swedish.</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="psteps-wrap">
+<div class="psteps">
+<h3>The dog passport is shared only when the owner wants</h3>
+<ol>
+<li><span><strong>The owner chooses</strong>They decide which parts you see, for example vaccinations or health.</span></li>
+<li><span><strong>You see what is shared</strong>It is in Koppel Företag before the stay or the visit.</span></li>
+<li><span><strong>Every opening is logged</strong>The owner sees when you opened the passport and can withdraw the sharing at any time.</span></li>
+</ol>
+</div>
+<div class="psteps">
+<h3>How to get started</h3>
+<ol>
+<li><span><strong>Register your business</strong>You need your organisation number and the permit from the county administrative board (Länsstyrelsen). Clinics send their registration with the Swedish Board of Agriculture (Jordbruksverket).</span></li>
+<li><span><strong>We review it</strong>Koppel checks the permit before you are shown in the app.</span></li>
+<li><span><strong>Choose a package and invite your customers</strong>Put up your QR code at the entrance or send the link, and your customers come to you in Koppel.</span></li>
+</ol>
+</div>
+</div>
 <div class="grid3">
 <div class="btier b1"><h3 style="margin: 0; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#8A5530"/><circle cx="12" cy="15" r="7" fill="#C98A5B" stroke="#8A5530" stroke-width="1.5"/><path d="M12 11.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#FFFFFF" opacity=".9"/></svg>Bronze</h3><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #F2B544">249 kr</p><p style="margin: -6px 0 0; font-size: 14px; font-weight: 600; color: #CFD8D2">per month, or 2,490 kr per year</p><div aria-hidden="true" style="border: 1px solid #DDE3DC; border-radius: 16px; overflow: hidden; background: #FFFFFF; color: #16211B"><div style="display: flex; flex-direction: column; gap: 6px; padding: 10px"><span style="align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: #F3E4D3; color: #7A4A1E; font-size: 11px; font-weight: 700">Bronze</span><strong style="font-size: 14px">Your dog daycare</strong><span style="font-size: 12px; color: #5A6760">Södermalm · 1.2 km · 07–18</span><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px"><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Mon</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Tue</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Wed</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Thu</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Fri</span></div><span style="text-align: center; padding: 6px; border-radius: 999px; background: #2E6B4F; color: #FFFFFF; font-size: 12px; font-weight: 700">Apply for a place</span></div></div><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: #CFD8D2"><li>A card in the app with free days and price</li><li>Applying and booking directly in the card</li><li>Dog passport and vaccinations when the owner shares them</li><li>Messages, daily reports and calendar</li></ul></div><div class="btier b2"><h3 style="margin: 0; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#7C8781"/><circle cx="12" cy="15" r="7" fill="#B8C2BC" stroke="#7C8781" stroke-width="1.5"/><path d="M12 11.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#FFFFFF" opacity=".9"/></svg>Silver</h3><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #F2B544">449 kr</p><p style="margin: -6px 0 0; font-size: 14px; font-weight: 600; color: #CFD8D2">per month, or 4,490 kr per year</p><div aria-hidden="true" style="border: 1px solid #6F7D74; border-radius: 16px; overflow: hidden; background: #FFFFFF; color: #16211B"><div style="height: 64px; background: #CFE3D7"></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 10px"><span style="align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: #E3E8E2; color: #4E5B53; font-size: 11px; font-weight: 700">Silver</span><strong style="font-size: 14px">Your dog daycare</strong><span style="font-size: 12px; color: #5A6760">Södermalm · 1.2 km · 07–18</span><div style="display: flex; gap: 4px; flex-wrap: wrap"><span style="padding: 1px 7px; border: 1px solid #DDE3DC; border-radius: 999px; font-size: 11px; font-weight: 600">Large outdoor area</span><span style="padding: 1px 7px; border: 1px solid #DDE3DC; border-radius: 999px; font-size: 11px; font-weight: 600">Small groups</span></div><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px"><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Mon</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Tue</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Wed</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Thu</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Fri</span></div><span style="text-align: center; padding: 6px; border-radius: 999px; background: #2E6B4F; color: #FFFFFF; font-size: 12px; font-weight: 700">Apply for a place</span></div></div><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: #CFD8D2"><li>Everything in Bronze</li><li>A large photo at the top of the card</li><li>Three highlights and your own description</li><li>The Silver member badge</li></ul></div><div class="btier b3"><h3 style="margin: 0; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#B07A10"/><circle cx="12" cy="15" r="7" fill="#F2B544" stroke="#B07A10" stroke-width="1.5"/><path d="M12 11.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#FFFFFF" opacity=".9"/></svg>Gold</h3><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #F2B544">699 kr</p><p style="margin: -6px 0 0; font-size: 14px; font-weight: 600; color: #CFD8D2">per month, or 6,990 kr per year</p><div aria-hidden="true" style="border: 2px solid #F2B544; border-radius: 16px; overflow: hidden; background: #FFFFFF; color: #16211B"><div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3px; height: 64px"><div style="background: #CFE3D7"></div><div style="display: grid; gap: 3px"><div style="background: #E3EEE7"></div><div style="background: #E3EEE7"></div></div></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 10px"><span style="align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: #FCEFD6; color: #6B4508; font-size: 11px; font-weight: 700">Gold</span><strong style="font-size: 14px">Your dog daycare</strong><span style="font-size: 12px; color: #5A6760">Södermalm · 1.2 km · 07–18</span><div style="display: flex; gap: 4px; flex-wrap: wrap"><span style="padding: 1px 7px; border: 1px solid #DDE3DC; border-radius: 999px; font-size: 11px; font-weight: 600">Large outdoor area</span><span style="padding: 1px 7px; border: 1px solid #DDE3DC; border-radius: 999px; font-size: 11px; font-weight: 600">Small groups</span></div><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px"><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Mon<small style="font-weight: 600">3 left</small></span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Tue<small style="font-weight: 600">1 left</small></span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Wed<small style="font-weight: 600">Full</small></span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Thu<small style="font-weight: 600">4 left</small></span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Fri<small style="font-weight: 600">2 left</small></span></div><p style="margin: 0; font-size: 11px; color: #5A6760">FAQ: Can the dog try a day?</p><span style="text-align: center; padding: 6px; border-radius: 999px; background: #2E6B4F; color: #FFFFFF; font-size: 12px; font-weight: 700">Apply for a place</span></div></div><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: #CFD8D2"><li>Everything in Silver</li><li>Up to three photos</li><li>Free places per day and FAQs</li><li>The Gold member badge</li></ul></div>
 </div>
 <p style="margin:0;font-size:15px;line-height:1.6;color:#CFD8D2">Prices exclude VAT, per site. Pay yearly and get two months free. Dog-walking companies also pay a lower fee per booking the higher the package: 12% with Bronze, 10% with Silver and 8% with Gold. Clinic chains: price on request. Insurance companies: partner agreement. The packages give a badge and more ways to show yourselves, never a place in the list.</p>
 <p style="margin:0;padding:12px 16px;border-radius:14px;background:rgba(242,181,68,0.14);font-size:16px;line-height:1.55;color:#FFFFFF"><strong>Founders in Stockholm:</strong> Bronze is free until six months after the launch, and the price of 249 kr is then locked for you.</p>
 <noscript><a href="mailto:support@koppel.nu?subject=Founder%20in%20Koppel%20F%C3%B6retag" class="btn" style="align-self:flex-start;height:52px;padding:0 24px;background:#F2B544;color:#16211B;font-size:16px">Become a founder in Koppel</a></noscript>
+<div class="biz-actions">
 <button type="button" id="gr-oppna" class="btn gr-open" aria-expanded="false" aria-controls="gr" hidden>Become a founder in Koppel</button>
+<a class="btn btn-ondark" href="https://app.koppel.nu/portal/business/signup/">Register your business</a>
+</div>
 <div id="gr" class="join-box gr-box" hidden>
 <div id="gr-klart" class="join-done" role="status" tabindex="-1" hidden><h3>Thank you! We'll be in touch.</h3><p>We have sent you an email. If you want to get started right away, you can <a href="https://app.koppel.nu/portal/business/signup/">register your business</a> now. Do read the <a href="../villkor-foretag.html" hreflang="sv">terms for Koppel Företag (in Swedish; the Swedish text applies)</a>.</p></div>
 <!-- Posts to the Edge Function founder-interest on Koppel's server (koppelCode, ADR 0185), with "lang": "en". -->
@@ -735,8 +832,10 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <button type="submit" class="btn">Send</button>
 </form>
 </div>
-<a class="textlink" href="https://app.koppel.nu/portal/" style="align-self:flex-start;color:#FFFFFF">Sign in to Koppel Företag</a>
-<a class="textlink" href="../villkor-foretag.html" hreflang="sv" style="align-self:flex-start;color:#FFFFFF">Terms for Koppel Företag (in Swedish; the Swedish text applies)</a>
+<div class="biz-actions">
+<a class="textlink" href="https://app.koppel.nu/portal/" style="color:#FFFFFF">Sign in to Koppel Företag</a>
+<a class="textlink" href="../villkor-foretag.html" hreflang="sv" style="color:#FFFFFF">Terms for Koppel Företag (in Swedish; the Swedish text applies)</a>
+</div>
 </div>
 </div>
 </section>
@@ -1227,6 +1326,39 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
       button.textContent = 'Register interest';
     });
   });
+})();
+</script>
+<script>
+// Koppel Företag: business types as tabs. Without JavaScript all four are shown, one after another.
+(function () {
+  var root = document.getElementById('ptabs');
+  if (!root) return;
+  var list = root.querySelector('[role="tablist"]');
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+  function panel(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panel(t).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab, false); });
+    tab.addEventListener('keydown', function (e) {
+      var to = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') to = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') to = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') to = tabs[0];
+      else if (e.key === 'End') to = tabs[tabs.length - 1];
+      if (to) { e.preventDefault(); select(to, true); }
+    });
+  });
+  root.classList.add('js-ptabs');
+  list.hidden = false;
+  select(tabs[0], false);
 })();
 </script>
 <script>
