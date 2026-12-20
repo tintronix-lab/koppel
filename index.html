@@ -1784,8 +1784,9 @@ document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventList
   var dog = document.querySelector('.hero-art .dogspin');
   if (!dog) return;
   var timer = 0;
-  // The leash follows the collar: its dog end is moved with the collar ring of the pose on show,
-  // at the same offset as when the dog sits, and put back exactly when the dog sits again.
+  // The leash follows the collar: its dog end stays on the same point of the collar (where the
+  // collar starts, at the back of the neck) in whichever pose is on show, and is put back exactly
+  // when the dog sits again.
   var art = dog.parentNode;
   var svg = art.querySelector('svg');
   var leash = svg && svg.querySelector('.leash');
@@ -1793,19 +1794,20 @@ document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventList
   var m = /^M([\d.]+) ([\d.]+)C([\d.]+) ([\d.]+) /.exec(d0);
   var rest = m ? d0.slice(m[0].length) : '';
   var offset = null;
-  function ring() {
+  function collar() {
     var poses = dog.querySelectorAll('.p-chase, .p-stand, .p-sit');
     for (var i = 0; i < poses.length; i++) {
-      if (parseFloat(getComputedStyle(poses[i]).opacity) > 0.5) return poses[i].querySelector('circle[fill="#F2B544"]');
+      if (parseFloat(getComputedStyle(poses[i]).opacity) > 0.5) return poses[i].querySelector('path[stroke="#F2B544"]');
     }
-    return dog.querySelector('.p-sit circle[fill="#F2B544"]');
+    return dog.querySelector('.p-sit path[stroke="#F2B544"]');
   }
-  function ringPoint() {
-    var c = ring().getBoundingClientRect();
+  function clipPoint() {
+    var c = collar();
+    var start = c.getPointAtLength(0);
     var pt = svg.createSVGPoint();
-    pt.x = c.left + c.width / 2;
-    pt.y = c.top + c.height / 2;
-    return pt.matrixTransform(svg.getScreenCTM().inverse());
+    pt.x = start.x;
+    pt.y = start.y;
+    return pt.matrixTransform(c.getScreenCTM()).matrixTransform(svg.getScreenCTM().inverse());
   }
   var ticker = 0;
   function follow() {
@@ -1814,14 +1816,14 @@ document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventList
       leash.setAttribute('d', d0);
       return;
     }
-    var p = ringPoint();
+    var p = clipPoint();
     var x = p.x + offset.x, y = p.y + offset.y;
     leash.setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'C' + (x - 35).toFixed(1) + ' ' + (y - 24).toFixed(1) + ' ' + rest);
   }
   function chase() {
     clearTimeout(timer);
     if (leash && m && !offset) {
-      var p = ringPoint();
+      var p = clipPoint();
       offset = { x: parseFloat(m[1]) - p.x, y: parseFloat(m[2]) - p.y };
     }
     dog.classList.remove('chase');
