@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Koppel – everything for your dog, and neighbours who help out</title>
-<meta name="description" content="Koppel brings your whole life with a dog into one app: walks with neighbours and dog walkers at their own price, the dog passport, dog daycare, vet and insurance. Now across Stockholm.">
-<meta property="og:title" content="Koppel – everything for your dog">
+<title>Dog walker in Stockholm and the dog app for owners | Koppel</title>
+<meta name="description" content="Find a dog walker near you in Stockholm, at the walker&#x27;s own price. Dog passport, vaccinations, dog daycare and vet in one app for dog owners.">
+<meta property="og:site_name" content="Koppel">
+<meta property="og:title" content="Koppel – a dog walker near you, and the app for your whole life with a dog">
 <meta property="og:description" content="Rated dog walkers near you, at their own price. Now across Stockholm.">
 <meta property="og:image" content="https://koppel.nu/assets/screens/02-hem.png">
+<meta property="og:image:alt" content="Koppel&#x27;s home screen: two dogs, each with a button to take the dog out">
 <meta property="og:url" content="https://koppel.nu/en/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Koppel – a dog walker near you, and the app for your whole life with a dog">
+<meta name="twitter:description" content="Rated dog walkers near you, at their own price. Now across Stockholm.">
+<meta name="twitter:image" content="https://koppel.nu/assets/screens/02-hem.png">
 <meta name="theme-color" content="#2E6B4F">
 <link rel="canonical" href="https://koppel.nu/en/">
 <link rel="alternate" hreflang="sv" href="https://koppel.nu/">
@@ -65,7 +71,7 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 .brand img{display:block;width:100px;height:auto}
 .navlinks{display:flex;gap:20px;font-size:16px;font-weight:600}
 .navlinks a,.head-cta .btn{white-space:nowrap}
-.navlinks a{color:var(--ink);text-decoration:none;padding:12px 0}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
 .navlinks a:hover{color:var(--green);text-decoration:underline;text-underline-offset:6px}
 @media (max-width:1180px){.navlinks{display:none}}
 /* The same links in a "Meny" drop-down where the row does not fit: details/summary, no script. */
@@ -367,10 +373,187 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 .site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-top:32px;padding-bottom:40px;font-size:15px;color:var(--muted)}
 .site-foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
 .site-foot nav a{display:inline-flex;align-items:center;min-height:44px}
+.foot-topics{flex-basis:100%}
 </style>
-<!-- Structured data (website review 2026-12-19): who runs the site. Only facts the page already shows. -->
+<!-- Structured data (SEO 2026-12-20): who runs the site, the app and the FAQ. Only facts the site already shows;
+     no ratings or reviews. The FAQ is the visible Frågor och svar word for word (live state): change both together. -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Koppel","legalName":"Raztech Innovations AB","url":"https://koppel.nu/","logo":"https://koppel.nu/assets/logo.svg","email":"support@koppel.nu","areaServed":"Stockholm","sameAs":["https://app.koppel.nu/"]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://koppel.nu/#organization",
+   "name": "Koppel",
+   "legalName": "Raztech Innovations AB",
+   "url": "https://koppel.nu/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://koppel.nu/assets/logo.svg"
+   },
+   "email": "support@koppel.nu",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "Organisationsnummer",
+    "value": "559513-1664"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Studievägen 5",
+    "postalCode": "191 50",
+    "addressLocality": "Sollentuna",
+    "addressCountry": "SE"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "support@koppel.nu",
+    "availableLanguage": [
+     "sv",
+     "en"
+    ]
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Stockholm"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://koppel.nu/#website",
+   "url": "https://koppel.nu/",
+   "name": "Koppel",
+   "inLanguage": [
+    "sv",
+    "en"
+   ],
+   "publisher": {
+    "@id": "https://koppel.nu/#organization"
+   }
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://koppel.nu/#app",
+   "name": "Koppel",
+   "operatingSystem": "iOS",
+   "applicationCategory": "LifestyleApplication",
+   "description": "Koppel brings your whole life with a dog into one app: walks with dog walkers near you at their own price, the dog passport, dog daycare, vet and insurance.",
+   "url": "https://apps.apple.com/se/app/koppel/id6843917349",
+   "installUrl": "https://apps.apple.com/se/app/koppel/id6843917349",
+   "inLanguage": [
+    "sv",
+    "en"
+   ],
+   "countriesSupported": "SE",
+   "screenshot": "https://koppel.nu/assets/screens/02-hem.png",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "SEK"
+   },
+   "publisher": {
+    "@id": "https://koppel.nu/#organization"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do I get paid for walking dogs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, for every walk. You set your own price, with a recommended price as a guide. To be paid through Koppel you need F-skatt; you then handle the tax on what you earn yourself. Koppel keeps 15%, or less with a package: 12% with Bronze, 10% with Silver and 8% with Gold."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which package should I choose as a dog walker?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "None at all if you walk now and then. Bronze pays off from about 1,300 kr in bookings a month, Silver from 2,500 kr and Gold from 4,500 kr. The app shows what you would have kept, and you can switch or stop every month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are the walks insured?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, not through Koppel. As the dog's owner, you are responsible for damage the dog causes, even when someone else is walking it. Check that your home insurance or dog insurance covers that. A dog walker with F-skatt runs their own business and should have liability insurance. Read more in the terms (in Swedish; the Swedish text applies)"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I get F-skatt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You apply to Skatteverket, and it costs nothing. You can get F-skatt from age 16. If you are under 18, you first need consent from the överförmyndare (the guardianship authority) in your municipality, together with your guardian. Once you have it, you enter in the app whether you have a sole trader business or a company, and Koppel checks it in Skatteverket's register. Skatteverket on F-skatt (in Swedish)"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if I cancel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If you cancel before the walk starts, you get everything back. If you are not at the meeting place when the walk is due to start, you pay half the price of the walk, which goes to the dog walker. If the dog walker cancels, you always get everything back."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do the ratings work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "After every booked walk, the dog owner can give 1–5 stars and a review, once per booking. With fewer than three ratings it says New instead of an average. Ratings and search order can never be bought."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can several people in the family share the same dog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Invite more owners. Everyone sees the walks and the dog passport, gets the notifications and can book."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who sees my dog's details?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only the people you choose. You share per recipient and can take the sharing back whenever you like. Everything is stored in the EU."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How old do you have to be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From 15. If you are 15–17, you need approval from a guardian, who sees your messages and is told when the walk starts and ends. Every walk is paid, and to be paid through Koppel you need F-skatt. You can get it from age 16, so under 16 you can create a profile but cannot be booked yet. Read more in the terms (in Swedish; the Swedish text applies)"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I sign in? Do I need BankID?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You sign in with Apple or Google and give your first name and year of birth the first time. BankID or Freja eID will come later as an extra option."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When can I start using Koppel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Now, across Stockholm. Download Koppel on the App Store or open the web app. Live outside Stockholm? Let us know and we'll email you when Koppel comes to your city."
+   }
+  }
+ ]
+}
 </script>
 </head>
 <!-- Launch day: change data-launch="waitlist" to data-launch="live" (App Store button, and the queue for other cities). Keep it the same as on the Swedish page (../index.html). -->
@@ -617,6 +800,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <article class="card feat"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-steth"/></svg></span><h3>Vet</h3><p>Book an appointment, share the records and get the certificate in the dog passport.</p><p class="note">Free in the app</p></article>
 <article class="card feat"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-umbrella"/></svg></span><h3>Insurance</h3><p>See your insurance and report a claim with the bill attached.</p><p class="note">Free in the app</p></article>
 </div>
+<p class="lead" style="margin:24px 0 0">More in Swedish: <a href="../hundvakt/" lang="sv" hreflang="sv">Hundvakt i Stockholm</a>, <a href="../hundpromenad/" lang="sv" hreflang="sv">Hundpromenad och rastning</a>, <a href="../hunddagis/" lang="sv" hreflang="sv">Hunddagis</a> and <a href="../hundapp/" lang="sv" hreflang="sv">Hundappen</a>.</p>
 </section>
 
 <section id="trygghet" class="wrap sec" aria-labelledby="trygghet-rubrik">
@@ -960,31 +1144,10 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <div><p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#16211B">Koppel</p><p style="margin:0">Raztech Innovations AB · Sweden</p></div>
 <!-- The App Store link shows with data-launch="live" on body. TODO(launch): Google Play when the app is there. -->
 <nav aria-label="Contact and terms"><a href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Koppel on the App Store</a><a href="https://app.koppel.nu/">The web app</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="../privacy.html">Privacy policy</a><a href="../villkor.html" hreflang="sv">Terms of use (in Swedish)</a><a href="../villkor-foretag.html" hreflang="sv">Terms for businesses (in Swedish)</a><a href="../tillganglighet.html" hreflang="sv">Accessibility statement (in Swedish)</a></nav>
+<nav class="foot-topics" aria-label="More about Koppel, in Swedish"><a href="../hundvakt/" lang="sv" hreflang="sv">Hundvakt i Stockholm</a><a href="../hundpromenad/" lang="sv" hreflang="sv">Hundpromenad och rastning</a><a href="../hunddagis/" lang="sv" hreflang="sv">Hunddagis</a><a href="../hundapp/" lang="sv" hreflang="sv">Hundappen</a><a href="../bli-hundvakt/" lang="sv" hreflang="sv">Bli hundvakt</a></nav>
 </div>
 </footer>
 <script>
-// Questions and answers as structured data (FAQPage), read from the page itself: the same words as the
-// visible answers, and only the launch state that shows (data-launch on body).
-(function () {
-  var live = document.body.getAttribute('data-launch') === 'live';
-  var items = [];
-  document.querySelectorAll('.faq details').forEach(function (d) {
-    var q = d.querySelector('summary');
-    var ps = Array.prototype.filter.call(d.querySelectorAll('p'), function (p) {
-      var show = p.getAttribute('data-show');
-      return !show || show === (live ? 'live' : 'waitlist');
-    });
-    if (!q || !ps.length) return;
-    var a = ps.map(function (p) { return p.textContent.trim(); }).join(' ');
-    items.push({ '@type': 'Question', name: q.textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: a } });
-  });
-  if (!items.length) return;
-  var el = document.createElement('script');
-  el.type = 'application/ld+json';
-  el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'en', mainEntity: items });
-  document.head.appendChild(el);
-})();
-
 // Join the queue (ADR 0179 in koppelCode). Sends email, city, role (optional), consent and lang 'en'
 // to Koppel's Edge Function launch-waitlist (the form's action). After the launch (data-launch="live")
 // Stockholm is not in the list: you choose another city or type your town. Without JavaScript a

@@ -98,6 +98,15 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
   - https://koppel.nu/privacy
   Use these as the privacy policy URL in App Store Connect and Google Play.
 - `villkor.html`, `tillganglighet.html`: terms and accessibility.
+- Topic pages in Swedish, one folder each, sharing `assets/landing.css` and the home page's header and footer:
+  `hundvakt/`, `hundpromenad/`, `hunddagis/`, `hundapp/`, `bli-hundvakt/`. Which search terms each page answers
+  is in `docs/seo-2026-12.md`. Facts only from the site and the app's docs; no ratings in structured data.
+- `robots.txt` and `sitemap.xml`: add a new public page to the sitemap (and its `lastmod`).
+- Structured data: the home pages carry static JSON-LD (Organization, WebSite, MobileApplication, FAQPage). The
+  FAQPage repeats Frågor och svar word for word, so change both together. Each topic page has its own FAQPage
+  and BreadcrumbList.
+- `python3 tools/check_site.py` checks that every internal link, image and anchor resolves, that each page has
+  one h1, and that every JSON-LD block parses.
 
 Packages for hundvakter (dog walkers) (39/89/179 kr a month, fee 12/10/8 %) follow ADR 0053 in the app repo.
 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://koppel.nu/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="sv" href="https://koppel.nu/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://koppel.nu/en/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://koppel.nu/"/>
+</url>
+<url>
+<loc>https://koppel.nu/en/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="sv" href="https://koppel.nu/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://koppel.nu/en/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://koppel.nu/"/>
+</url>
+<url><loc>https://koppel.nu/hundvakt/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://koppel.nu/hundpromenad/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://koppel.nu/hunddagis/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://koppel.nu/hundapp/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://koppel.nu/bli-hundvakt/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://koppel.nu/pitch.html</loc><lastmod>2026-12-20</lastmod></url>
+<url>
+<loc>https://koppel.nu/integritet.html</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="sv" href="https://koppel.nu/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://koppel.nu/privacy.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://koppel.nu/integritet.html"/>
+</url>
+<url>
+<loc>https://koppel.nu/privacy.html</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="sv" href="https://koppel.nu/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://koppel.nu/privacy.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://koppel.nu/integritet.html"/>
+</url>
+<url><loc>https://koppel.nu/villkor.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://koppel.nu/villkor-foretag.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://koppel.nu/tillganglighet.html</loc><lastmod>2026-12-20</lastmod></url>
+</urlset>

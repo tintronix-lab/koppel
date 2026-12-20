@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Checks every internal link, image and anchor on koppel.nu's HTML pages resolves, and every JSON-LD block parses."""
+import json, os, re, sys
+from html.parser import HTMLParser
+from urllib.parse import urlparse, unquote
+
+REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+class P(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs, self.ids, self.ld, self._in_ld, self._buf = [], set(), [], False, []
+        self.h = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        for k in ("href", "src"):
+            if k in a and tag != "link" or (tag == "link" and k == "href" and a.get("rel") in ("icon", "stylesheet", "preload")):
+                if a.get(k):
+                    self.refs.append(a[k])
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self._in_ld, self._buf = True, []
+        if re.fullmatch(r"h[1-6]", tag):
+            self.h.append(int(tag[1]))
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._in_ld:
+            self.ld.append("".join(self._buf))
+            self._in_ld = False
+
+    def handle_data(self, d):
+        if self._in_ld:
+            self._buf.append(d)
+
+
+pages = {}
+for root, dirs, files in os.walk(REPO):
+    dirs[:] = [d for d in dirs if d not in (".git", "docs")]
+    for f in files:
+        if f.endswith(".html"):
+            path = os.path.join(root, f)
+            p = P()
+            p.feed(open(path, encoding="utf-8").read())
+            pages[os.path.realpath(path)] = p
+
+errors = 0
+for path, p in sorted(pages.items()):
+    rel = os.path.relpath(path, REPO)
+    for i, block in enumerate(p.ld):
+        try:
+            data = json.loads(block)
+            types = [n.get("@type") for n in data.get("@graph", [data])]
+            print(f"  {rel}: JSON-LD {i + 1} ok {types}")
+        except json.JSONDecodeError as e:
+            print(f"ERROR {rel}: JSON-LD {i + 1} does not parse: {e}"); errors += 1
+    if p.h.count(1) != 1:
+        print(f"ERROR {rel}: {p.h.count(1)} h1"); errors += 1
+    prev = 0
+    for lvl in p.h:
+        if lvl > prev + 1:
+            print(f"WARN {rel}: heading jumps h{prev} -> h{lvl}")
+        prev = lvl
+    for ref in p.refs:
+        u = urlparse(ref)
+        if u.scheme in ("http", "https", "mailto", "tel", "data") or ref.startswith("//"):
+            continue
+        target_path = unquote(u.path)
+        if target_path == "":
+            target = path
+        elif target_path.startswith("/"):
+            target = os.path.join(REPO, target_path.lstrip("/"))
+        else:
+            target = os.path.normpath(os.path.join(os.path.dirname(path), target_path))
+        if os.path.isdir(target):
+            target = os.path.join(target, "index.html")
+        target = os.path.realpath(target)
+        if not os.path.exists(target):
+            print(f"ERROR {rel}: broken link {ref}"); errors += 1
+            continue
+        if u.fragment and target.endswith(".html"):
+            tp = pages.get(target)
+            if tp and u.fragment not in tp.ids:
+                print(f"ERROR {rel}: missing anchor {ref}"); errors += 1
+
+print(f"{len(pages)} pages checked, {errors} errors")
+sys.exit(1 if errors else 0)
