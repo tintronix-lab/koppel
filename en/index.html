@@ -126,25 +126,25 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 }
 @keyframes leash{to{stroke-dashoffset:0}}
 @keyframes wag{from{transform:rotate(0)}to{transform:rotate(-10deg)}}
-/* Click or tap the dog (Enter or Space too): it turns after its tail a few times, then stands as before. */
-.dog{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
+/* Click or tap the dog (Enter or Space too): it curls up and spins after its tail, then sits as before. */
+.dog{cursor:pointer}
 .dog:focus{outline:none}
 .dog .hit{stroke:none}
 .dog:focus-visible .hit{stroke:#2E6B4F;stroke-width:2;stroke-dasharray:6 6;opacity:.6}
+.dog .sit{transform-box:fill-box;transform-origin:50% 100%}
+.dog .spin{opacity:0}
+.dog .curl,.dog .whooshes{transform-box:fill-box;transform-origin:50% 50%}
 @media (prefers-reduced-motion:no-preference){
-  .dog.chase{animation:chase 1.7s cubic-bezier(.45,.05,.3,1)}
-  .dog.chase .tail{animation:wag .12s ease-in-out 0s 14 alternate}
+  .dog.chase .sit{animation:sit-away 2.4s ease-in-out}
+  .dog.chase .spin{animation:spin-show 2.4s ease-in-out}
+  .dog.chase .curl{animation:spin 2.4s cubic-bezier(.5,0,.35,1)}
+  .dog.chase .whooshes{animation:whoosh 2.4s cubic-bezier(.5,0,.35,1)}
+  .dog.chase .tail{animation:wag .16s ease-in-out 2.2s 6 alternate}
 }
-@keyframes chase{
-  0%{transform:translateY(0) scaleX(1)}
-  14%{transform:translateY(-12px) scaleX(-1) rotate(-4deg)}
-  28%{transform:translateY(0) scaleX(1)}
-  42%{transform:translateY(-12px) scaleX(-1) rotate(-4deg)}
-  56%{transform:translateY(0) scaleX(1)}
-  70%{transform:translateY(-8px) scaleX(-1) rotate(-3deg)}
-  84%{transform:translateY(0) scaleX(1)}
-  92%{transform:translateY(-3px) scaleX(1)}
-  100%{transform:translateY(0) scaleX(1)}
+@keyframes sit-away{0%{opacity:1;transform:none}10%{opacity:0;transform:scale(.8) rotate(-8deg)}84%{opacity:0;transform:scale(.8)}92%{opacity:1;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@keyframes spin-show{0%,6%{opacity:0}14%,80%{opacity:1}88%,100%{opacity:0}}
+@keyframes spin{0%,8%{transform:rotate(0) scale(.85)}20%{transform:rotate(-200deg) scale(1)}80%{transform:rotate(-1060deg) scale(1)}90%,100%{transform:rotate(-1080deg) scale(.85)}}
+@keyframes whoosh{0%,8%{transform:rotate(0);opacity:0}25%,70%{opacity:.45}82%,100%{transform:rotate(-1260deg);opacity:0}}
 }
 
 /* Facts strip */
@@ -653,6 +653,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <g transform="translate(-28 372) scale(.95)">
 <g class="dog" role="button" tabindex="0" aria-label="Let the dog chase its tail">
 <rect class="hit" x="58" y="34" width="166" height="186" rx="24" fill="none" pointer-events="all"/>
+<g class="sit">
 <path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
 <path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
 <circle cx="186" cy="58" r="2.6" fill="#2E6B4F" stroke="none"/>
@@ -664,6 +665,31 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <path class="tail" d="M98 208C80 208 66 198 62 182C59 170 63 160 70 155"/>
 <path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
 <circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/>
+</g>
+<g class="spin" transform="translate(30 20)">
+<g class="curl">
+<path d="M126 70C150 74 166 96 164 122C162 152 138 172 108 172C80 172 58 154 54 130C52 118 54 108 58 100"/>
+<path d="M118 92C132 98 140 110 138 124C136 140 122 150 106 150C92 150 82 142 78 130C76 122 78 114 82 108"/>
+<path d="M58 100C62 92 72 90 78 96C80 100 82 104 82 108"/>
+<path class="ctail" d="M64 94C56 80 58 64 70 56"/>
+<path d="M126 70C124 58 114 50 102 50C94 50 88 52 84 56C80 58 78 62 80 66C82 70 88 70 94 72C102 76 112 82 118 92"/>
+<circle cx="80" cy="60" r="3" fill="#2E6B4F" stroke="none"/>
+<path d="M84 67C88 69 92 69 96 66"/>
+<circle cx="100" cy="60" r="2.4" fill="#2E6B4F" stroke="none"/>
+<path d="M104 52C110 42 124 38 134 44C142 50 138 60 128 60C120 60 112 58 108 56"/>
+<path d="M121 69C124 78 122 86 118 92" stroke="#F2B544" stroke-width="5"/>
+<circle cx="124" cy="82" r="4" fill="#F2B544" stroke="none"/>
+<path d="M160 104C168 102 174 106 174 112"/>
+<path d="M162 140C170 142 172 150 168 154"/>
+<path d="M98 172C96 180 100 186 106 186"/>
+<path d="M66 156C60 162 60 170 66 172"/>
+</g>
+<g class="whooshes" stroke-width="2" opacity=".45">
+<path d="M178 92C186 108 186 128 178 146"/>
+<path d="M150 186C134 194 112 196 94 190"/>
+<path d="M44 150C38 136 38 118 44 104"/>
+</g>
+</g>
 </g>
 <path aria-hidden="true" d="M34 220H200" stroke-width="2" opacity=".3"/>
 </g>
@@ -1730,21 +1756,22 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});
 </script>
 <script>
-// The hero dog chases its tail when clicked or tapped (Enter or Space with the keyboard), then stands as before.
+// The hero dog curls up and spins after its tail when clicked or tapped (Enter or Space with the keyboard), then sits as before.
 (function () {
   var dog = document.querySelector('.hero-art .dog');
   if (!dog) return;
+  var timer = 0;
   function chase() {
+    clearTimeout(timer);
     dog.classList.remove('chase');
     void dog.getBoundingClientRect();
     dog.classList.add('chase');
+    // The spin takes 2.4 s and the wag after it ends by 3.2 s.
+    timer = setTimeout(function () { dog.classList.remove('chase'); }, 3300);
   }
   dog.addEventListener('click', chase);
   dog.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chase(); }
-  });
-  dog.addEventListener('animationend', function (e) {
-    if (e.animationName === 'chase') dog.classList.remove('chase');
   });
 })();
 </script>
