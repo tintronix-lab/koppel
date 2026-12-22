@@ -23,7 +23,7 @@ async function live() {
   const small = innerWidth < 860; r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2)); const world = makeWorld(r, { detail: small ? 0.044 : 0.034, shadow: small ? 1024 : 2048 });
   let turned = 0, host = null, hop = 0, aim = [-0.12, 0.05], slow = 0, ratio = r.getPixelRatio(), last = performance.now(); const t0 = last, pat = $('.pat'), seen = new Map();
   const size = () => { const b = host.getBoundingClientRect(); r.setSize(b.width, b.height, false); world.size(b.width, b.height); };
-  const go = (el) => { if (host === el) return; host?.classList.remove('live'); host = el; host.prepend(cv); host.insertBefore(cv, host.children[1]); world.night(el.dataset.world === 'night'); size(); requestAnimationFrame(() => el.classList.add('live')); };
+  const go = (el) => { if (host === el) return; host?.classList.remove('live'); host = el; host.prepend(cv); host.insertBefore(cv, host.children[1]); world.night(el.dataset.world === 'night'); size(); };
   const eye = new IntersectionObserver((list) => { for (const e of list) seen.set(e.target, e.intersectionRatio); const [el, k] = [...seen].sort((a, b) => b[1] - a[1])[0]; if (k > 0) go(el); }, { threshold: [0, 0.1, 0.5] }); scenes.forEach((s) => eye.observe(s));
   addEventListener('resize', () => host && size());
   const heart = '<path d="M12 21C5 15 2 11.500 2 7.500A5 5 0 0 1 12 6a5 5 0 0 1 10 1.500C22 11.500 19 15 12 21z"/>';
@@ -39,6 +39,8 @@ async function live() {
     requestAnimationFrame(tick); const dt = Math.min(60, now - last); last = now; if (!host || !seen.get(host) || document.hidden) return; if (still) { held += dt; if (drawn === picture(host)) return; }
     if (hop) { hop += dt / 850; if (hop >= 1) hop = 0; }
     const night = host.dataset.world === 'night', b = host.getBoundingClientRect(); world.update((now - t0 - held) / 1000, { hop, aim, turn: still ? turned : (turned = -b.top * 0.00035), start: night ? 3.28 : 0.075 }); r.render(world.scene, world.cam); drawn = picture(host);
+    // The still picture stays until the moving one has been drawn.
+    if (!host.classList.contains('live')) { const el = host; requestAnimationFrame(() => requestAnimationFrame(() => el === host && el.classList.add('live'))); }
     // A slow phone gets a softer picture instead of a jerky one.
     slow = dt > 30 ? slow + 1 : Math.max(0, slow - 1); if (slow > 40 && ratio > 1) { ratio = Math.max(1, ratio - 0.35); r.setPixelRatio(ratio); size(); slow = 0; }
   };
