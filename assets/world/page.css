@@ -74,3 +74,4 @@ footer{background:var(--night);color:#fff;padding:56px var(--pad) 48px}footer .i
 @media(max-width:420px){.acts>.btn{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media(max-width:860px){[lang=en] h1{font-size:clamp(34px,9vw,60px)}[lang=en] .world{min-height:880px}}@media(max-width:380px){.world{min-height:880px}[lang=en] .world{min-height:940px}}.big{white-space:nowrap}@media(min-width:861px){.big{font-size:clamp(46px,5.6vw,84px)}}
+.cap+.story .txt{padding-top:28px}.cap+.story .phone{margin-top:28px}
