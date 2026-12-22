@@ -4,7 +4,7 @@
 
 Koppel är appen för allt kring livet med hund: promenader, hunddagis, veterinär och försäkring, samlat kring ett digitalt hundpass. Boka en granne som gärna går ut med hunden, eller en hundvakt som andra hundägare har betygsatt. Alla som går med hundar får betalt och sätter sitt eget pris.
 
-Koppel finns i hela Stockholm: i App Store för iPhone, iPad och Mac med Apple-chip, och som webbapp i webbläsaren, med samma konto. Du loggar in med Apple eller Google.
+Koppel finns i hela Stockholms län: i App Store för iPhone, iPad och Mac med Apple-chip, och som webbapp i webbläsaren, med samma konto. Du loggar in med Apple eller Google.
 
 **Webbplats:** https://koppel.nu
 
@@ -106,6 +106,7 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
 - Topic pages in Swedish, one folder each, sharing `assets/landing.css` and the home page's header and footer:
   `hundvakt/`, `hundpromenad/`, `hunddagis/`, `hundapp/`, `bli-hundvakt/`. Which search terms each page answers
   is in `docs/seo-2026-12.md`. Facts only from the site and the app's docs; no ratings in structured data.
+- Area pages: `hundvakt/<area>/`, 13 parts of Stockholm and Sollentuna. Every fact has its source on the page and the date it was checked.
 - `robots.txt` and `sitemap.xml`: add a new public page to the sitemap (and its `lastmod`).
 - Structured data: the home pages carry static JSON-LD (Organization, WebSite, MobileApplication, FAQPage). The
   FAQPage repeats Frågor och svar word for word, so change both together. Each topic page has its own FAQPage
