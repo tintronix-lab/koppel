@@ -161,10 +161,3 @@ details:not(.navmenu)[open] summary::after{content:"\2212"}
 .ko-store svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Footer (as on the home page, with the topic pages) */
-.site-foot{background:var(--night);color:#FFFFFF}
-.site-foot a{color:#FFFFFF;text-decoration:none}.site-foot a:hover{color:#FFFFFF;text-decoration:underline}.site-foot :focus-visible{outline-color:#FFFFFF}
-.site-foot p{color:#FFFFFF!important}
-.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-top:48px;padding-bottom:48px;font-size:16px}
-.site-foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
-.site-foot nav a{display:inline-flex;align-items:center;min-height:44px}
-.foot-topics{flex-basis:100%}

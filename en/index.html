@@ -27,6 +27,7 @@
 <link rel="preload" href="../assets/fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/world/page.css">
 <link rel="stylesheet" href="../assets/menu.css">
+<link rel="stylesheet" href="../assets/foot.css">
 <link rel="preload" as="image" type="image/webp" href="../assets/world/world-phone-day.webp" media="(max-width:859px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="../assets/world/world-wide-day.webp" media="(min-width:860px)" fetchpriority="high">
 <!-- Structured data (SEO 2026-12-20): who runs the site, the app and the FAQ. Only facts the site already shows;
@@ -587,11 +588,21 @@
 </section>
 </main>
 
-<footer class="dark">
-<div class="in"><div><img src="../assets/logo-white.svg" alt="Koppel" width="124" height="82"><p>Raztech Innovations AB · Sweden</p></div>
-<nav aria-label="Contact and terms"><a href="https://apps.apple.com/se/app/koppel/id6843917349">Koppel on the App Store</a><a href="https://app.koppel.nu/">The web app</a><a href="https://www.instagram.com/koppel.nu/">Instagram</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="../privacy.html">Privacy policy</a><a href="../villkor.html" hreflang="sv">Terms of use (in Swedish)</a><a href="../villkor-foretag.html" hreflang="sv">Terms for businesses (in Swedish)</a><a href="../tillganglighet.html" hreflang="sv">Accessibility statement (in Swedish)</a>
-<a href="../pitch.html" hreflang="sv">Koppel in 60 seconds (in Swedish)</a><a href="../press/">Press and partners (Swedish)</a></nav>
-<nav aria-label="More about Koppel, in Swedish"><a href="../hundvakt/" lang="sv" hreflang="sv">Hundvakt i Stockholm</a><a href="../hundpromenad/" lang="sv" hreflang="sv">Hundpromenad och rastning</a><a href="../hunddagis/" lang="sv" hreflang="sv">Hunddagis</a><a href="../hundapp/" lang="sv" hreflang="sv">Hundappen</a><a href="../bli-hundvakt/" lang="sv" hreflang="sv">Bli hundvakt</a></nav></div>
+<footer class="foot dark on-dark">
+<div class="foot-in">
+<div class="foot-top en">
+<div><img src="../assets/logo-white.svg" alt="Koppel" width="124" height="82">
+<nav aria-label="Koppel elsewhere"><ul class="foot-go"><li><a href="https://apps.apple.com/se/app/koppel/id6843917349">App Store</a></li><li><a href="https://app.koppel.nu/">Web app</a></li><li><a href="https://www.instagram.com/koppel.nu/">Instagram</a></li></ul></nav></div>
+<nav aria-label="About"><details open><summary><h2>About</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><ul><li><a href="../press/" lang="sv" hreflang="sv">Press och partner</a></li><li><a href="../pitch.html" lang="sv" hreflang="sv">Koppel på 60 sekunder</a></li></ul></details></nav>
+<nav aria-label="More, in Swedish"><details open><summary><h2>More, in Swedish</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><ul class="areas foot-wide"><li><a href="../hundvakt/" lang="sv" hreflang="sv">Hundvakt i Stockholm</a></li><li><a href="../sa-funkar-det/" lang="sv" hreflang="sv">Så fungerar bokningen</a></li><li><a href="../priser/" lang="sv" hreflang="sv">Priser</a></li><li><a href="../trygghet/" lang="sv" hreflang="sv">Trygghet</a></li><li><a href="../hundpromenad/" lang="sv" hreflang="sv">Hundpromenad och rastning</a></li><li><a href="../hunddagis/" lang="sv" hreflang="sv">Hunddagis</a></li><li><a href="../hundapp/" lang="sv" hreflang="sv">Hundappen</a></li><li><a href="../bli-hundvakt/" lang="sv" hreflang="sv">Bli hundvakt</a></li></ul></details></nav>
+</div>
+<nav class="foot-end" aria-label="Contact and terms"><ul><li><a href="mailto:support@koppel.nu">support@koppel.nu</a></li><li><a href="../privacy.html">Privacy policy</a></li><li><a href="../villkor.html" lang="sv" hreflang="sv">Användarvillkor</a></li><li><a href="../villkor-foretag.html" lang="sv" hreflang="sv">Villkor för företag</a></li><li><a href="../tillganglighet.html" lang="sv" hreflang="sv">Tillgänglighet</a></li></ul></nav>
+<p class="foot-firm">Raztech Innovations AB, Sweden</p>
+</div>
+<script>
+// Folded on phones, always open in columns on wide screens. Without JavaScript everything is open.
+(function(){var w=matchMedia('(min-width:860px)'),d=document.querySelectorAll('.foot details');function f(){d.forEach(function(x){x.open=w.matches;x.firstElementChild.tabIndex=w.matches?-1:0})}f();w.addEventListener('change',f)})();
+</script>
 </footer>
 <script>
 // Join the queue (ADR 0179 in koppelCode). Sends email, city, role (optional), consent and lang 'en'
