@@ -1,4 +1,5 @@
-/* Shared styles for the Swedish topic pages (/hundvakt/, /hundpromenad/, /hunddagis/, /hundapp/, /bli-hundvakt/).
+/* Shared styles for the Swedish topic pages (/hundvakt/ and its areas, /sa-funkar-det/, /priser/,
+   /trygghet/, /vanliga-fragor/, /hundpromenad/, /hunddagis/, /hundapp/, /bli-hundvakt/).
    The same tokens and components as index.html (which keeps its own inline copy): Figtree, green #2E6B4F,
    amber #F2B544, background #F3F5F1, text #16211B, 56 px pill buttons, 20–24 px cards, 44 px targets. */
 @font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/figtree-latin-400-normal.woff2) format('woff2')}
@@ -94,6 +95,58 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 @media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:20px}.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;row-gap:4px}.steps .num{grid-row:span 2}.steps h3{margin:4px 0 0}}
 .note{margin:20px 0 0;max-width:760px;padding:16px 20px;border-radius:18px;background:var(--cream);color:#4A3206;font-size:16px;line-height:1.55}
 .note a{color:#4A3206;font-weight:700}
+
+.lead{margin:0 0 24px;max-width:760px;font-size:18px;line-height:1.55;color:var(--muted)}
+.after{margin:20px 0 0}
+.textlink{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.sources{padding-top:28px;border-top:1px solid var(--line)}
+.sources .h2{font-size:24px}
+.sources p,.sources li{font-size:16px}
+
+/* Facts box (I korthet), beside the page title */
+.facts-box,.toc{width:100%;padding:24px 26px;gap:8px}
+.facts-box h2,.toc h2{margin:0;font-size:21px;font-weight:800}
+.facts-box dl{margin:0}
+.facts-box dl div{padding:11px 0;border-top:1px solid var(--line)}
+.facts-box dl div:first-child{border-top:0}
+.facts-box dt{font-size:15px;color:var(--muted)}
+.facts-box dd{margin:2px 0 0;font-size:18px;font-weight:700;line-height:1.35}
+.toc ul{margin:0;padding:0;list-style:none}
+.toc a{display:flex;align-items:center;min-height:44px;font-size:17px;font-weight:600}
+
+/* Tables: prices and who pays what */
+.tbl{width:100%;border-collapse:collapse;font-size:17px;line-height:1.4}
+.tbl caption{padding-bottom:12px;text-align:left;font-size:17px;color:var(--muted)}
+.tbl caption strong{color:var(--ink)}
+.tbl th,.tbl td{padding:12px 12px 12px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl thead th{border-top:0;font-size:15px;font-weight:600;color:var(--muted)}
+.tbl tbody th{font-weight:600}
+.card .tbl td,.card .tbl thead th:last-child{padding-right:0;text-align:right;white-space:nowrap}
+.card .tbl tbody tr:last-child>*{border-top:2px solid var(--ink);font-weight:800}
+.tbl-wide{max-width:860px}
+@media (max-width:600px){.tbl-wide{font-size:16px}.tbl-wide th,.tbl-wide td{padding-right:10px}}
+@media (max-width:380px){
+.tbl-wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tbl-wide tr{display:block;padding:12px 0;border-top:1px solid var(--line)}
+.tbl-wide tbody th,.tbl-wide td{display:block;padding:2px 0;border:0}
+.card .tbl{font-size:16px}.card .tbl th{overflow-wrap:anywhere}
+}
+
+/* Steps in one column (/sa-funkar-det/) */
+.flow{max-width:760px;margin:8px 0 0;padding:0;list-style:none}
+.flow li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding-bottom:28px}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:var(--amber)}
+.flow h3{margin:4px 0 4px;font-size:21px;font-weight:800}
+.flow p{margin:0;font-size:18px;line-height:1.55;color:var(--muted)}
+
+/* Lists in cards: what is checked, what is not, and the checklist (/trygghet/) */
+.check ul{margin:4px 0 0;padding:0;list-style:none}
+.check li{position:relative;padding:8px 0 8px 30px;font-size:17px;line-height:1.5;color:var(--muted)}
+.check li strong{color:var(--ink)}
+.check li::before{content:"";position:absolute;left:0;top:11px;width:20px;height:20px;background:center/contain no-repeat}
+.check.yes li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E6B4F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.check.no li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B4508' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")}
+.check p{margin-top:8px}
 
 /* FAQ (as on the home page) */
 details summary{display:flex;justify-content:space-between;gap:16px;align-items:center;cursor:pointer;list-style:none}
