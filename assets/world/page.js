@@ -1,16 +1,43 @@
 // The front page: the dog on the path and the live world (morning at the top, night at the bottom).
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = (q, r = document) => r.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
 
-// The dog walks the path as you scroll.
-const route = $('.route'), dog = $('.walker');
-const stroll = () => {
-  const r = route.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
-  const phone = innerWidth < 860, path = $(phone ? '#pp' : '#pw'), box = path.ownerSVGElement.viewBox.baseVal, len = path.getTotalLength();
-  const p = Math.min(1, Math.max(0, (innerHeight * 0.72 - r.top) / (r.height * (phone ? 0.95 : 0.9)))), at = (d) => { const q = path.getPointAtLength(d); return [(q.x / box.width) * r.width, (q.y / box.height) * r.height]; };
-  const k = phone ? 0.02 + p * 0.9 : 0.06 + p * 0.88, [x, y] = at(len * k), [x2, y2] = at(len * k + 8), w = dog.offsetWidth, h = dog.offsetHeight, tilt = phone ? 0 : (Math.atan2(y2 - y, x2 - x) * 57.3) * 0.35;
-  dog.style.transform = `translate(${Math.max(4, x - w / 2)}px,${y - h * 0.94}px) rotate(${tilt}deg)`; dog.style.backgroundPosition = `${(Math.floor(p * 90) % 12) * (100 / 11)}% 0`;
+// The dog walks the path as you scroll. On a wide screen the road lies across the page, so the dog
+// sets off when the road itself comes up from the bottom of the window and reaches the far side
+// before the road leaves at the top. On a phone the road runs down the page and the dog keeps pace.
+const route = $('.route'), dog = $('.walker'), signs = $$('.stops .sign'), boxes = new Map();
+let goal = null, at = null, face = 1, frame = 0, before = 0, near = -1;
+const want = () => {
+  const r = route.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return null;
+  if (innerWidth < 860) {
+    // The road runs down the page: the dog waits at its start, then walks beside the lines being read (60 % down the window).
+    const path = $('#pp'), len = path.getTotalLength(), ys = boxes.get(path) ?? boxes.set(path, Array.from({ length: 81 }, (_, i) => path.getPointAtLength((len * i) / 80).y)).get(path);
+    const y = ((innerHeight * 0.6 - r.top) / r.height) * path.ownerSVGElement.viewBox.baseVal.height, i = ys.findIndex((v) => v >= y);
+    const f = i < 0 ? 1 : i === 0 ? 0 : (i - 1 + (y - ys[i - 1]) / (ys[i] - ys[i - 1] || 1)) / 80; return (f - 0.02) / 0.9;
+  }
+  const path = $('#pw'), b = boxes.get(path) ?? boxes.set(path, path.getBBox()).get(path), road = r.top + ((b.y + b.height / 2) / path.ownerSVGElement.viewBox.baseVal.height) * r.height;
+  return (innerHeight * 0.95 - road) / (innerHeight * 0.67);
 };
-addEventListener('scroll', stroll, { passive: true }); addEventListener('resize', stroll); stroll();
+const place = (p) => {
+  const r = route.getBoundingClientRect(), phone = innerWidth < 860, path = $(phone ? '#pp' : '#pw'), box = path.ownerSVGElement.viewBox.baseVal, len = path.getTotalLength();
+  const spot = (d) => { const q = path.getPointAtLength(d); return [(q.x / box.width) * r.width, (q.y / box.height) * r.height]; };
+  const k = phone ? 0.02 + p * 0.9 : 0.06 + p * 0.88, [x, y] = spot(len * k), [x2, y2] = spot(len * k + 8), w = dog.offsetWidth, h = dog.offsetHeight, tilt = phone ? 0 : Math.atan2(y2 - y, x2 - x) * 57.3 * 0.35, back = !phone && face < 0;
+  dog.style.transform = `translate(${Math.max(4, x - w / 2)}px,${y - h * 0.94}px) ${back ? `scaleX(-1) rotate(${-tilt}deg)` : `rotate(${tilt}deg)`}`; dog.style.backgroundPosition = `${(Math.floor(p * 90) % 12) * (100 / 11)}% 0`;
+  // A sign sways a little as the dog walks past its post.
+  if (phone || calm) return; const i = signs.findIndex((s) => { const c = s.getBoundingClientRect(); return Math.abs(c.left + c.width / 2 - r.left - x) < 46; });
+  if (i !== near && i >= 0) { const s = signs[i]; s.classList.remove('nod'); void s.offsetWidth; s.classList.add('nod'); } near = i;
+};
+const step = (now) => {
+  frame = 0; if (goal === null || at === null) return; const gap = goal - at, dt = Math.min(64, now - before); before = now;
+  // Back at the start the dog turns round again, ready to set off.
+  if (Math.abs(gap) < 0.0006) { at = goal; if (at < 0.002) face = 1; place(at); return; }
+  if (Math.abs(gap) > 0.004) face = gap > 0 ? 1 : -1; at += gap * (1 - Math.exp(-dt / 120)); place(at); frame = requestAnimationFrame(step);
+};
+const stroll = () => {
+  const p = want(); if (p === null) { goal = at = null; return; } goal = Math.min(1, Math.max(0, p));
+  // The first time, and for anyone who has asked for less motion, the dog is simply where it should be.
+  if (at === null || calm) { at = goal; place(at); return; } if (!frame) { before = performance.now(); frame = requestAnimationFrame(step); }
+};
+addEventListener('scroll', stroll, { passive: true }); addEventListener('resize', () => { boxes.clear(); at = null; stroll(); }); stroll();
 
 // The live world. Without WebGL, or with reduced motion, the still pictures stay.
 const scenes = $$('[data-world]');
