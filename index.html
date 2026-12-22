@@ -69,6 +69,7 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 .navlinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
 .navlinks a:hover{color:var(--green);text-decoration:underline;text-underline-offset:6px}
 @media (max-width:1180px){.navlinks{display:none}}
+@media (min-width:1181px) and (max-width:1260px){.navlinks{gap:16px}}
 /* The same links in a "Meny" drop-down where the row does not fit: details/summary, no script. */
 .navmenu{position:relative}
 .navmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;color:var(--green);font-size:15px;font-weight:700;box-shadow:inset 0 0 0 2px var(--green);white-space:nowrap}
@@ -615,27 +616,33 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <div class="wrap">
 <a class="brand" href="#top" aria-label="Koppel, till början av sidan"><img src="assets/logo.svg" alt="" width="124" height="82"></a>
 <nav class="navlinks" aria-label="Huvudmeny">
-<a href="#sa-funkar-det">Så funkar det</a>
-<a href="#promenadvan">Bli hundvakt</a>
-<a href="#trygghet">Trygghet</a>
-<a href="#se-appen">Se appen</a>
-<a href="#medlemskap">Priser</a>
+<a href="hundvakt/">Hundvakt</a>
+<a href="sa-funkar-det/">Så fungerar det</a>
+<a href="priser/">Priser</a>
+<a href="trygghet/">Trygghet</a>
+<a href="vanliga-fragor/">Vanliga frågor</a>
+<a href="bli-hundvakt/">Bli hundvakt</a>
 <a href="#partner">För företag</a>
 </nav>
 <div class="head-cta">
 <details class="navmenu">
 <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Meny</summary>
 <nav class="navmenu-panel" aria-label="Huvudmeny">
-<a href="#sa-funkar-det">Så funkar det</a>
-<a href="#promenadvan">Bli hundvakt</a>
-<a href="#trygghet">Trygghet</a>
-<a href="#se-appen">Se appen</a>
-<a href="#medlemskap">Priser</a>
+<a href="hundvakt/">Hundvakt</a>
+<a href="sa-funkar-det/">Så fungerar det</a>
+<a href="priser/">Priser</a>
+<a href="trygghet/">Trygghet</a>
+<a href="vanliga-fragor/">Vanliga frågor</a>
+<a href="bli-hundvakt/">Bli hundvakt</a>
+<a href="hundpromenad/">Hundpromenad</a>
+<a href="hunddagis/">Hunddagis</a>
+<a href="hundapp/">Hundappen</a>
 <a href="#partner">För företag</a>
+<a href="#se-appen">Se appen</a>
 <a href="pitch.html">Koppel på 60 sekunder</a>
 </nav>
 </details>
-<a class="btn btn-sm btn-ghost" href="https://app.koppel.nu/">Öppna webbappen</a>
+<a class="btn btn-sm btn-ghost" href="https://app.koppel.nu/">Webbappen</a>
 <a class="btn btn-sm" href="#ko" data-show="waitlist">Ställ dig i kö</a>
 <a class="btn btn-sm" href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Ladda ner i App Store</a>
 </div>
@@ -750,6 +757,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <article class="card"><h3>Vill du gå med hundar?</h3><ol><li>Berätta om din takt och ditt pris</li><li>Träffa ägaren och tacka ja</li><li>Få betalt för varje promenad (med F-skatt)</li></ol></article>
 <article class="card"><h3>Är du vårdnadshavare?</h3><ol><li>Ditt barn (15–17 år) ber om godkännande</li><li>Du godkänner i appen</li><li>Du ser alla meddelanden och får besked vid start och slut</li></ol></article>
 </div>
+<p style="margin:20px 0 0"><a class="textlink" style="padding-left:0" href="sa-funkar-det/">Läs mer: så fungerar bokningen</a></p>
 </section>
 <section id="promenadvan" class="wrap sec" aria-labelledby="promenadvan-rubrik">
 <div class="join">
@@ -883,6 +891,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <article class="card feat"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-umbrella"/></svg></span><h3>Försäkring</h3><p>Se din försäkring och anmäl skada med räkningen bifogad.</p><p class="note">Gratis i appen</p></article>
 </div>
 <p class="lead" style="margin:24px 0 0">Läs mer om att <a href="hundvakt/">hitta en hundvakt i Stockholm</a>, <a href="hundpromenad/">hundpromenad och rastning</a>, <a href="hunddagis/">hunddagis</a> och <a href="hundapp/">hundappen</a>.</p>
+<p class="lead" style="margin:12px 0 0">Hundvakt och hundrundor i ditt område: <a href="hundvakt/bromma/">Bromma</a>, <a href="hundvakt/hagersten/">Hägersten</a>, <a href="hundvakt/kungsholmen/">Kungsholmen</a>, <a href="hundvakt/skarpnack/">Skarpnäck</a>, <a href="hundvakt/skarholmen/">Skärholmen</a> och <a href="hundvakt/sodermalm/">Södermalm</a>.</p>
 </section>
 
 <section id="trygghet" class="wrap sec" aria-labelledby="trygghet-rubrik">
@@ -899,6 +908,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <div><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-lock"/></svg></span><h3>Din data i EU</h3><p>Platsdata bara under promenaden. Allt lagras inom EU. <a href="integritet.html">Så hanterar vi dina uppgifter</a></p></div>
 </div>
 <p class="a11y-line"><strong>Byggt för alla åldrar.</strong> Stor text som standard, högst tre steg i varje flöde, svenska och engelska, och inget nytt lösenord att komma ihåg.</p>
+<p style="margin:20px 0 0"><a class="textlink" style="padding-left:0" href="trygghet/">Läs mer: vad vi kontrollerar, och vad vi inte kontrollerar</a></p>
 </section>
 
 <section id="se-appen" class="sec" aria-labelledby="se-appen-rubrik">
@@ -952,6 +962,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <p class="pack-note">Exempel: går du för 6 000 kr i månaden behåller du 241 kr mer med guld, efter paketpriset. Paketen ger ett märke och fler sätt att visa upp dig, men aldrig en bättre plats i listan. Korten ovan är exempel. Priser till privatpersoner inklusive moms. <a href="villkor.html">Användarvillkor</a></p>
 <details class="more"><summary>Så fungerar korten och bokningen</summary><p>Tryck på kortet så öppnas profilen med presentation, betyg, priser och omdömen. Tryck Förboka så ser du hundvaktens lediga tider i en kalender. På guld kan du trycka direkt på en ledig tid i kortet och boka. Boka en promenad, eller samma tid varje vecka. Hundvakten tackar ja i appen. Har ni träffats förut kan hundvakten välja att bekräfta sina lediga tider direkt, så är tiden bokad när du skickar. Har ni inte träffats än börjar ni med ett första möte. Med guld visar kortet också länkar till rundor och träffar som hundvakten har ordnat i Gemenskap, aldrig var bokade promenader gick.</p></details>
 </div>
+<p style="margin:20px 0 0"><a class="textlink" style="padding-left:0" href="priser/">Läs mer: priser och bokningsavgift, med räkneexempel</a></p>
 </section>
 
 <section id="partner" class="sec" aria-labelledby="partner-rubrik">
@@ -1135,6 +1146,7 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <details><summary>Hur loggar jag in? Behöver jag BankID?</summary><p>Du loggar in med Apple eller Google och anger förnamn och födelseår första gången. BankID eller Freja eID kommer senare som ett extra val.</p></details>
 <details><summary>När kan jag börja använda Koppel?</summary><p data-show="waitlist">Koppel 1.0 öppnar i hela Stockholm. Vi har inget datum än. Ställ dig i kö så mejlar vi när appen finns i App Store och Google Play. Bor du utanför Stockholm? Välj din stad i kön, så mejlar vi när Koppel kommer dit.</p><p data-show="live">Nu, i hela Stockholm. <a href="https://apps.apple.com/se/app/koppel/id6843917349">Ladda ner Koppel i App Store</a> eller <a href="https://app.koppel.nu/">öppna webbappen</a>. Bor du utanför Stockholm? <a href="#ko">Säg till</a> så mejlar vi när Koppel kommer till din stad.</p></details>
 </div>
+<p style="margin:20px 0 0"><a class="textlink" style="padding-left:0" href="vanliga-fragor/">Läs mer: alla vanliga frågor</a></p>
 </section>
 
 <section id="ko" class="wrap" style="padding-top:88px;padding-bottom:64px" aria-labelledby="ko-rubrik">
@@ -1226,7 +1238,8 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <div><p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#16211B">Koppel</p><p style="margin:0">Raztech Innovations AB · Sverige</p></div>
 <!-- App Store-länken visas med data-launch="live" på body. TODO(lansering): Google Play när appen finns där. -->
 <nav aria-label="Kontakt och villkor"><a href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Koppel i App Store</a><a href="https://app.koppel.nu/">Webbappen</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="integritet.html">Integritetspolicy</a><a href="villkor.html">Användarvillkor</a><a href="villkor-foretag.html">Villkor för företag</a><a href="tillganglighet.html">Tillgänglighetsredogörelse</a><a href="press/">Press och partner</a></nav>
-<nav class="foot-topics" aria-label="Koppel för hundägare och hundvakter"><a href="hundvakt/">Hundvakt i Stockholm</a><a href="hundpromenad/">Hundpromenad och rastning</a><a href="hunddagis/">Hunddagis</a><a href="hundapp/">Hundappen</a><a href="bli-hundvakt/">Bli hundvakt</a><a href="hittad/">Hittat en hund?</a></nav>
+<nav class="foot-topics" aria-label="Koppel för hundägare och hundvakter"><a href="hundvakt/">Hundvakt i Stockholm</a><a href="sa-funkar-det/">Så fungerar bokningen</a><a href="priser/">Priser och bokningsavgift</a><a href="trygghet/">Trygghet i Koppel</a><a href="vanliga-fragor/">Vanliga frågor</a><a href="hundpromenad/">Hundpromenad och rastning</a><a href="hunddagis/">Hunddagis</a><a href="hundapp/">Hundappen</a><a href="bli-hundvakt/">Bli hundvakt</a><a href="hittad/">Hittat en hund?</a></nav>
+<nav class="foot-topics" aria-label="Hundvakt i ditt område"><a href="hundvakt/bromma/">Hundvakt i Bromma</a><a href="hundvakt/hagersten/">Hundvakt i Hägersten</a><a href="hundvakt/kungsholmen/">Hundvakt på Kungsholmen</a><a href="hundvakt/skarpnack/">Hundvakt i Skarpnäck</a><a href="hundvakt/skarholmen/">Hundvakt i Skärholmen</a><a href="hundvakt/sodermalm/">Hundvakt på Södermalm</a></nav>
 </div>
 </footer>
 <script>
