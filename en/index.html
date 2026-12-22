@@ -18,396 +18,16 @@
 <meta name="twitter:title" content="Koppel – a dog walker near you, and the app for your whole life with a dog">
 <meta name="twitter:description" content="Rated dog walkers near you, at their own price. Now across Stockholm.">
 <meta name="twitter:image" content="https://koppel.nu/assets/screens/02-hem.png">
-<meta name="theme-color" content="#2E6B4F">
+<meta name="theme-color" content="#9CCBE3">
 <link rel="canonical" href="https://koppel.nu/en/">
 <link rel="alternate" hreflang="sv" href="https://koppel.nu/">
 <link rel="alternate" hreflang="en" href="https://koppel.nu/en/">
 <link rel="alternate" hreflang="x-default" href="https://koppel.nu/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/figtree-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/figtree-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/figtree-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/figtree-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-style:normal;font-weight:800;font-display:swap;src:url(../assets/fonts/figtree-latin-800-normal.woff2) format('woff2')}
-:root{--green:#2E6B4F;--green-d:#1F4F39;--amber:#F2B544;--moss:#F3F5F1;--ink:#16211B;--muted:#3D4A43;--line:#DDE3DC;--mint:#E3EEE7;--cream:#FCEFD6}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--moss);font-family:'Figtree',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
-a{color:var(--green)}a:hover{color:var(--green-d)}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.on-dark :focus-visible{outline-color:var(--amber)}
-.skip{position:absolute;left:16px;top:-100px;z-index:20;padding:13px 18px;font-size:16px;border-radius:12px;background:var(--ink);color:#FFFFFF;font-weight:700;text-decoration:none}
-.skip:focus{top:12px;color:#FFFFFF}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media (max-width:900px){.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}}
-.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:var(--green);color:#FFFFFF;font-size:17px;font-weight:700;text-decoration:none;box-sizing:border-box;transition:background-color .15s}
-.btn:hover{background:var(--green-d);color:#FFFFFF}
-.btn-sm{height:44px;padding:0 20px;font-size:15px}
-.btn-ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
-.btn-ghost:hover{background:#E3EDE7;color:var(--green-d)}
-.head-cta{display:flex;align-items:center;gap:10px}
-/* Language switch: a slim row above the sticky header, right-aligned like on the privacy pages. */
-.langbar .wrap{display:flex;justify-content:flex-end}
-.langlink{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
-/* English labels are longer: the web app button leaves the header below 700px, and on phones the header keeps
-   only the logo and the menu (the App Store button is the first button under the heading). */
-@media (max-width:700px){.head-cta .btn-ghost{display:none}}
-@media (max-width:600px){.head-cta .btn:not(.btn-ghost){display:none}}
-.textlink{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-
-/* Header */
-.site-head{position:sticky;top:0;z-index:10;background:rgba(243,245,241,0.94);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px}
-.brand{display:flex;align-items:center;text-decoration:none}
-.brand img{display:block;width:100px;height:auto}
-.navlinks{display:flex;gap:20px;font-size:16px;font-weight:600}
-.navlinks a,.head-cta .btn{white-space:nowrap}
-.navlinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
-.navlinks a:hover{color:var(--green);text-decoration:underline;text-underline-offset:6px}
-@media (max-width:1180px){.navlinks{display:none}}
-/* The same links in a "Meny" drop-down where the row does not fit: details/summary, no script. */
-.navmenu{position:relative}
-.navmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;color:var(--green);font-size:15px;font-weight:700;box-shadow:inset 0 0 0 2px var(--green);white-space:nowrap}
-.navmenu summary::-webkit-details-marker{display:none}
-.site-head .navmenu summary::after,.site-head .navmenu summary::before{content:none;display:none}
-.navmenu summary:hover{background:#E3EDE7}
-.navmenu summary svg{width:18px;height:18px}
-.navmenu[open] summary{background:var(--mint)}
-.navmenu-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;display:flex;flex-direction:column;padding:8px;border-radius:20px;background:#FFFFFF;border:1px solid var(--line);box-shadow:0 12px 32px rgba(22,33,27,0.14)}
-.navmenu-panel a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}
-.navmenu-panel a:hover{background:var(--mint);color:var(--green-d)}
-@media (min-width:1181px){.navmenu{display:none}}
-/* On a phone the list spans the screen under the header instead of hanging off the button. */
-@media (max-width:600px){.navmenu{position:static}.navmenu-panel{left:12px;right:12px;top:calc(100% + 6px);min-width:0}}
-@media (max-width:600px){.site-head .wrap{height:68px}.brand img{width:84px}.head-cta .btn-ghost{display:none}}
-
-/* Sections */
-.sec{padding-top:88px}
-@media (max-width:600px){.sec{padding-top:64px}}
-.h2{margin:0 0 10px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;letter-spacing:-0.025em}
-.lead{margin:0 0 28px;max-width:640px;font-size:18px;line-height:1.55;color:var(--muted)}
-.card{background:#FFFFFF;border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box}
-.card h3{margin:0;font-size:19px;font-weight:700;line-height:1.3}
-.card p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
-.card .note{margin-top:auto;padding-top:8px;font-size:15px;font-weight:700;color:var(--green)}
-.ico{flex:none;width:44px;height:44px;border-radius:14px;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center}
-
-/* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:40px;align-items:center;padding-top:40px;padding-bottom:24px}
-.hero-text{display:flex;flex-direction:column;gap:22px}
-.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--cream);color:#6B4508;font-size:15px;font-weight:700}
-.pill .i{width:18px;height:18px}
-.hero h1{margin:0;font-size:clamp(48px,5.4vw,76px);line-height:1;font-weight:800;letter-spacing:-0.035em}
-.hero h1 span{display:block}
-.hero h1 .accent{color:var(--green)}
-.hero-sub{margin:0;max-width:520px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--muted)}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
-.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;font-size:15px;font-weight:600;color:var(--muted)}
-.ticks li{display:flex;align-items:center;gap:6px}
-.ticks li::before{content:"";width:16px;height:16px;flex-shrink:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E6B4F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
-.hero-art{position:relative;width:100%;max-width:480px;justify-self:center;aspect-ratio:480/600}
-.hero-art::before{content:"";position:absolute;left:18%;top:12%;width:76%;aspect-ratio:1;border-radius:50%;background:var(--mint)}
-.hero-art img{position:absolute;left:37.5%;top:0;width:56.25%;height:auto;border-radius:clamp(24px,7%,36px);box-shadow:0 24px 60px rgba(22,33,27,0.18)}
-.hero-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px}.hero h1{font-size:clamp(32px,10vw,64px)}.hero-art{max-width:400px}}
-/* The one moment of motion: the leash draws itself to the dog, then the tail wags. Once. */
-@media (prefers-reduced-motion:no-preference){
-  .leash{stroke-dasharray:1;stroke-dashoffset:1;animation:leash 1.8s cubic-bezier(.45,.05,.25,1) .35s forwards}
-  .tail{transform-box:fill-box;transform-origin:100% 100%;animation:wag .32s ease-in-out 2.1s 4 alternate}
-}
-@keyframes leash{to{stroke-dashoffset:0}}
-@keyframes wag{from{transform:rotate(0)}to{transform:rotate(-10deg)}}
-/* Click or tap the dog (Enter or Space too): it gets up, looks back at its tail and hops after it,
-   side on, then sits down again. The standing and chasing poses are drawn from the sitting dog's parts. */
-.dogspin{position:absolute;left:5.646%;top:67.383%;width:32.854%;height:29.45%;cursor:pointer;transform-origin:50% 100%;border-radius:24px;-webkit-tap-highlight-color:transparent}
-.dogspin:focus{outline:none}
-.dogspin:focus-visible{outline:2px dashed #2E6B4F;outline-offset:4px}
-.dogspin .p-stand,.dogspin .p-chase{opacity:0}
-@media (prefers-reduced-motion:no-preference){
-  .dogspin.chase{animation:circle 3s linear}
-  .dogspin.chase .p-sit{animation:p-sit 3s linear}
-  .dogspin.chase .p-stand{animation:p-stand 3s linear}
-  .dogspin.chase .p-chase{animation:p-chase 3s linear}
-  .dogspin.chase .p-chase .tail{animation:wag .12s ease-in-out .45s 18 alternate}
-}
-@keyframes p-sit{0%,5.9%{opacity:1}6%,91.9%{opacity:0}92%,100%{opacity:1}}
-@keyframes p-stand{0%,5.9%{opacity:0}6%,12.9%{opacity:1}13%,85.9%{opacity:0}86%,91.9%{opacity:1}92%,100%{opacity:0}}
-@keyframes p-chase{0%,12.9%{opacity:0}13%,85.9%{opacity:1}86%,100%{opacity:0}}
-@keyframes circle{
-  0%,4%{transform:none}
-  6%{transform:translateY(-4%)}
-  9%,15%{transform:none}
-  21%{transform:translate(-4%,-9%) rotate(-5deg)}
-  27%{transform:translate(-2%,0) rotate(0)}
-  33%{transform:translate(2%,-8%) rotate(4deg)}
-  39%{transform:none}
-  45%{transform:translate(-4%,-10%) rotate(-6deg)}
-  51%{transform:translate(-2%,0) rotate(0)}
-  57%{transform:translate(2%,-8%) rotate(4deg)}
-  63%{transform:none}
-  69%{transform:translate(-3%,-7%) rotate(-4deg)}
-  75%{transform:translate(-1%,0) rotate(0)}
-  80%{transform:translateY(-3%)}
-  85%,100%{transform:none}
-}
-
-/* Facts strip */
-.facts{background:var(--ink);color:#FFFFFF;margin-top:56px}
-.facts .grid3{padding-top:30px;padding-bottom:10px}
-.fact-n{margin:0;font-size:clamp(32px,3.4vw,40px);font-weight:800;letter-spacing:-0.02em;color:var(--amber)}
-.fact-t{margin:2px 0 0;font-size:16px;color:#CFD8D2}
-.facts .src{margin:0 auto;padding-top:6px;padding-bottom:18px;font-size:13px;color:#9FAEA5}
-
-/* Who it's for */
-.who .card{gap:8px}
-.who .ico{margin-bottom:6px}
-.who .card .textlink{margin-top:auto;align-self:flex-start;padding-left:0;font-size:16px}
-.who .card-dark{background:var(--green);border-color:var(--green);color:#FFFFFF}
-.who .card-dark p{color:#E3EEE7}
-.who .card-dark .ico{background:rgba(255,255,255,.14);color:#FFFFFF}
-.who .card-dark .textlink{color:#FFFFFF}
-
-/* How it works */
-.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.steps::before{content:"";position:absolute;top:26px;left:76px;right:calc((100% - 56px) / 3 + 10px);height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 7c6 0 6-5 12-5s6 10 12 10 6-10 12-10 6 5 12 5' fill='none' stroke='%232E6B4F' stroke-width='2.5' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E") repeat-x left center/48px 14px}
-.steps li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.num{width:66px;height:66px;border-radius:50%;background:var(--amber);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;box-shadow:0 0 0 8px var(--moss)}
-.steps h3{margin:10px 0 0;font-size:22px;font-weight:800;letter-spacing:-0.01em}
-.steps p{margin:0;max-width:330px;font-size:17px;line-height:1.5;color:var(--muted)}
-@media (max-width:760px){
-  .steps{grid-template-columns:minmax(0,1fr);gap:22px}
-  .steps::before{display:none}
-  .steps li:not(:last-child)::after{content:"";position:absolute;top:72px;bottom:-18px;left:26px;width:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 48'%3E%3Cpath d='M7 0c0 6-5 6-5 12s10 6 10 12-10 6-10 12 5 6 5 12' fill='none' stroke='%232E6B4F' stroke-width='2.5' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E") repeat-y center top/14px 48px}
-  .steps li{display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:18px;row-gap:4px;align-items:start}
-  .steps .num{grid-row:span 2}
-  .steps h3{margin:6px 0 0}
-}
-.also{margin-top:40px}
-.also .card{padding:20px 22px}
-.also ol{margin:6px 0 0;padding-left:22px;font-size:16px;line-height:1.65;color:var(--muted)}
-
-/* Stories */
-.stories{display:grid;gap:72px;margin-top:8px}
-.story{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px;align-items:center}
-.story-rev{grid-template-columns:250px minmax(0,1fr)}
-.story:not(.story-rev) .story-text{justify-self:end}
-.story-rev .story-text{order:2}
-.story-text{max-width:600px}
-.story h3{margin:0 0 6px;font-size:clamp(26px,2.8vw,32px);font-weight:800;line-height:1.12;letter-spacing:-0.015em}
-.story-sub{margin:0 0 20px;font-size:18px;line-height:1.5;color:var(--muted)}
-.story-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.story-list li{display:flex;gap:14px;align-items:flex-start}
-.story-list h4{margin:0 0 2px;font-size:17px;font-weight:700;line-height:1.3}
-.story-list p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
-.story-shot{width:250px;max-width:100%;height:auto;display:block;justify-self:center;border-radius:32px;box-shadow:0 18px 44px rgba(22,33,27,0.16)}
-@media (max-width:760px){.story,.story-rev{grid-template-columns:minmax(0,1fr);gap:28px}.story-rev .story-text{order:0}.story-shot{width:230px}}
-.feat .ico{margin-bottom:8px}
-
-/* Safety */
-.safe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
-.safe>div{display:flex;flex-direction:column;gap:6px}
-.safe .ico{margin-bottom:6px}
-.safe h3{margin:0;font-size:18px;font-weight:700;line-height:1.3}
-.safe p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
-@media (max-width:900px){.safe{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.safe{grid-template-columns:minmax(0,1fr)}}
-.a11y-line{margin:32px 0 0;padding:16px 20px;border-radius:18px;background:#FFFFFF;border:1px solid var(--line);font-size:16px;line-height:1.55;color:var(--muted)}
-.a11y-line strong{color:var(--ink)}
-
-/* Screenshot carousel */
-.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(24px,calc(50vw - 576px));padding:8px max(24px,calc(50vw - 576px)) 24px}
-.shot{flex:0 0 200px;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
-.shot img{width:200px;height:auto;display:block;border-radius:26px;box-shadow:0 12px 32px rgba(22,33,27,0.14)}
-.cap-t{display:block;font-size:17px;font-weight:700}
-.cap-s{display:block;margin-top:2px;font-size:15px;color:var(--muted)}
-
-/* Prices */
-.price .big{margin-top:2px;font-size:34px;font-weight:800;letter-spacing:-0.02em;color:inherit}
-.price .sub{font-size:15px;font-weight:700;color:var(--green)}
-.tiers{gap:12px}
-.tiers>div{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px;font-size:15px;color:var(--muted)}
-.tiers strong{font-size:17px;color:var(--ink)}
-.tiers .t-price{font-size:22px;font-weight:800;color:var(--ink)}
-.tiers .t-when{margin-top:4px;font-size:13px;font-weight:700;color:var(--green)}
-.wcard{margin:8px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#FFFFFF;color:var(--ink)}
-.wc-photo{height:46px;background:#CFE3D7}
-.wc-photo span{display:block}
-.wc-body{display:flex;flex-direction:column;gap:6px;padding:8px}
-.wc-row{display:flex;align-items:center;gap:8px}
-.wc-av{width:30px;height:30px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
-.wc-id{display:flex;flex-direction:column;min-width:0;flex:1}
-.wc-id b{font-size:13px}
-.wc-id span{display:flex;align-items:center;gap:2px;font-size:11px;color:var(--muted)}
-.wc-price{font-size:12px;font-weight:800;white-space:nowrap}
-.wc-badge{align-self:flex-start;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
-.wc-chips{display:flex;gap:4px;flex-wrap:wrap}
-.wc-chips i{font-style:normal;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:600}
-.wc-free{font-size:11px;font-weight:700;color:var(--green)}
-.tiers .t-what{font-size:14px;color:var(--ink);font-weight:600}
-.wc-btn{text-align:center;padding:5px;border-radius:999px;background:var(--green);color:#FFFFFF;font-size:11px;font-weight:700}
-.wc-slots{display:flex;gap:4px;flex-wrap:wrap}
-.wc-slots i{font-style:normal;padding:2px 7px;border-radius:8px;border:1px solid var(--green);background:var(--mint);color:var(--green);font-size:11px;font-weight:700}
-.wc-links{display:flex;flex-direction:column;gap:2px;font-size:11px}
-.wc-links b{font-size:11px}
-.wc-links u{color:var(--green);text-underline-offset:2px}
-.tiers>.tier{position:relative;border-width:1px;border-style:solid;border-top-width:6px}
-.tiers strong{display:flex;align-items:center;gap:6px}
-.t0{background:#FFFFFF;border-color:var(--line)}
-.t1{background:#FBF1E7;border-color:#C98A5B}
-.t2{background:#EEF2F0;border-color:#9AA6A0}
-.t3{background:linear-gradient(180deg,#FCEFD6 0%,#FFF8EA 100%);border-color:var(--amber);border-width:2px;border-top-width:6px;box-shadow:0 10px 28px rgba(201,138,18,.18)}
-.t1 .wcard{border-color:#C98A5B!important}.t1 .wc-av{box-shadow:0 0 0 2px #C98A5B}
-.t2 .wcard{border-color:#9AA6A0!important}.t2 .wc-av{box-shadow:0 0 0 2px #9AA6A0}
-.t3 .wc-av{box-shadow:0 0 0 2px var(--amber)}
-.t-flag{position:absolute;top:-14px;right:12px;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--amber);font-size:11px;font-weight:800}
-.pack-note{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
-.more{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
-.more summary{min-height:44px;font-size:16px;font-weight:700;color:var(--green)}
-.more p{margin:4px 0 8px;font-size:15px;line-height:1.6;color:var(--muted)}
-
-/* Business */
-.btier{border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(255,255,255,.14);border-top-width:6px}
-.b1{background:rgba(201,138,91,.12);border-color:#C98A5B}
-.b2{background:rgba(184,194,188,.12);border-color:#B8C2BC}
-.b3{background:rgba(242,181,68,.16);border-color:var(--amber);border-width:2px;border-top-width:6px;box-shadow:0 0 0 1px rgba(242,181,68,.25),0 14px 36px rgba(242,181,68,.18)}
-.biz{background:var(--ink);color:#FFFFFF;border-radius:28px;padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:22px}
-.biz-who{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.biz-who li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:15px;font-weight:600;color:#FFFFFF}
-.biz-who .i{width:18px;height:18px;color:var(--amber)}
-/* Partner types (tabs when scripts run; four stacked panels without them) */
-.ptabs{display:flex;flex-direction:column;gap:14px}
-.ptab-list{display:flex;flex-wrap:wrap;gap:8px}
-.ptab-list[hidden]{display:none}
-.ptab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font:inherit;font-size:15px;font-weight:700;color:#FFFFFF;cursor:pointer}
-.ptab .i{width:18px;height:18px;color:var(--amber)}
-.ptab:hover{background:rgba(255,255,255,.14)}
-.ptab[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
-.ptab[aria-selected="true"] .i{color:var(--ink)}
-.ppanels{display:grid;gap:14px}
-.ppanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px 36px;padding:clamp(20px,2.6vw,32px);border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
-.ppanel h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-0.01em;color:#FFFFFF}
-.ppanel .pain{margin:6px 0 0;font-size:17px;line-height:1.5;color:#CFD8D2}
-.ppanel .price{margin:14px 0 0;font-size:15px;line-height:1.5;font-weight:700;color:var(--amber)}
-.pgets{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.pgets li{position:relative;padding-left:30px;font-size:16px;line-height:1.5;color:#FFFFFF}
-.pgets li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:rgba(242,181,68,.18);box-shadow:inset 0 0 0 2px var(--amber)}
-.pgets li::after{content:"";position:absolute;left:6px;top:8px;width:5px;height:8px;border:solid var(--amber);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.js-ptabs .ppanel[hidden]{display:none}
-.pshot{grid-column:1/-1;margin:8px 0 0}
-.pshot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.pshot figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:#CFD8D2}
-.psteps-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.psteps{margin:0;padding:clamp(20px,2.4vw,28px);border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:14px}
-.psteps h3{margin:0;font-size:19px;font-weight:800;color:#FFFFFF}
-.psteps ol{margin:0;padding:0;list-style:none;counter-reset:ps;display:flex;flex-direction:column;gap:12px}
-.psteps li{counter-increment:ps;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.5;color:#CFD8D2}
-.psteps li::before{content:counter(ps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);font-weight:800;color:var(--amber)}
-.psteps li strong{display:block;color:#FFFFFF}
-.biz-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.btn-ondark{background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
-.btn-ondark:hover{background:rgba(255,255,255,.1);color:#FFFFFF}
-@media (max-width:760px){.ppanel,.psteps-wrap{grid-template-columns:minmax(0,1fr)}}
-
-/* About */
-.road{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.road li{display:flex;gap:16px;align-items:baseline;background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-size:16px}
-.road span{min-width:84px;font-size:14px;font-weight:700;color:var(--green)}
-
-/* FAQ */
-details summary{display:flex;justify-content:space-between;gap:16px;align-items:center;cursor:pointer;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";flex-shrink:0;font-size:24px;font-weight:600;line-height:1;color:var(--green)}
-details[open] summary::after{content:"\2212"}
-.faq{display:flex;flex-direction:column;gap:8px}
-.faq details{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:0 20px}
-.faq summary{min-height:56px;padding:8px 0;box-sizing:border-box;font-size:17px;font-weight:700}
-.faq p{margin:0 0 16px;font-size:16px;line-height:1.55;color:var(--muted)}
-
-/* Queue */
-.queue{position:relative;background:var(--green);color:#FFFFFF;border-radius:32px;padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;overflow:hidden}
-.queue-dog{display:block;width:150px;height:auto;margin-top:18px}
-.queue-dog *{vector-effect:non-scaling-stroke}
-@media (max-width:600px){.queue-dog{display:none}}
-/* Vill du bli hundvakt? (issue #227) */
-.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
-@media (max-width:860px){.join{grid-template-columns:minmax(0,1fr);gap:24px}}
-.join-intro p{margin:0 0 14px;font-size:18px;line-height:1.55;color:var(--muted)}
-.join-intro ul{margin:0;padding-left:22px;font-size:17px;line-height:1.7;color:var(--muted)}
-.join-box{background:#FFFFFF;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);box-sizing:border-box}
-.join-form{display:flex;flex-direction:column;gap:20px;margin:0}
-.join [hidden]{display:none!important}
-.f{display:flex;flex-direction:column;gap:6px}
-.f label{font-size:17px;font-weight:700}
-.f .hint{font-size:15px;line-height:1.45;color:var(--muted)}
-.f input,.f select{width:100%;height:56px;padding:0 16px;border-radius:14px;border:2px solid #5A6760;font-family:inherit;font-size:18px;color:var(--ink);background:#FFFFFF;box-sizing:border-box}
-.f [aria-invalid="true"],.check [aria-invalid="true"]{border-color:#B3261E;outline-color:#B3261E}
-.err{margin:0;font-size:16px;font-weight:700;color:#B3261E}
-.check{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.5;font-weight:600}
-.check input{width:28px;height:28px;margin:0;flex:none;accent-color:#2E6B4F}
-.join-small{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
-.join-form button{border:none;cursor:pointer;font-family:inherit;align-self:flex-start}
-.join-form button[disabled]{cursor:progress;opacity:.8}
-.trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
-.f textarea{width:100%;min-height:120px;padding:12px 16px;border-radius:14px;border:2px solid #5A6760;font-family:inherit;font-size:18px;line-height:1.5;color:var(--ink);background:#FFFFFF;box-sizing:border-box;resize:vertical}
-/* Grundare (ADR 0185): the white form inside the dark Koppel Företag block keeps dark text and a dark focus ring. */
-.gr-box{color:var(--ink);align-self:stretch}
-.on-dark .gr-box :focus-visible{outline-color:var(--ink)}
-.gr-box h3{margin:0;font-size:22px;font-weight:800}
-.gr-open{align-self:flex-start;height:52px;padding:0 24px;background:#F2B544;color:#16211B;font-size:16px;border:none;cursor:pointer;font-family:inherit}
-.err-summary{border:2px solid #B3261E;border-radius:16px;padding:16px 18px;background:#FDECEA;color:var(--ink)}
-.err-summary h3{margin:0 0 6px;font-size:18px;font-weight:800}
-.err-summary ul{margin:0;padding-left:22px;font-size:16px;line-height:1.7}
-.err-summary a{color:#8C1D18;font-weight:700}
-.err-summary p{margin:0;font-size:16px;line-height:1.5}
-.join-done{border-radius:16px;padding:20px;background:var(--mint);color:#1F4F39;font-size:18px;line-height:1.5}
-.join-done h3{margin:0 0 6px;font-size:20px;font-weight:800}
-.join-done p{margin:0}
-.soon{display:inline-flex;align-self:flex-start;align-items:center;padding:4px 12px;border-radius:999px;background:var(--cream);color:#6B4508;font-size:14px;font-weight:700}
-.story .soon{margin-bottom:10px}
-.soon-note{margin:-8px 0 24px;max-width:760px;padding:14px 18px;border-radius:16px;background:var(--cream);color:#4A3206;font-size:16px;line-height:1.55}
-.safe-sub{margin:40px 0 16px;font-size:20px;font-weight:800}
-/* Under the hero's buttons: the way in for walkers, and the short tour (website review 2026-12-19). */
-.hero-also{margin:14px 0 0;font-size:17px;line-height:1.5}
-.hero-also a{font-weight:700}
-/* F-skatt, answered before it reads as a hurdle (website review 2026-12-19). */
-.fskatt-help{margin:20px 0 0;padding:18px 20px;border-radius:20px;background:var(--cream);color:#4A3206}
-.fskatt-help h3{margin:0 0 8px;font-size:19px;font-weight:800;color:#4A3206}
-.fskatt-help ol{margin:0;padding-left:22px;font-size:16px;line-height:1.55}
-.fskatt-help li+li{margin-top:4px}
-.fskatt-help a{color:#4A3206;font-weight:700}
-.safe h4{margin:0;font-size:18px;font-weight:700;line-height:1.3}
-.field{height:52px;padding:0 16px;border-radius:14px;border:2px solid #FFFFFF;font-family:inherit;font-size:17px;color:var(--ink);background:#FFFFFF}
-/* Launch day (ADR 0179 in koppelCode): <body data-launch="waitlist"> before the App Store launch,
-   data-launch="live" after it. Each state's parts carry data-show; the other state's are hidden. */
-body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data-show="waitlist"]{display:none!important}
-/* Ställ dig i kö: the form sits in a white card in the green box, with the walker form's styles. */
-.ko-box{flex:1 1 360px;background:#FFFFFF;color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,28px);box-sizing:border-box}
-.ko-box [hidden]{display:none!important}
-.ko-box :focus-visible{outline-color:var(--ink)}
-.ko-box .join-form{gap:18px}
-.ko-box .join-done{margin:0}
-.ko-lead{margin:0 0 12px;font-size:18px;line-height:1.55;color:#E3EEE7}
-.ko-small{margin:12px 0 0;font-size:16px;line-height:1.55;color:#E3EEE7}
-.ko-store{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;margin:4px 0 16px;padding:0 26px;border-radius:999px;background:var(--amber);color:var(--ink);font-size:17px;font-weight:800;text-decoration:none}
-.ko-store:hover{background:#F6C76B;color:var(--ink)}
-.ko-store svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-/* Footer */
-.site-foot{border-top:1px solid var(--line);margin-top:8px}
-.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-top:32px;padding-bottom:40px;font-size:15px;color:var(--muted)}
-.site-foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
-.site-foot nav a{display:inline-flex;align-items:center;min-height:44px}
-.foot-topics{flex-basis:100%}
-</style>
+<link rel="stylesheet" href="../assets/world/page.css">
+<link rel="preload" as="image" type="image/webp" href="../assets/world/world-phone-day.webp" media="(max-width:859px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="../assets/world/world-wide-day.webp" media="(min-width:860px)" fetchpriority="high">
 <!-- Structured data (SEO 2026-12-20): who runs the site, the app and the FAQ. Only facts the site already shows;
      no ratings or reviews. The FAQ is the visible Frågor och svar word for word (live state): change both together. -->
 <script type="application/ld+json">
@@ -592,310 +212,51 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 }
 </script>
 </head>
-<!-- Launch day: change data-launch="waitlist" to data-launch="live" (App Store button, and the queue for other cities). Keep it the same as on the Swedish page (../index.html). -->
 <body data-launch="live">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
-<symbol id="i-feet" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
-<symbol id="i-usercheck" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
-<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
-<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
-<symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M22 12a10.06 10.06 1 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
-<symbol id="i-steth" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
-</svg>
 <a class="skip" href="#innehall">Skip to content</a>
-<div class="langbar"><div class="wrap"><a class="langlink" href="../" lang="sv" hreflang="sv">På svenska</a></div></div>
-<header class="site-head">
-<div class="wrap">
-<a class="brand" href="#top" aria-label="Koppel, to the top of the page"><img src="../assets/logo.svg" alt="" width="124" height="82"></a>
-<nav class="navlinks" aria-label="Main menu">
-<a href="#sa-funkar-det">How it works</a>
-<a href="#promenadvan">Become a dog walker</a>
-<a href="#trygghet">Safety</a>
-<a href="#se-appen">See the app</a>
-<a href="#medlemskap">Prices</a>
-<a href="#partner">For businesses</a>
-</nav>
-<div class="head-cta">
-<details class="navmenu">
-<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</summary>
-<nav class="navmenu-panel" aria-label="Main menu">
-<a href="#sa-funkar-det">How it works</a>
-<a href="#promenadvan">Become a dog walker</a>
-<a href="#trygghet">Safety</a>
-<a href="#se-appen">See the app</a>
-<a href="#medlemskap">Prices</a>
-<a href="#partner">For businesses</a>
-<a href="../pitch.html" hreflang="sv">Koppel in 60 seconds (in Swedish)</a>
-</nav>
-</details>
-<a class="btn btn-sm btn-ghost" href="https://app.koppel.nu/">Open the web app</a>
-<a class="btn btn-sm" href="#ko" data-show="waitlist">Join the queue</a>
-<a class="btn btn-sm" href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Download the app</a>
-</div>
-</div>
-</header>
-
 <main id="innehall" tabindex="-1">
-<section id="top" class="wrap hero" aria-labelledby="hero-rubrik">
-<div class="hero-text">
-<span class="pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-show="waitlist">Opening across Stockholm</span><span data-show="live">Now across Stockholm</span></span>
-<h1 id="hero-rubrik"><span>The dog wants out.</span> <span class="accent">The neighbour would love to go.</span></h1>
-<p class="hero-sub">Book a dog walker near you at their own price, follow the walk live and keep your whole life with a dog in one app.</p>
-<div class="hero-cta">
-<a class="btn" href="#ko" data-show="waitlist">Join the queue</a>
-<a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Download on the App Store</a>
-<a class="btn btn-ghost" href="https://app.koppel.nu/">Open the web app</a>
-</div>
-<p class="hero-also">Want to walk dogs? <a href="#promenadvan">Become a dog walker</a>. New here? <a href="../pitch.html" hreflang="sv">Koppel in 60 seconds</a> (in Swedish).</p>
-<ul class="ticks">
-<li>The full price before you book</li>
-<li>Sign in with Apple or Google</li>
-<li>On your phone and on the web</li>
-</ul>
-</div>
-<div class="hero-art">
-<img src="../assets/screens/02-hem.png" alt="Koppel's home screen: Molly and Sixten, each with a button to take the dog out, and the dogs' year in walks" width="270" height="584" fetchpriority="high">
-<svg viewBox="0 0 480 600" aria-hidden="true" focusable="false" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<path class="leash" pathLength="1" d="M105 454C70 430 22 392 40 334C56 284 132 292 130 240C128 192 52 196 50 152C48 116 84 98 112 92C138 86 150 64 138 48C126 32 100 40 104 60C107 76 124 86 112 92" stroke-width="3"/>
-<g transform="translate(-28 372) scale(.95)">
-<path d="M34 220H200" stroke-width="2" opacity=".3"/>
-</g>
-</svg>
-<div class="dogspin" role="button" tabindex="0" aria-label="Let the dog chase its tail">
-<svg viewBox="58 34 166 186" aria-hidden="true" focusable="false" fill="none" stroke="#2E6B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<g class="p-sit">
-<path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
-<path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
-<circle cx="186" cy="58" r="2.6" fill="#2E6B4F" stroke="none"/>
-<path d="M158 44C146 48 140 62 142 78C143 88 150 94 156 90C162 86 164 70 164 56"/>
-<path d="M136 78C126 104 104 126 96 156C90 178 92 196 100 212"/>
-<path d="M172 104C180 120 182 134 180 150L180 212C180 214 182 216 186 216L194 216"/>
-<path d="M164 150L164 212C164 214 166 216 170 216L174 216"/>
-<path d="M152 176C150 156 134 146 118 150C102 156 98 176 106 194C112 206 124 212 136 214L156 216"/>
-<path class="tail" d="M98 208C80 208 66 198 62 182C59 170 63 160 70 155"/>
-<path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
-<circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/>
-</g>
-<g class="p-stand">
-<path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
-<path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
-<circle cx="186" cy="58" r="2.6" fill="#2E6B4F" stroke="none"/>
-<path d="M158 44C146 48 140 62 142 78C143 88 150 94 156 90C162 86 164 70 164 56"/>
-<path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
-<circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/>
-<path d="M172 104C180 120 182 134 180 150L180 212C180 214 182 216 186 216L194 216"/>
-<path d="M164 150L164 212C164 214 166 216 170 216L174 216"/>
-<path d="M136 78C126 96 112 104 92 106C78 107 64 110 58 122C54 136 60 152 64 164L64 212C64 214 66 216 70 216L78 216"/>
-<path d="M164 150C140 160 114 160 98 150"/>
-<path d="M98 150C88 160 84 176 86 190L86 212C86 214 88 216 92 216L100 216"/>
-<path class="tail" d="M60 116C44 108 38 92 44 78"/>
-</g>
-<g class="p-chase">
-<g><g transform="translate(306 8) scale(-1 1)"><path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
-<path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
-<circle cx="186" cy="58" r="2.6" fill="#2E6B4F" stroke="none"/>
-<path d="M158 44C146 48 140 62 142 78C143 88 150 94 156 90C162 86 164 70 164 56"/><path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
-<circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/></g><path d="M170 88C180 106 182 132 180 150L180 212C180 214 182 216 186 216L194 216"/>
-<path d="M164 150L164 212C164 214 166 216 170 216L174 216"/>
-<path d="M134 112C120 108 106 106 92 106C78 107 64 110 58 122C54 136 60 152 64 164L64 212C64 214 66 216 70 216L78 216"/>
-<path d="M164 150C140 160 114 160 98 150"/>
-<path d="M98 150C88 160 84 176 86 190L86 212C86 214 88 216 92 216L100 216"/>
-<path class="tail" d="M60 114C46 96 56 74 78 70"/></g>
-</g>
-</svg>
-</div>
-</div>
+<section class="world" id="top" data-world="day" aria-labelledby="hero-rubrik">
+<picture><source media="(max-width:859px)" srcset="../assets/world/world-phone-day.webp"><img class="still" src="../assets/world/world-wide-day.webp" alt="A dog and a neighbour walk past the houses in a small world" fetchpriority="high"></picture>
+<header>
+<a class="brand" href="#top" aria-label="Koppel, to the top of the page"><img src="../assets/logo.svg" alt="" width="124" height="82"></a>
+<nav class="top" aria-label="Main menu"><a href="#sa-funkar-det">How it works</a><a href="#promenadvan">Become a dog walker</a><a href="#trygghet">Safety</a><a href="#se-appen">See the app</a><a href="#medlemskap">Prices</a><a href="#partner">For businesses</a></nav>
+<div class="acts"><a class="lang" href="../" lang="sv" hreflang="sv">På svenska</a>
+<details class="navmenu"><summary>Menu</summary><ul><li><a href="#sa-funkar-det">How it works</a></li><li><a href="#promenadvan">Become a dog walker</a></li><li><a href="#trygghet">Safety</a></li><li><a href="#se-appen">See the app</a></li><li><a href="#medlemskap">Prices</a></li><li><a href="#partner">For businesses</a></li><li><a href="../pitch.html" hreflang="sv">Koppel in 60 seconds (in Swedish)</a></li><li><a href="https://app.koppel.nu/">Open the web app</a></li></ul></details>
+<a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Download</a></div>
+</header>
+<div class="hi"><h1 id="hero-rubrik">The dog wants out.<br>The neighbour would love to go.</h1><p>Book a dog walker near you at their own price, follow the walk live and keep your whole life with a dog in one app. <strong>Now across Stockholm.</strong></p><div class="cta"><a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Download on the App Store</a><a class="btn two" href="https://app.koppel.nu/">Open the web app</a></div></div>
+<div class="play"><button class="pat" type="button" hidden>Pat the dog</button><button class="stop" type="button" data-stop="Stop the world" data-go="Start the world" hidden>Stop the world</button></div>
 </section>
 
-<section class="wrap found-band" aria-labelledby="found-heading" style="margin-top:28px;padding:18px 22px;border:1px solid var(--line);border-radius:20px;background:#fff;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between">
-<p style="margin:0"><strong id="found-heading">Found a dog with a Koppel tag?</strong> Scan the QR code, or type the code from the tag.</p>
-<a class="btn btn-ghost" href="/hittad/" hreflang="sv">Type the code</a>
-</section>
-<section class="facts on-dark" aria-label="Dogs in Sweden">
-<div class="wrap grid3">
-<div><p class="fact-n">1,151,242</p><p class="fact-t">registered dogs in Sweden in 2024</p></div>
-<div><p class="fact-n">109</p><p class="fact-t">dogs per 1,000 inhabitants</p></div>
-<div><p class="fact-n">0 kr</p><p class="fact-t">to join as a dog walker</p></div>
-</div>
-<p class="wrap src">Dogs in all of Sweden, not Koppel's users. Source: the Swedish Board of Agriculture (Jordbruksverket) via Konsumentguiden, 2024.</p>
+<section class="route" id="sa-funkar-det" aria-labelledby="sa-funkar-rubrik">
+<svg class="p-wide" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><path id="pw" d="M-60 640C120 690 240 560 420 575S640 740 820 690 1040 520 1180 560 1360 700 1520 640"/><path class="dash" d="M-60 640C120 690 240 560 420 575S640 740 820 690 1040 520 1180 560 1360 700 1520 640"/></svg>
+<svg class="p-phone" viewBox="0 0 390 1000" preserveAspectRatio="none" aria-hidden="true"><path id="pp" d="M60 150C20 240 100 300 56 400S20 560 62 660 90 820 50 1010"/><path class="dash" d="M60 150C20 240 100 300 56 400S20 560 62 660 90 820 50 1010"/></svg>
+<div class="walker" aria-hidden="true"></div>
+<div class="in"><h2 id="sa-funkar-rubrik">How a walk happens</h2><p class="lead">From dog passport to first walk in three steps.</p>
+<ol class="stops"><li><div class="sign"><h3>Create the dog passport</h3><p>Sign in with Apple or Google and tell us about your dog: size, energy and habits.</p></div></li><li><div class="sign"><h3>Find a dog walker</h3><p>Get suggestions near you that suit your dog's pace. You meet first, then you book at their price.</p></div></li><li><div class="sign"><h3>Follow the walk live</h3><p>See the route on the map and get photos and a report. Afterwards you give a rating.</p></div></li></ol></div>
+<div class="in low"><div class="also"><div><h3>Want to walk dogs?</h3><ol><li>Tell us your pace and your price</li><li>Meet the owner and accept</li><li>Get paid for every walk (with F-skatt)</li></ol></div><div><h3>Are you a guardian?</h3><ol><li>Your child (15–17) asks for approval</li><li>You approve in the app</li><li>You see all messages and are told when the walk starts and ends</li></ol></div></div></div>
 </section>
 
-<section id="for-vem" class="wrap sec who" aria-labelledby="for-vem-rubrik">
-<h2 class="h2" id="for-vem-rubrik">One leash between everyone who cares about the dog</h2>
-<p class="lead">Dog owners, neighbours who like dogs, and the people who look after the dog when you can't.</p>
-<div class="grid4">
-<article class="card card-dark"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-paw"/></svg></span><h3>Dog owners</h3><p>Help with the walks, plus the dog passport, daycare, vet and insurance in one place.</p><a class="textlink" href="#sa-funkar-det">How it works</a></article>
-<article class="card"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-feet"/></svg></span><h3>Dog walkers</h3><p>Young, older or professional: walk dogs near you and get paid at your own price. To be paid through Koppel you need F-skatt (Swedish business tax registration).</p><a class="textlink" href="#medlemskap">What you get paid</a></article>
-<article class="card"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-shield"/></svg></span><h3>Young people, 15–17</h3><p>Walk dogs once a guardian has approved you in the app. The guardian sees all messages. Being paid through Koppel requires F-skatt.</p><a class="textlink" href="#trygghet">How we protect young people</a></article>
-<article class="card"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-building"/></svg></span><h3>Daycares, clinics and insurers</h3><p>Meet dog owners in the same app with Koppel Företag (Koppel for businesses), and get the dog passport when the owner shares it.</p><a class="textlink" href="#partner">Koppel Företag</a></article>
-</div>
+<section class="street" id="for-vem" aria-labelledby="for-vem-rubrik">
+<div class="in"><h2 id="for-vem-rubrik">Who lives on your street?</h2><p class="lead">Dog owners, neighbours who like dogs, and the people who look after the dog when you can't.</p>
+<div class="houses">
+<div class="house" style="--wall:#9C3A2B;--roof:#3A2A28;--r:84px;--cl:14% 0,86% 0,100% 100%,0 100%;--h:560px;--aw:#2E6B4F"><div class="roof"></div><div class="wall"><div class="win" aria-hidden="true"><b></b><b class="o"></b><b></b><b class="o"></b></div><h3>Dog owners</h3><p>Help with the walks, plus the dog passport, daycare, vet and insurance in one place.</p><div class="shop"><i></i><a href="#sa-funkar-det">How it works</a></div></div></div>
+<div class="house d" style="--wall:#E6AE4A;--roof:#5A6B4F;--r:116px;--cl:50% 0,50% 0,100% 100%,0 100%;--h:640px;--aw:#9C3A2B"><div class="roof"></div><div class="wall"><div class="win" aria-hidden="true"><b class="o"></b><b></b><b class="o"></b><b class="o"></b><b></b><b class="o"></b><b class="o"></b><b></b></div><h3>Dog walkers</h3><p>Young, older or professional: walk dogs near you and get paid at your own price. To be paid through Koppel you need F-skatt (Swedish business tax registration).</p><div class="shop"><i></i><a href="#medlemskap">What you get paid</a></div></div></div>
+<div class="house" style="--wall:#2F5D7C;--roof:#263743;--r:62px;--cl:8% 0,92% 0,100% 100%,0 100%;--h:590px;--aw:#D9963C"><div class="roof"></div><div class="wall"><div class="win" aria-hidden="true"><b></b><b></b><b class="o"></b><b></b></div><h3>Young people, 15–17</h3><p>Walk dogs once a guardian has approved you in the app. The guardian sees all messages. Being paid through Koppel requires F-skatt.</p><div class="shop"><i></i><a href="#trygghet">How we protect young people</a></div></div></div>
+<div class="house d" style="--wall:#E9B7A0;--roof:#8A3B2C;--r:98px;--cl:22% 0,78% 0,100% 100%,0 100%;--h:615px;--aw:#2F5D7C"><div class="roof"></div><div class="wall"><div class="win" aria-hidden="true"><b class="o"></b><b></b><b></b><b class="o"></b><b></b><b class="o"></b><b></b><b></b></div><h3>Daycares, clinics and insurers</h3><p>Meet dog owners in the same app with Koppel Företag (Koppel for businesses), and get the dog passport when the owner shares it.</p><div class="shop"><i></i><a href="#partner">Koppel Företag</a></div></div></div>
+</div></div>
+<div class="kerb"></div>
 </section>
 
-<section id="sa-funkar-det" class="wrap sec" aria-labelledby="sa-funkar-rubrik">
-<h2 class="h2" id="sa-funkar-rubrik">How it works</h2>
-<p class="lead">From dog passport to first walk in three steps.</p>
-<ol class="steps">
-<li><span class="num" aria-hidden="true">1</span><h3>Create the dog passport</h3><p>Sign in with Apple or Google and tell us about your dog: size, energy and habits.</p></li>
-<li><span class="num" aria-hidden="true">2</span><h3>Find a dog walker</h3><p>Get suggestions near you that suit your dog's pace. You meet first, then you book at their price.</p></li>
-<li><span class="num" aria-hidden="true">3</span><h3>Follow the walk live</h3><p>See the route on the map and get photos and a report. Afterwards you give a rating.</p></li>
-</ol>
-<div class="grid2 also">
-<article class="card"><h3>Want to walk dogs?</h3><ol><li>Tell us your pace and your price</li><li>Meet the owner and accept</li><li>Get paid for every walk (with F-skatt)</li></ol></article>
-<article class="card"><h3>Are you a guardian?</h3><ol><li>Your child (15–17) asks for approval</li><li>You approve in the app</li><li>You see all messages and are told when the walk starts and ends</li></ol></article>
-</div>
-</section>
-<section id="promenadvan" class="wrap sec" aria-labelledby="promenadvan-rubrik">
-<div class="join">
-<div class="join-intro">
-<h2 class="h2" id="promenadvan-rubrik">Want to become a dog walker?</h2>
-<p><span data-show="waitlist">Koppel is coming to the App Store soon.</span><span data-show="live">Koppel is now in the App Store. Download the app and choose <span lang="sv">Jag vill gå med hundar</span> (I want to walk dogs), or register your interest here and we'll email you how to get started.</span><span data-show="waitlist"> Register your interest now, and we'll email you when you can start walking dogs near you.</span> Live outside Stockholm? <a href="#ko">Join the queue for your city</a> and choose Dog walker.</p>
-<ul>
-<li>You set your own price and get paid for every walk</li>
-<li>Young, older or professional: everyone who likes dogs is welcome</li>
-<li data-show="waitlist">We email once, when you can start</li><li data-show="live">We email you once, with how to get started</li>
-</ul>
-<div class="fskatt-help">
-<h3>We help you with F-skatt</h3>
-<ol>
-<li>Apply for F-skatt from Skatteverket (the Swedish Tax Agency). It's free, and you can apply from age 16. If you're under 18, you first need consent from the <span lang="sv">överförmyndare</span> (the guardianship authority) in your municipality, together with your guardian. <a href="https://skatteverket.se/foretag/drivaforetag/startaochregistrera/fochfaskatt" hreflang="sv">How to apply (in Swedish)</a></li>
-<li>Enter in the app whether you have a sole trader business (<span lang="sv">enskild firma</span>) or a company.</li>
-<li>Koppel checks your F-skatt in Skatteverket's register. Then dog owners can book you, and you get paid for every walk.</li>
-</ol>
-</div>
-</div>
-<div class="join-box">
-<noscript><p class="join-small" style="font-size:17px">The form needs JavaScript. Turn on JavaScript in your browser and reload the page, or email <a href="mailto:support@koppel.nu?subject=Dog%20walker">support@koppel.nu</a> with your first name and area.</p></noscript>
-<div id="pv-klart" class="join-done" role="status" tabindex="-1" hidden><h3>Thank you! You're on the list.</h3><p>We'll email you when you can start. Don't want to stay on the list? Email <a href="mailto:support@koppel.nu?subject=Remove%20me%20from%20the%20list">support@koppel.nu</a> and we'll remove you.</p></div>
-<!-- Posts to the Edge Function walker-interest on Koppel's server (koppelCode, ADR 0160), with "lang": "en". The district is sent in Swedish (the server checks it against its list). -->
-<form id="pv-form" class="join-form" action="https://app.koppel.nu/functions/v1/walker-interest" method="post" novalidate hidden>
-<div id="pv-fel" class="err-summary" tabindex="-1" hidden></div>
-<div class="f">
-<label for="pv-namn">First name</label>
-<input id="pv-namn" name="first_name" type="text" required maxlength="50" autocomplete="given-name" aria-describedby="pv-namn-fel">
-<p id="pv-namn-fel" class="err" hidden></p>
-</div>
-<div class="f">
-<label for="pv-epost">Email address</label>
-<span id="pv-epost-hint" class="hint">For example name@example.com</span>
-<input id="pv-epost" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="pv-epost-hint pv-epost-fel">
-<p id="pv-epost-fel" class="err" hidden></p>
-</div>
-<div class="f">
-<label for="pv-omrade">Area</label>
-<span id="pv-omrade-hint" class="hint">Where you want to walk dogs</span>
-<select id="pv-omrade" name="district" required aria-describedby="pv-omrade-hint pv-omrade-fel">
-<option value="">Choose an area</option>
-<option>Bromma</option>
-<option>Enskede</option>
-<option>Farsta</option>
-<option>Hägersten</option>
-<option>Kista</option>
-<option>Kungsholmen</option>
-<option>Skarpnäck</option>
-<option>Skärholmen</option>
-<option>Spånga</option>
-<option>Södermalm</option>
-<option>Vasastan</option>
-<option>Vällingby</option>
-<option>Östermalm</option>
-<option value="Annat i Stockholms län">Elsewhere in Stockholm County</option>
-</select>
-<p id="pv-omrade-fel" class="err" hidden></p>
-</div>
-<div class="trap" aria-hidden="true"><label for="pv-webbplats">Leave empty</label><input id="pv-webbplats" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<div class="f">
-<div class="check"><input id="pv-samtycke" name="consent" type="checkbox" required aria-describedby="pv-samtycke-hint pv-samtycke-fel"><label for="pv-samtycke">Email me when I can start</label></div>
-<span id="pv-samtycke-hint" class="hint">We keep your first name, email and area until 30 days after our email, and for at most 18 months. <a href="../privacy.html#walker-list">How we handle your data</a></span>
-<p id="pv-samtycke-fel" class="err" hidden></p>
-</div>
-<button type="submit" class="btn">Register interest</button>
-</form>
-</div>
-</div>
+<section class="stories" id="funktioner" aria-labelledby="funktioner-rubrik">
+<h2 class="s1 cap" id="funktioner-rubrik"><span class="in">What makes Koppel unique</span></h2>
+<div class="story s1"><div class="in"><div class="txt"><h3 class="h2">Walks with the neighbours</h3><p class="lead">A neighbour or a dog walker walks your dog, and you see the whole walk.</p><dl><div><dt>Follow the walk live</dt><dd>The route grows on the map, with wees, poos, water and photos. Afterwards comes a report.</dd></div><div><dt>I'm going for a walk</dt><dd>Dog walkers announce a walk from a public meeting place, and the neighbours' dogs can come along. Meet-ups in Community show up to 15 km away.</dd></div><div><dt>Somewhere else</dt><dd>Going away? Find walks, meet-ups and dog friends where you'll be, before you leave.</dd></div></dl></div><div class="phone"><img src="../assets/screens/03-hitta-promenadvan.png" alt="Dog walkers near you who suit Molly, with price and distance and the buttons Ask about a walk and Pre-book" width="555" height="1200" loading="lazy" decoding="async"></div></div></div>
+<div class="story s2 flip"><div class="in"><div class="phone"><img src="../assets/screens/04-hundpass.png" alt="Molly's dog passport: a drawing of the dog, name, breed, age and life stage, size and energy, and Molly today with the button to take her out" width="555" height="1200" loading="lazy" decoding="async"></div><div class="txt"><h3 class="h2">The dog's home</h3><p class="lead">Everything about the dog in one place, for the whole family.</p><dl><div><dt>A dog passport you can share</dt><dd>Chip, vaccinations, insurance and habits. The dog walker sees the dog's profile before offering a walk.</dd></div><div><dt>The whole family on the same dog</dt><dd>Invite a partner, children or grandma. Everyone sees the walks, gets the notifications and can book.</dd></div><div><dt>Exercise over time</dt><dd>Minutes and kilometres week by week, from your own walks and the booked ones.</dd></div><div><dt>The dog's day on your home screen</dt><dd>A widget shows the next walk and how much the dog has moved today.</dd></div></dl></div></div></div>
+<div class="story s3"><div class="in"><div class="txt"><h3 class="h2">Safe if something happens</h3><p class="lead">If the dog runs off, the neighbours help, without your address being shown.</p><dl><div><dt>Lost-dog alert with a map</dt><dd>Alert everyone nearby with a photo and the area. Anyone who sees the dog reports where.</dd></div><div><dt>Dog tag with a QR code</dt><dd>Whoever finds the dog scans the tag and gets in touch through Koppel. Your number and address are never shown.</dd></div></dl><div class="found"><img src="../assets/world/dog-sit.webp" alt="" loading="lazy" width="900" height="1000"><div><h4>Found a dog with a Koppel tag?</h4><p>Scan the QR code, or type the code from the tag.</p><a class="btn" href="/hittad/" hreflang="sv">Type the code</a></div></div></div><div class="phone"><img src="../assets/screens/27-hundbricka.png" alt="Dog tag: the same link works on an NFC tag, and you can order a tag to your home with Molly's name and QR code" width="555" height="1200" loading="lazy" decoding="async"></div></div></div>
 </section>
 
-<section id="funktioner" class="wrap sec" aria-labelledby="funktioner-rubrik">
-<h2 class="h2" id="funktioner-rubrik">What makes Koppel unique</h2>
-<p class="lead">More than a booking app. Everything here is already in the app.</p>
-<div class="stories">
-<article class="story">
-<div class="story-text">
-<h3>Walks with the neighbours</h3>
-<p class="story-sub">A neighbour or a dog walker walks your dog, and you see the whole walk.</p>
-<ul class="story-list">
-<li><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-route"/></svg></span><div><h4>Follow the walk live</h4><p>The route grows on the map, with wees, poos, water and photos. Afterwards comes a report.</p></div></li>
-<li><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-pin"/></svg></span><div><h4>I'm going for a walk</h4><p>Dog walkers announce a walk from a public meeting place, and the neighbours' dogs can come along. Meet-ups in Community show up to 15 km away.</p></div></li>
-<li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span><div><h4>Somewhere else</h4><p>Going away? Find walks, meet-ups and dog friends where you'll be, before you leave.</p></div></li>
-</ul></div>
-<img class="story-shot" src="../assets/screens/20-promenader-i-omradet.png" alt="Near you: a meetup around Årstaviken, a walk to join with place, distance and time, and dog walkers nearby" width="250" height="541" loading="lazy">
-</article>
-<article class="story story-rev">
-<div class="story-text">
-<h3>The dog's home</h3>
-<p class="story-sub">Everything about the dog in one place, for the whole family.</p>
-<ul class="story-list">
-<li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg></span><div><h4>A dog passport you can share</h4><p>Chip, vaccinations, insurance and habits. The dog walker sees the dog's profile before offering a walk.</p></div></li>
-<li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h4>The whole family on the same dog</h4><p>Invite a partner, children or grandma. Everyone sees the walks, gets the notifications and can book.</p></div></li>
-<li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><div><h4>Exercise over time</h4><p>Minutes and kilometres week by week, from your own walks and the booked ones.</p></div></li>
-<li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><div><h4>The dog's day on your home screen</h4><p>A widget shows the next walk and how much the dog has moved today.</p></div></li>
-</ul></div>
-<img class="story-shot" src="../assets/screens/04-hundpass.png" alt="Molly's dog passport: a drawing of the dog, name, breed, age and life stage, size and energy, and Molly today with the button to take her out" width="250" height="541" loading="lazy">
-</article>
-<article class="story">
-<div class="story-text">
-<h3>Safe if something happens</h3>
-<p class="story-sub">If the dog runs off, the neighbours help, without your address being shown.</p>
-<ul class="story-list">
-<li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg></span><div><h4>Lost-dog alert with a map</h4><p>Alert everyone nearby with a photo and the area. Anyone who sees the dog reports where.</p></div></li>
-<li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3"/><path d="M20 7V4h-3"/><path d="M4 17v3h3"/><path d="M20 17v3h-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></span><div><h4>Dog tag with a QR code</h4><p>Whoever finds the dog scans the tag and gets in touch through Koppel. Your number and address are never shown.</p></div></li>
-</ul></div>
-<img class="story-shot" src="../assets/screens/27-hundbricka.png" alt="Dog tag: the same link works on an NFC tag, and you can order a tag to your home with Molly's name and QR code" width="250" height="541" loading="lazy">
-</article>
-</div>
-</section>
-
-<section id="hela-hundlivet" class="wrap sec" aria-labelledby="hundlivet-rubrik">
-<h2 class="h2" id="hundlivet-rubrik">Your whole life with a dog in one app</h2>
-<p class="lead">You choose what is shared with whom, and can take it back whenever you like.</p>
-<div class="grid4">
-<article class="card feat"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-route"/></svg></span><h3>Walks</h3><p>Dog walkers near you, matched to your dog's pace.</p><p class="note">Their own price</p></article>
-<article class="card feat"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-home"/></svg></span><h3>Dog daycare</h3><p>Free places near you, applying in the card and the day's report.</p><p class="note">Free in the app</p></article>
-<article class="card feat"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-steth"/></svg></span><h3>Vet</h3><p>Book an appointment, share the records and get the certificate in the dog passport.</p><p class="note">Free in the app</p></article>
-<article class="card feat"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-umbrella"/></svg></span><h3>Insurance</h3><p>See your insurance and report a claim with the bill attached.</p><p class="note">Free in the app</p></article>
-</div>
-<p class="lead" style="margin:24px 0 0">More in Swedish: <a href="../hundvakt/" lang="sv" hreflang="sv">Hundvakt i Stockholm</a>, <a href="../hundpromenad/" lang="sv" hreflang="sv">Hundpromenad och rastning</a>, <a href="../hunddagis/" lang="sv" hreflang="sv">Hunddagis</a> and <a href="../hundapp/" lang="sv" hreflang="sv">Hundappen</a>.</p>
-</section>
-
-<section id="trygghet" class="wrap sec" aria-labelledby="trygghet-rubrik">
-<h2 class="h2" id="trygghet-rubrik">Safe, and built for everyone</h2>
-<p class="lead">You should be able to hand the leash to someone else without worrying.</p>
-<div class="safe">
-<div><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-usercheck"/></svg></span><h3>Real accounts</h3><p>Everyone signs in with Apple or Google, and the profile shows which. BankID and Freja eID (Swedish e-ID) come later.</p></div>
-<div><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-sun"/></svg></span><h3>First meeting with the owner</h3><p>You always meet first, in daytime and with the owner there.</p></div>
-<div><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-shield"/></svg></span><h3>Protection for young people</h3><p>From age 15 with a guardian's approval. The guardian sees all messages and is told when the walk starts and ends.</p></div>
-<div><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></span><h3>No contact details</h3><p>You write to each other in the app, without sharing phone numbers or addresses.</p></div>
-<div><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-route"/></svg></span><h3>The walk live, and an emergency button</h3><p>Follow the route on the map. One tap on the emergency button calls 112.</p></div>
-<div><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg></span><h3>Ratings from real bookings</h3><p>Only someone who has booked can give 1–5 stars, once per booking. Ratings and search order are never sold.</p></div>
-<div><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-receipt"/></svg></span><h3>The full price before you book</h3><p>You see what the walk costs, including Koppel's fee, before you book, and who you are buying from. You can change your mind within 14 days.</p></div>
-<div><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-lock"/></svg></span><h3>Your data in the EU</h3><p>The route is followed only during the walk. Everything is stored in the EU. <a href="../privacy.html">How we handle your data</a></p></div>
-</div>
-<p class="a11y-line"><strong>Built for all ages.</strong> Large text by default, at most three steps in every flow, Swedish and English, and no new password to remember.</p>
-</section>
-
-<section id="se-appen" class="sec" aria-labelledby="se-appen-rubrik">
-<div class="wrap">
-<h2 class="h2" id="se-appen-rubrik">See the app</h2>
-<p class="lead" style="margin-bottom:16px">Scroll sideways. The pictures are taken in the app with made-up examples: names, dogs, businesses and ratings.</p>
-</div>
+<section class="gallery" id="se-appen" aria-labelledby="se-appen-rubrik">
+<div class="in"><h2 id="se-appen-rubrik">See the app</h2><p class="lead">Scroll sideways. The pictures are taken in the app with made-up examples: names, dogs, businesses and ratings.</p></div>
 <div class="shots" role="region" aria-label="Screenshots from the app" tabindex="0">
 <figure class="shot"><img src="../assets/screens/01-valkommen.png" alt="The start page: what Koppel is, and signing in with Google" width="200" height="433" loading="lazy"><figcaption><span class="cap-t">Welcome</span><span class="cap-s">Sign in with Apple or Google</span></figcaption></figure>
 <figure class="shot"><img src="../assets/screens/02-hem.png" alt="The home screen: Molly and Sixten, each with a button to take the dog out, and the dogs' year in walks" width="200" height="433" loading="lazy"><figcaption><span class="cap-t">Home</span><span class="cap-s">Your dogs and their year</span></figcaption></figure>
@@ -923,40 +284,87 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 </div>
 </section>
 
-<section id="medlemskap" class="wrap sec" aria-labelledby="priser-rubrik">
-<h2 class="h2" id="priser-rubrik">Prices</h2>
-<p class="lead">The dog walker sets their own price, with a recommended price from Koppel as a guide. You see the full price before you book.</p>
-<div class="grid3">
-<article class="card price"><h3>Dog walker</h3><p class="big">You get 85–92%</p><p class="sub">Free to join, Koppel takes 15%</p><p>If you charge 200 kr for a walk, you get 170 kr. With a package of your own, Koppel takes less, see below.</p></article>
-<article class="card price on-dark" style="background:#2E6B4F;border-color:#2E6B4F;color:#FFFFFF"><h3>Dog owner</h3><p class="big">0 kr/month</p><p class="sub" style="color:#FCEFD6">plus 29 kr per booking</p><p style="color:#E3EEE7">The dog passport, health and reminders are free. You pay when the dog walker has accepted, and the money is passed on only after the walk. If you cancel before the walk starts, you get everything back.</p></article>
-</div>
-<div class="card" style="margin-top:20px;padding:22px">
-<h3 style="margin:0 0 4px;font-size:20px">Packages for dog walkers</h3>
-<p style="margin:0 0 14px">If you do a lot of walks, it pays to pay a little each month and let Koppel take a smaller share. The app works out which package pays off for you, and you can switch or stop every month.</p>
-<div class="grid4 tiers">
-<div class="tier t0"><strong>No package</strong><span class="t-price">0 kr/month</span><span>Koppel takes 15%</span><div class="wcard" aria-hidden="true" style="border-color:#DDE3DC"><div class="wc-body"><div class="wc-row"><span class="wc-av">E</span><span class="wc-id"><b>Erik, 65</b><span><svg width="13" height="13" viewBox="0 0 24 24" fill="#F2B544" stroke="#C98A12" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg> 4.8 (12) · 0.8 km</span></span><span class="wc-price">from 140 kr</span></div><span class="wc-btn">Pre-book</span></div></div><span class="t-what">The card everyone has</span><span class="t-when">Suits you if you walk now and then</span></div>
-<div class="tier t1"><strong><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#8A5530"/><circle cx="12" cy="15" r="7" fill="#C98A5B" stroke="#8A5530" stroke-width="1.5"/><path d="M12 11.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#FFFFFF" opacity=".9"/></svg>Bronze</strong><span class="t-price">39 kr/month</span><span>Koppel takes 12%</span><div class="wcard" aria-hidden="true" style="border-color:#DDE3DC"><div class="wc-body"><div class="wc-row"><span class="wc-av">E</span><span class="wc-id"><b>Erik, 65</b><span><svg width="13" height="13" viewBox="0 0 24 24" fill="#F2B544" stroke="#C98A12" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg> 4.8 (12) · 0.8 km</span></span><span class="wc-price">from 140 kr</span></div><span class="wc-badge" style="background:#F3E4D3;color:#7A4A1E">Bronze</span><span class="wc-btn">Pre-book</span></div></div><span class="t-what">The Bronze badge on your card and profile</span><span class="t-when">Pays off from 1,300 kr a month</span></div>
-<div class="tier t2"><strong><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#7C8781"/><circle cx="12" cy="15" r="7" fill="#B8C2BC" stroke="#7C8781" stroke-width="1.5"/><path d="M12 11.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#FFFFFF" opacity=".9"/></svg>Silver</strong><span class="t-price">89 kr/month</span><span>Koppel takes 10%</span><div class="wcard" aria-hidden="true" style="border-color:#DDE3DC"><div class="wc-photo"></div><div class="wc-body"><div class="wc-row"><span class="wc-av">E</span><span class="wc-id"><b>Erik, 65</b><span><svg width="13" height="13" viewBox="0 0 24 24" fill="#F2B544" stroke="#C98A12" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg> 4.8 (12) · 0.8 km</span></span><span class="wc-price">from 140 kr</span></div><span class="wc-badge" style="background:#E3E8E2;color:#4E5B53">Silver</span><span class="wc-chips"><i>Large dogs</i><i>Evenings</i></span><span class="wc-btn">Pre-book</span></div></div><span class="t-what">A photo at the top and two highlights</span><span class="t-when">Pays off from 2,500 kr a month</span></div>
-<div class="tier t3"><span class="t-flag">Best if you walk a lot</span><strong><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#B07A10"/><circle cx="12" cy="15" r="7" fill="#F2B544" stroke="#B07A10" stroke-width="1.5"/><path d="M12 11.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#FFFFFF" opacity=".9"/></svg>Gold</strong><span class="t-price">179 kr/month</span><span>Koppel takes 8%</span><div class="wcard" aria-hidden="true" style="border-color:#F2B544"><div class="wc-photo" style="display:grid;grid-template-columns:2fr 1fr;gap:2px;background:none"><span style="background:#CFE3D7"></span><span style="display:grid;gap:2px"><span style="background:#E3EEE7"></span><span style="background:#E3EEE7"></span></span></div><div class="wc-body"><div class="wc-row"><span class="wc-av">E</span><span class="wc-id"><b>Erik, 65</b><span><svg width="13" height="13" viewBox="0 0 24 24" fill="#F2B544" stroke="#C98A12" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg> 4.8 (12) · 0.8 km</span></span><span class="wc-price">from 140 kr</span></div><span class="wc-badge" style="background:#FCEFD6;color:#6B4508">Gold</span><span class="wc-chips"><i>Large dogs</i><i>Evenings</i></span><span class="wc-free">Free times, tap to book</span><span class="wc-slots"><i>Today 16:00</i><i>Thu 17:00</i><i>Sat 10:00</i></span><span class="wc-links"><b>Walks and meet-ups</b><u>Sunday walk, Årstaviken</u><u>Puppy meet-up, Tantolunden</u></span><span class="wc-btn">Pre-book</span></div></div><span class="t-what">Three photos, free times and links to walks and meet-ups</span><span class="t-when">Pays off from 4,500 kr a month</span></div>
-</div>
-<p class="pack-note">Example: if you walk for 6,000 kr a month, you keep 241 kr more with Gold, after the package price. The packages give a badge and more ways to show yourself, but never a better place in the list. The cards above are examples. Prices for private individuals include VAT. <a href="../villkor.html" hreflang="sv">Terms of use (in Swedish; the Swedish text applies)</a></p>
-<details class="more"><summary>How the cards and booking work</summary><p>Tap the card and the profile opens, with introduction, ratings, prices and reviews. Tap Pre-book to see the dog walker's free times in a calendar. With Gold you can tap a free time on the card itself and book. Book one walk, or the same time every week. The dog walker accepts in the app. If you have met before, the dog walker can choose to confirm their free times directly, so the time is booked when you send. If you haven't met yet, you start with a first meeting. With Gold the card also shows links to walks and meet-ups the dog walker has organised in Community, never where booked walks went.</p></details>
+<section class="life" id="hela-hundlivet" aria-labelledby="hundlivet-rubrik">
+<div class="in"><h2 id="hundlivet-rubrik">Your whole life with a dog in one app</h2><p class="lead">You choose what is shared with whom, and can take it back whenever you like.</p><ul><li><img src="../assets/world/thing-leash.webp" alt="" loading="lazy" width="720" height="600"><h3>Walks</h3><p>Dog walkers near you, matched to your dog's pace.</p><strong>Their own price</strong></li><li><img src="../assets/world/thing-bowl.webp" alt="" loading="lazy" width="720" height="600"><h3>Dog daycare</h3><p>Free places near you, applying in the card and the day's report.</p><strong>Free in the app</strong></li><li><img src="../assets/world/thing-bag.webp" alt="" loading="lazy" width="720" height="600"><h3>Vet</h3><p>Book an appointment, share the records and get the certificate in the dog passport.</p><strong>Free in the app</strong></li><li><img src="../assets/world/thing-umbrella.webp" alt="" loading="lazy" width="720" height="600"><h3>Insurance</h3><p>See your insurance and report a claim with the bill attached.</p><strong>Free in the app</strong></li></ul><p class="areas">More in Swedish: <a href="../hundvakt/" lang="sv" hreflang="sv">Hundvakt i Stockholm</a>, <a href="../hundpromenad/" lang="sv" hreflang="sv">Hundpromenad och rastning</a>, <a href="../hunddagis/" lang="sv" hreflang="sv">Hunddagis</a> and <a href="../hundapp/" lang="sv" hreflang="sv">Hundappen</a>.</p></div>
+</section>
+
+<section class="price" id="medlemskap" aria-labelledby="priser-rubrik">
+<div class="in"><h2 id="priser-rubrik">Prices</h2><p class="lead">The dog walker sets their own price, with a recommended price from Koppel as a guide. You see the full price before you book.</p>
+<div class="pair"><div><h3>Dog owner</h3><p class="big">0 kr/month</p><p class="sub">plus 29 kr per booking</p><p>The dog passport, health and reminders are free. You pay when the dog walker has accepted, and the money is passed on only after the walk. If you cancel before the walk starts, you get everything back.</p></div><div><h3>Dog walker</h3><p class="big">You get 85–92%</p><p class="sub">Free to join, Koppel takes 15%</p><p>If you charge 200 kr for a walk, you get 170 kr. With a package of your own, Koppel takes less, see below.</p></div></div>
+<h3 class="pack">Packages for dog walkers</h3><p class="packlead">If you do a lot of walks, it pays to pay a little each month and let Koppel take a smaller share. The app works out which package pays off for you, and you can switch or stop every month.</p></div>
+<div class="collar" aria-hidden="true"></div>
+<div class="in"><ul class="tags"><li><div class="disc" style="--m:#FFFBF0;--md:#D5C391"><h4>No package</h4><b>0 kr/month</b></div><p><strong>Koppel takes 15%</strong><br>Suits you if you walk now and then</p><p class="what">The card everyone has</p></li><li><div class="disc" style="--m:#DDA06C;--md:#A66C3B"><h4>Bronze</h4><b>39 kr/month</b></div><p><strong>Koppel takes 12%</strong><br>Pays off from 1,300 kr a month</p><p class="what">The Bronze badge on your card and profile</p></li><li><div class="disc" style="--m:#D5DDE0;--md:#98A6AC"><h4>Silver</h4><b>89 kr/month</b></div><p><strong>Koppel takes 10%</strong><br>Pays off from 2,500 kr a month</p><p class="what">A photo at the top and two highlights</p></li><li><div class="disc" style="--m:#F2C14E;--md:#B98518"><h4>Gold</h4><b>179 kr/month</b></div><p><strong>Koppel takes 8%</strong><br>Pays off from 4,500 kr a month</p><p class="what">Three photos, free times and links to walks and meet-ups</p></li></ul>
+<p class="fine">Example: if you walk for 6,000 kr a month, you keep 241 kr more with Gold, after the package price. The packages give a badge and more ways to show yourself, but never a better place in the list. Prices for private individuals include VAT. <a href="../villkor.html" hreflang="sv">Terms of use (in Swedish; the Swedish text applies)</a></p>
+<details class="cards"><summary>How the cards and booking work</summary><p>Tap the card and the profile opens, with introduction, ratings, prices and reviews. Tap Pre-book to see the dog walker's free times in a calendar. With Gold you can tap a free time on the card itself and book. Book one walk, or the same time every week. The dog walker accepts in the app. If you have met before, the dog walker can choose to confirm their free times directly, so the time is booked when you send. If you haven't met yet, you start with a first meeting. With Gold the card also shows links to walks and meet-ups the dog walker has organised in Community, never where booked walks went.</p></details>
 </div>
 </section>
 
-<section id="partner" class="sec" aria-labelledby="partner-rubrik">
-<div class="wrap">
-<div class="biz on-dark">
-<div>
-<h2 class="h2" id="partner-rubrik" style="color:#FFFFFF">Koppel Företag: where the dog owners already are</h2>
-<p style="margin:0;max-width:760px;font-size:18px;line-height:1.55;color:#CFD8D2">Meet your customers in the same app, with the dog passport when the owner shares it. Less admin and fewer missed appointments.</p>
+<section class="join dark" id="promenadvan" aria-labelledby="promenadvan-rubrik">
+<div class="in"><div><h2 id="promenadvan-rubrik">Want to become a dog walker?</h2><p class="lead">Koppel is now in the App Store. Download the app and choose <span lang="sv">Jag vill gå med hundar</span> (I want to walk dogs), or register your interest here and we'll email you how to get started. Live outside Stockholm? <a href="#ko">Join the queue for your city</a> and choose Dog walker.</p><ul>
+<li>You set your own price and get paid for every walk</li>
+<li>Young, older or professional: everyone who likes dogs is welcome</li>
+<li>We email you once, with how to get started</li>
+</ul><h3>We help you with F-skatt</h3><ol>
+<li>Apply for F-skatt from Skatteverket (the Swedish Tax Agency). It's free, and you can apply from age 16. If you're under 18, you first need consent from the <span lang="sv">överförmyndare</span> (the guardianship authority) in your municipality, together with your guardian. <a href="https://skatteverket.se/foretag/drivaforetag/startaochregistrera/fochfaskatt" hreflang="sv">How to apply (in Swedish)</a></li>
+<li>Enter in the app whether you have a sole trader business (<span lang="sv">enskild firma</span>) or a company.</li>
+<li>Koppel checks your F-skatt in Skatteverket's register. Then dog owners can book you, and you get paid for every walk.</li>
+</ol></div>
+<div class="join-box"><noscript><p class="join-small" style="font-size:17px">The form needs JavaScript. Turn on JavaScript in your browser and reload the page, or email <a href="mailto:support@koppel.nu?subject=Dog%20walker">support@koppel.nu</a> with your first name and area.</p></noscript>
+<div id="pv-klart" class="join-done" role="status" tabindex="-1" hidden=""><h3>Thank you! You're on the list.</h3><p>We'll email you when you can start. Don't want to stay on the list? Email <a href="mailto:support@koppel.nu?subject=Remove%20me%20from%20the%20list">support@koppel.nu</a> and we'll remove you.</p></div>
+<!-- Posts to the Edge Function walker-interest on Koppel's server (koppelCode, ADR 0160), with "lang": "en". The district is sent in Swedish (the server checks it against its list). -->
+<form id="pv-form" class="join-form" action="https://app.koppel.nu/functions/v1/walker-interest" method="post" novalidate="" hidden="">
+<div id="pv-fel" class="err-summary" tabindex="-1" hidden=""></div>
+<div class="f">
+<label for="pv-namn">First name</label>
+<input id="pv-namn" name="first_name" type="text" required="" maxlength="50" autocomplete="given-name" aria-describedby="pv-namn-fel">
+<p id="pv-namn-fel" class="err" hidden=""></p>
 </div>
+<div class="f">
+<label for="pv-epost">Email address</label>
+<span id="pv-epost-hint" class="hint">For example name@example.com</span>
+<input id="pv-epost" name="email" type="email" required="" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="pv-epost-hint pv-epost-fel">
+<p id="pv-epost-fel" class="err" hidden=""></p>
+</div>
+<div class="f">
+<label for="pv-omrade">Area</label>
+<span id="pv-omrade-hint" class="hint">Where you want to walk dogs</span>
+<select id="pv-omrade" name="district" required="" aria-describedby="pv-omrade-hint pv-omrade-fel">
+<option value="">Choose an area</option>
+<option>Bromma</option>
+<option>Enskede</option>
+<option>Farsta</option>
+<option>Hägersten</option>
+<option>Kista</option>
+<option>Kungsholmen</option>
+<option>Skarpnäck</option>
+<option>Skärholmen</option>
+<option>Spånga</option>
+<option>Södermalm</option>
+<option>Vasastan</option>
+<option>Vällingby</option>
+<option>Östermalm</option>
+<option value="Annat i Stockholms län">Elsewhere in Stockholm County</option>
+</select>
+<p id="pv-omrade-fel" class="err" hidden=""></p>
+</div>
+<div class="trap" aria-hidden="true"><label for="pv-webbplats">Leave empty</label><input id="pv-webbplats" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="f">
+<div class="check"><input id="pv-samtycke" name="consent" type="checkbox" required="" aria-describedby="pv-samtycke-hint pv-samtycke-fel"><label for="pv-samtycke">Email me when I can start</label></div>
+<span id="pv-samtycke-hint" class="hint">We keep your first name, email and area until 30 days after our email, and for at most 18 months. <a href="../privacy.html#walker-list">How we handle your data</a></span>
+<p id="pv-samtycke-fel" class="err" hidden=""></p>
+</div>
+<button type="submit" class="btn">Register interest</button>
+</form></div></div>
+</section>
+
+<section class="biz dark" id="partner" aria-labelledby="partner-rubrik">
+<div class="in"><h2 id="partner-rubrik">Koppel Företag: where the dog owners already are</h2><p class="lead">Meet your customers in the same app, with the dog passport when the owner shares it. Less admin and fewer missed appointments.</p>
 <div class="ptabs" id="ptabs">
-<div class="ptab-list" role="tablist" aria-label="Choose your type of business" hidden>
-<button type="button" class="ptab" role="tab" id="ptab-dagis" aria-controls="ppanel-dagis" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Dog daycares and boarding kennels</button>
-<button type="button" class="ptab" role="tab" id="ptab-hundvakt" aria-controls="ppanel-hundvakt" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-feet"/></svg>Dog-walking companies</button>
-<button type="button" class="ptab" role="tab" id="ptab-klinik" aria-controls="ppanel-klinik" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-steth"/></svg>Veterinary clinics</button>
-<button type="button" class="ptab" role="tab" id="ptab-forsakring" aria-controls="ppanel-forsakring" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-umbrella"/></svg>Insurance companies</button>
+<div class="ptab-list" role="tablist" aria-label="Choose your type of business" hidden="">
+<button type="button" class="ptab" role="tab" id="ptab-dagis" aria-controls="ppanel-dagis" aria-selected="true">Dog daycares and boarding kennels</button>
+<button type="button" class="ptab" role="tab" id="ptab-hundvakt" aria-controls="ppanel-hundvakt" aria-selected="false" tabindex="-1">Dog-walking companies</button>
+<button type="button" class="ptab" role="tab" id="ptab-klinik" aria-controls="ppanel-klinik" aria-selected="false" tabindex="-1">Veterinary clinics</button>
+<button type="button" class="ptab" role="tab" id="ptab-forsakring" aria-controls="ppanel-forsakring" aria-selected="false" tabindex="-1">Insurance companies</button>
 </div>
 <div class="ppanels">
 <div class="ppanel" role="tabpanel" id="ppanel-dagis" aria-labelledby="ptab-dagis" tabindex="0">
@@ -967,30 +375,30 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <li>Vaccinations and the dog passport when the owner shares them with you.</li>
 <li>Daily reports with photos, messages, and invoices to the owners for the booked days.</li>
 </ul>
-<figure class="pshot"><a href="../assets/foretag/foretag-dagis.jpg" aria-label="Open the picture in full size"><img src="../assets/foretag/foretag-dagis.jpg" width="1400" height="940" loading="lazy" decoding="async" alt="Koppel Företag for a dog daycare: the Dagen tab with a message from a dog owner waiting for an answer, and the day&rsquo;s dogs to check in."></a><figcaption>The day in Koppel Företag: messages waiting and today&rsquo;s dogs. Example with made-up details; the portal is in Swedish.</figcaption></figure>
+<figure class="pshot"><a href="../assets/foretag/foretag-dagis.jpg" aria-label="Open the picture in full size"><img src="../assets/foretag/foretag-dagis.jpg" width="1400" height="940" loading="lazy" decoding="async" alt="Koppel Företag for a dog daycare: the Dagen tab with a message from a dog owner waiting for an answer, and the day’s dogs to check in."></a><figcaption>The day in Koppel Företag: messages waiting and today’s dogs. Example with made-up details; the portal is in Swedish.</figcaption></figure>
 </div>
 <div class="ppanel" role="tabpanel" id="ppanel-hundvakt" aria-labelledby="ptab-hundvakt" tabindex="0">
 <div><h3>Dog-walking companies</h3><p class="pain">Be seen by dog owners nearby and keep your walkers together in one company.</p><p class="price">Brons, silver or guld, and a lower fee per booking: 12, 10 or 8 percent.</p></div>
 <ul class="pgets">
 <li>Your walkers join the company with a code and are shown as walkers for your company in the app.</li>
-<li>The company&rsquo;s package gives your walkers the lower fee once we have checked your permit.</li>
+<li>The company’s package gives your walkers the lower fee once we have checked your permit.</li>
 <li>The owner follows the walk live and rates it afterwards. You see how many walks each walker has done this month.</li>
-<li>Scan the dog&rsquo;s QR code at pick-up on group walks.</li>
+<li>Scan the dog’s QR code at pick-up on group walks.</li>
 </ul>
-<figure class="pshot"><a href="../assets/foretag/foretag-hundvakt.jpg" aria-label="Open the picture in full size"><img src="../assets/foretag/foretag-hundvakt.jpg" width="1400" height="940" loading="lazy" decoding="async" alt="Koppel Företag for a dog-walking company: the Hundvakter tab with the company&rsquo;s linked walkers, the fee they get and codes for new walkers."></a><figcaption>Walkers in Koppel Företag: linked walkers and codes for new ones. Example with made-up details; the portal is in Swedish.</figcaption></figure>
+<figure class="pshot"><a href="../assets/foretag/foretag-hundvakt.jpg" aria-label="Open the picture in full size"><img src="../assets/foretag/foretag-hundvakt.jpg" width="1400" height="940" loading="lazy" decoding="async" alt="Koppel Företag for a dog-walking company: the Hundvakter tab with the company’s linked walkers, the fee they get and codes for new walkers."></a><figcaption>Walkers in Koppel Företag: linked walkers and codes for new ones. Example with made-up details; the portal is in Swedish.</figcaption></figure>
 </div>
 <div class="ppanel" role="tabpanel" id="ppanel-klinik" aria-labelledby="ptab-klinik" tabindex="0">
 <div><h3>Veterinary clinics</h3><p class="pain">Fewer missed appointments, less time on the phone, and the history at hand before the visit.</p><p class="price">Brons, silver or guld per clinic. Clinic chains: price on request.</p></div>
 <ul class="pgets">
 <li>Owners write to you and ask for a time in the app, and a vaccination reminder leads straight to you.</li>
-<li>The dog passport and history before the visit, when the owner shares health with you. The owner&rsquo;s own notes on symptoms come with it.</li>
-<li>Records and certificates that end up in the dog&rsquo;s passport.</li>
-<li>Scan the dog&rsquo;s QR code when it arrives and when the visit is done.</li>
+<li>The dog passport and history before the visit, when the owner shares health with you. The owner’s own notes on symptoms come with it.</li>
+<li>Records and certificates that end up in the dog’s passport.</li>
+<li>Scan the dog’s QR code when it arrives and when the visit is done.</li>
 </ul>
 <figure class="pshot"><a href="../assets/foretag/foretag-klinik.jpg" aria-label="Open the picture in full size"><img src="../assets/foretag/foretag-klinik.jpg" width="1400" height="940" loading="lazy" decoding="async" alt="Koppel Företag for a veterinary clinic: the Bokningar tab with a question from a dog owner waiting for an answer and bookings sorted by state."></a><figcaption>Bookings in Koppel Företag: questions from owners and bookings by state. Example with made-up details; the portal is in Swedish.</figcaption></figure>
 </div>
 <div class="ppanel" role="tabpanel" id="ppanel-forsakring" aria-labelledby="ptab-forsakring" tabindex="0">
-<div><h3>Insurance companies</h3><p class="pain">Fewer paper claims, and dog owners who keep the dog&rsquo;s whole history in one place.</p><p class="price">Partner agreement. Contact support@koppel.nu.</p></div>
+<div><h3>Insurance companies</h3><p class="pain">Fewer paper claims, and dog owners who keep the dog’s whole history in one place.</p><p class="price">Partner agreement. Contact support@koppel.nu.</p></div>
 <ul class="pgets">
 <li>Claims with the receipt and the vet record attached, in your own inbox in Koppel Företag.</li>
 <li>You see only what the owner chooses to share with you, and every opening is logged.</li>
@@ -1000,49 +408,35 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 </div>
 </div>
 </div>
-<div class="psteps-wrap">
-<div class="psteps">
-<h3>The dog passport is shared only when the owner wants</h3>
-<ol>
+<div class="two-up"><div class="psteps"><h3>The dog passport is shared only when the owner wants</h3><ol>
 <li><span><strong>The owner chooses</strong>They decide which parts you see, for example vaccinations or health.</span></li>
 <li><span><strong>You see what is shared</strong>It is in Koppel Företag before the stay or the visit.</span></li>
 <li><span><strong>Every opening is logged</strong>The owner sees when you opened the passport and can withdraw the sharing at any time.</span></li>
-</ol>
-</div>
-<div class="psteps">
-<h3>How to get started</h3>
-<ol>
+</ol></div><div class="psteps"><h3>How to get started</h3><ol>
 <li><span><strong>Register your business</strong>You need your organisation number and the permit from the county administrative board (Länsstyrelsen). Clinics send their registration with the Swedish Board of Agriculture (Jordbruksverket).</span></li>
 <li><span><strong>We review it</strong>Koppel checks the permit before you are shown in the app.</span></li>
 <li><span><strong>Choose a package and invite your customers</strong>Put up your QR code at the entrance or send the link, and your customers come to you in Koppel.</span></li>
-</ol>
-</div>
-</div>
-<div class="grid3">
-<div class="btier b1"><h3 style="margin: 0; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#8A5530"/><circle cx="12" cy="15" r="7" fill="#C98A5B" stroke="#8A5530" stroke-width="1.5"/><path d="M12 11.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#FFFFFF" opacity=".9"/></svg>Bronze</h3><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #F2B544">249 kr</p><p style="margin: -6px 0 0; font-size: 14px; font-weight: 600; color: #CFD8D2">per month, or 2,490 kr per year</p><div aria-hidden="true" style="border: 1px solid #DDE3DC; border-radius: 16px; overflow: hidden; background: #FFFFFF; color: #16211B"><div style="display: flex; flex-direction: column; gap: 6px; padding: 10px"><span style="align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: #F3E4D3; color: #7A4A1E; font-size: 11px; font-weight: 700">Bronze</span><strong style="font-size: 14px">Your dog daycare</strong><span style="font-size: 12px; color: #5A6760">Södermalm · 1.2 km · 07–18</span><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px"><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Mon</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Tue</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Wed</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Thu</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Fri</span></div><span style="text-align: center; padding: 6px; border-radius: 999px; background: #2E6B4F; color: #FFFFFF; font-size: 12px; font-weight: 700">Apply for a place</span></div></div><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: #CFD8D2"><li>A card in the app with free days and price</li><li>Applying and booking directly in the card</li><li>Dog passport and vaccinations when the owner shares them</li><li>Messages, daily reports and calendar</li></ul></div><div class="btier b2"><h3 style="margin: 0; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#7C8781"/><circle cx="12" cy="15" r="7" fill="#B8C2BC" stroke="#7C8781" stroke-width="1.5"/><path d="M12 11.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#FFFFFF" opacity=".9"/></svg>Silver</h3><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #F2B544">449 kr</p><p style="margin: -6px 0 0; font-size: 14px; font-weight: 600; color: #CFD8D2">per month, or 4,490 kr per year</p><div aria-hidden="true" style="border: 1px solid #6F7D74; border-radius: 16px; overflow: hidden; background: #FFFFFF; color: #16211B"><div style="height: 64px; background: #CFE3D7"></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 10px"><span style="align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: #E3E8E2; color: #4E5B53; font-size: 11px; font-weight: 700">Silver</span><strong style="font-size: 14px">Your dog daycare</strong><span style="font-size: 12px; color: #5A6760">Södermalm · 1.2 km · 07–18</span><div style="display: flex; gap: 4px; flex-wrap: wrap"><span style="padding: 1px 7px; border: 1px solid #DDE3DC; border-radius: 999px; font-size: 11px; font-weight: 600">Large outdoor area</span><span style="padding: 1px 7px; border: 1px solid #DDE3DC; border-radius: 999px; font-size: 11px; font-weight: 600">Small groups</span></div><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px"><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Mon</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Tue</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Wed</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Thu</span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Fri</span></div><span style="text-align: center; padding: 6px; border-radius: 999px; background: #2E6B4F; color: #FFFFFF; font-size: 12px; font-weight: 700">Apply for a place</span></div></div><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: #CFD8D2"><li>Everything in Bronze</li><li>A large photo at the top of the card</li><li>Three highlights and your own description</li><li>The Silver member badge</li></ul></div><div class="btier b3"><h3 style="margin: 0; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#B07A10"/><circle cx="12" cy="15" r="7" fill="#F2B544" stroke="#B07A10" stroke-width="1.5"/><path d="M12 11.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#FFFFFF" opacity=".9"/></svg>Gold</h3><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #F2B544">699 kr</p><p style="margin: -6px 0 0; font-size: 14px; font-weight: 600; color: #CFD8D2">per month, or 6,990 kr per year</p><div aria-hidden="true" style="border: 2px solid #F2B544; border-radius: 16px; overflow: hidden; background: #FFFFFF; color: #16211B"><div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3px; height: 64px"><div style="background: #CFE3D7"></div><div style="display: grid; gap: 3px"><div style="background: #E3EEE7"></div><div style="background: #E3EEE7"></div></div></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 10px"><span style="align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: #FCEFD6; color: #6B4508; font-size: 11px; font-weight: 700">Gold</span><strong style="font-size: 14px">Your dog daycare</strong><span style="font-size: 12px; color: #5A6760">Södermalm · 1.2 km · 07–18</span><div style="display: flex; gap: 4px; flex-wrap: wrap"><span style="padding: 1px 7px; border: 1px solid #DDE3DC; border-radius: 999px; font-size: 11px; font-weight: 600">Large outdoor area</span><span style="padding: 1px 7px; border: 1px solid #DDE3DC; border-radius: 999px; font-size: 11px; font-weight: 600">Small groups</span></div><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px"><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Mon<small style="font-weight: 600">3 left</small></span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Tue<small style="font-weight: 600">1 left</small></span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3E8E2; color: #5A6760">Wed<small style="font-weight: 600">Full</small></span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Thu<small style="font-weight: 600">4 left</small></span><span style="display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 700; background: #E3EEE7; color: #2E6B4F">Fri<small style="font-weight: 600">2 left</small></span></div><p style="margin: 0; font-size: 11px; color: #5A6760">FAQ: Can the dog try a day?</p><span style="text-align: center; padding: 6px; border-radius: 999px; background: #2E6B4F; color: #FFFFFF; font-size: 12px; font-weight: 700">Apply for a place</span></div></div><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: #CFD8D2"><li>Everything in Silver</li><li>Up to three photos</li><li>Free places per day and FAQs</li><li>The Gold member badge</li></ul></div>
-</div>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#CFD8D2">Prices exclude VAT, per site. Pay yearly and get two months free. Dog-walking companies also pay a lower fee per booking the higher the package: 12% with Bronze, 10% with Silver and 8% with Gold. Clinic chains: price on request. Insurance companies: partner agreement. The packages give a badge and more ways to show yourselves, never a place in the list.</p>
-<p style="margin:0;padding:12px 16px;border-radius:14px;background:rgba(242,181,68,0.14);font-size:16px;line-height:1.55;color:#FFFFFF"><strong>Founders in Stockholm:</strong> Bronze is free until six months after the launch, and the price of 249 kr is then locked for you.</p>
-<noscript><a href="mailto:support@koppel.nu?subject=Founder%20in%20Koppel%20F%C3%B6retag" class="btn" style="align-self:flex-start;height:52px;padding:0 24px;background:#F2B544;color:#16211B;font-size:16px">Become a founder in Koppel</a></noscript>
-<div class="biz-actions">
-<button type="button" id="gr-oppna" class="btn gr-open" aria-expanded="false" aria-controls="gr" hidden>Become a founder in Koppel</button>
-<a class="btn btn-ondark" href="https://app.koppel.nu/portal/business/signup/">Register your business</a>
-</div>
-<div id="gr" class="join-box gr-box" hidden>
-<div id="gr-klart" class="join-done" role="status" tabindex="-1" hidden><h3>Thank you! We'll be in touch.</h3><p>We have sent you an email. If you want to get started right away, you can <a href="https://app.koppel.nu/portal/business/signup/">register your business</a> now. Do read the <a href="../villkor-foretag.html" hreflang="sv">terms for Koppel Företag (in Swedish; the Swedish text applies)</a>.</p></div>
+</ol></div></div>
+<h3 class="pack">Packages for businesses</h3>
+<ul class="btiers"><li><h4><i style="--m:#DDA06C;--md:#A66C3B" aria-hidden="true"></i>Bronze</h4><p class="kr"><b>249 kr</b> per month, or 2,490 kr per year</p><ul><li>A card in the app with free days and price</li><li>Applying and booking directly in the card</li><li>Dog passport and vaccinations when the owner shares them</li><li>Messages, daily reports and calendar</li></ul></li><li><h4><i style="--m:#D5DDE0;--md:#98A6AC" aria-hidden="true"></i>Silver</h4><p class="kr"><b>449 kr</b> per month, or 4,490 kr per year</p><ul><li>Everything in Bronze</li><li>A large photo at the top of the card</li><li>Three highlights and your own description</li><li>The Silver member badge</li></ul></li><li><h4><i style="--m:#F2C14E;--md:#B98518" aria-hidden="true"></i>Gold</h4><p class="kr"><b>699 kr</b> per month, or 6,990 kr per year</p><ul><li>Everything in Silver</li><li>Up to three photos</li><li>Free places per day and FAQs</li><li>The Gold member badge</li></ul></li></ul>
+<div class="fine"><p>Prices exclude VAT, per site. Pay yearly and get two months free. Dog-walking companies also pay a lower fee per booking the higher the package: 12% with Bronze, 10% with Silver and 8% with Gold. Clinic chains: price on request. Insurance companies: partner agreement. The packages give a badge and more ways to show yourselves, never a place in the list.</p><p><strong>Founders in Stockholm:</strong> Bronze is free until six months after the launch, and the price of 249 kr is then locked for you.</p></div>
+<noscript><a href="mailto:support@koppel.nu?subject=Founder%20in%20Koppel%20F%C3%B6retag">Become a founder in Koppel</a></noscript>
+<div class="cta"><button type="button" id="gr-oppna" class="btn" aria-expanded="false" aria-controls="gr" hidden="">Become a founder in Koppel</button><a class="btn two" href="https://app.koppel.nu/portal/business/signup/">Register your business</a></div>
+<div class="join-box" id="gr" hidden="">
+<div id="gr-klart" role="status" tabindex="-1" hidden=""><h3>Thank you! We'll be in touch.</h3><p>We have sent you an email. If you want to get started right away, you can <a href="https://app.koppel.nu/portal/business/signup/">register your business</a> now. Do read the <a href="../villkor-foretag.html" hreflang="sv">terms for Koppel Företag (in Swedish; the Swedish text applies)</a>.</p></div>
 <!-- Posts to the Edge Function founder-interest on Koppel's server (koppelCode, ADR 0185), with "lang": "en". -->
-<form id="gr-form" class="join-form" action="https://app.koppel.nu/functions/v1/founder-interest" method="post" novalidate aria-labelledby="gr-rubrik">
+<form id="gr-form" action="https://app.koppel.nu/functions/v1/founder-interest" method="post" novalidate="" aria-labelledby="gr-rubrik">
 <h3 id="gr-rubrik">Become a founder in Koppel</h3>
-<p class="join-small">Tell us about your business and we'll get in touch. All fields are required unless it says otherwise.</p>
-<div id="gr-fel" class="err-summary" tabindex="-1" hidden></div>
-<div class="f">
+<p>Tell us about your business and we'll get in touch. All fields are required unless it says otherwise.</p>
+<div id="gr-fel" tabindex="-1" hidden=""></div>
+<div>
 <label for="gr-namn">Name of the business</label>
-<input id="gr-namn" name="business_name" type="text" required maxlength="100" autocomplete="organization" aria-describedby="gr-namn-fel">
-<p id="gr-namn-fel" class="err" hidden></p>
+<input id="gr-namn" name="business_name" type="text" required="" maxlength="100" autocomplete="organization" aria-describedby="gr-namn-fel">
+<p id="gr-namn-fel" hidden=""></p>
 </div>
-<div class="f">
+<div>
 <label for="gr-typ">Type of business</label>
-<select id="gr-typ" name="business_type" required aria-describedby="gr-typ-fel">
+<select id="gr-typ" name="business_type" required="" aria-describedby="gr-typ-fel">
 <option value="">Choose a type</option>
 <option value="daycare">Dog daycare</option>
 <option value="boarding">Boarding kennel</option>
@@ -1050,70 +444,55 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <option value="walker_company">Dog-walking company</option>
 <option value="other">Other</option>
 </select>
-<p id="gr-typ-fel" class="err" hidden></p>
+<p id="gr-typ-fel" hidden=""></p>
 </div>
-<div class="f">
+<div>
 <label for="gr-fornamn">Your first name</label>
-<input id="gr-fornamn" name="first_name" type="text" required maxlength="50" autocomplete="given-name" aria-describedby="gr-fornamn-fel">
-<p id="gr-fornamn-fel" class="err" hidden></p>
+<input id="gr-fornamn" name="first_name" type="text" required="" maxlength="50" autocomplete="given-name" aria-describedby="gr-fornamn-fel">
+<p id="gr-fornamn-fel" hidden=""></p>
 </div>
-<div class="f">
+<div>
 <label for="gr-epost">Email address</label>
-<span id="gr-epost-hint" class="hint">For example name@example.com</span>
-<input id="gr-epost" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="gr-epost-hint gr-epost-fel">
-<p id="gr-epost-fel" class="err" hidden></p>
+<span id="gr-epost-hint">For example name@example.com</span>
+<input id="gr-epost" name="email" type="email" required="" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="gr-epost-hint gr-epost-fel">
+<p id="gr-epost-fel" hidden=""></p>
 </div>
-<div class="f">
+<div>
 <label for="gr-telefon">Phone (optional)</label>
 <input id="gr-telefon" name="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="gr-telefon-fel">
-<p id="gr-telefon-fel" class="err" hidden></p>
+<p id="gr-telefon-fel" hidden=""></p>
 </div>
-<div class="f">
+<div>
 <label for="gr-ort">Town or area</label>
-<input id="gr-ort" name="city" type="text" required maxlength="60" autocomplete="address-level2" aria-describedby="gr-ort-fel">
-<p id="gr-ort-fel" class="err" hidden></p>
+<input id="gr-ort" name="city" type="text" required="" maxlength="60" autocomplete="address-level2" aria-describedby="gr-ort-fel">
+<p id="gr-ort-fel" hidden=""></p>
 </div>
-<div class="f">
+<div>
 <label for="gr-meddelande">Message (optional)</label>
-<span id="gr-meddelande-hint" class="hint">At most 1,000 characters. Do not write any personal identity numbers (<span lang="sv">personnummer</span>).</span>
+<span id="gr-meddelande-hint">At most 1,000 characters. Do not write any personal identity numbers (<span lang="sv">personnummer</span>).</span>
 <textarea id="gr-meddelande" name="message" maxlength="1000" aria-describedby="gr-meddelande-hint gr-meddelande-fel"></textarea>
-<p id="gr-meddelande-fel" class="err" hidden></p>
+<p id="gr-meddelande-fel" hidden=""></p>
 </div>
-<div class="trap" aria-hidden="true"><label for="gr-webbplats">Leave empty</label><input id="gr-webbplats" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<div class="f">
-<div class="check"><input id="gr-samtycke" name="consent" type="checkbox" required aria-describedby="gr-samtycke-hint gr-samtycke-fel"><label for="gr-samtycke">Contact me about becoming a founder</label></div>
-<span id="gr-samtycke-hint" class="hint">We keep the details until 12 months after we have contacted you, and for at most 18 months. <a href="../privacy.html#founders">How we handle your data</a></span>
-<p id="gr-samtycke-fel" class="err" hidden></p>
+<div aria-hidden="true"><label for="gr-webbplats">Leave empty</label><input id="gr-webbplats" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div>
+<div><input id="gr-samtycke" name="consent" type="checkbox" required="" aria-describedby="gr-samtycke-hint gr-samtycke-fel"><label for="gr-samtycke">Contact me about becoming a founder</label></div>
+<span id="gr-samtycke-hint">We keep the details until 12 months after we have contacted you, and for at most 18 months. <a href="../privacy.html#founders">How we handle your data</a></span>
+<p id="gr-samtycke-fel" hidden=""></p>
 </div>
-<button type="submit" class="btn">Send</button>
+<button type="submit">Send</button>
 </form>
 </div>
-<div class="biz-actions">
-<a class="textlink" href="https://app.koppel.nu/portal/" style="color:#FFFFFF">Sign in to Koppel Företag</a>
-<a class="textlink" href="../villkor-foretag.html" hreflang="sv" style="color:#FFFFFF">Terms for Koppel Företag (in Swedish; the Swedish text applies)</a>
-</div>
-</div>
-</div>
+<p class="next"><a href="https://app.koppel.nu/portal/">Sign in to Koppel Företag</a><a href="../villkor-foretag.html" hreflang="sv">Terms for Koppel Företag (in Swedish; the Swedish text applies)</a></p></div>
 </section>
 
-<section id="om-oss" class="wrap sec" aria-labelledby="om-oss-rubrik">
-<div style="display:flex;flex-wrap:wrap;gap:32px">
-<div style="flex:1 1 380px">
-<h2 class="h2" id="om-oss-rubrik">A Swedish company, with dogs at heart</h2>
-<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4A43">Koppel is developed by Raztech Innovations AB in Sweden. Every dog deserves its walks, and nobody should have to give up their dog because their body can't keep up. We start in Stockholm, then more cities in Sweden, the Nordics and the EU.</p>
-</div>
-<ol class="road" style="flex:1 1 420px">
-<li><span>Now</span>Koppel is across Stockholm, in the App Store and on the web</li>
-<li><span>Next</span>More dog walkers near you, and more daycares and clinics in Koppel</li>
-<li><span>Then</span>More cities in Sweden, after that the Nordics and the EU</li>
-</ol>
-</div>
+<section class="dusk" id="trygghet" aria-labelledby="trygghet-rubrik">
+<div class="sky" aria-hidden="true"><div class="sun"></div><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path fill="#24405A" d="M0 160V96h70V70l45-34 45 34v34h60V58h110v30l34-26h70l34 26v16h64V44l22-34 22 34v60h84V72h120v26l50-40 50 40v10h70V60h130v40l28-20h64l28 20v8h70V26l16-22 16 22v82h64V74l46-34 46 34v24h52V84h40v76z"/></svg></div>
+<div class="safe dark"><div class="in"><h2 id="trygghet-rubrik">Safe, and built for everyone</h2><p class="lead">You should be able to hand the leash to someone else without worrying.</p><dl><div><dt>Real accounts</dt><dd>Everyone signs in with Apple or Google, and the profile shows which. BankID and Freja eID (Swedish e-ID) come later.</dd></div><div><dt>First meeting with the owner</dt><dd>You always meet first, in daytime and with the owner there.</dd></div><div><dt>Protection for young people</dt><dd>From age 15 with a guardian's approval. The guardian sees all messages and is told when the walk starts and ends.</dd></div><div><dt>No contact details</dt><dd>You write to each other in the app, without sharing phone numbers or addresses.</dd></div><div><dt>The walk live, and an emergency button</dt><dd>Follow the route on the map. One tap on the emergency button calls 112.</dd></div><div><dt>Ratings from real bookings</dt><dd>Only someone who has booked can give 1–5 stars, once per booking. Ratings and search order are never sold.</dd></div><div><dt>The full price before you book</dt><dd>You see what the walk costs, including Koppel's fee, before you book, and who you are buying from. You can change your mind within 14 days.</dd></div><div><dt>Your data in the EU</dt><dd>The route is followed only during the walk. Everything is stored in the EU. <a href="../privacy.html">How we handle your data</a></dd></div></dl><p class="all"><strong>Built for all ages.</strong> Large text by default, at most three steps in every flow, Swedish and English, and no new password to remember.</p></div></div>
 </section>
 
-<section id="fragor" class="wrap sec" style="max-width:860px" aria-labelledby="fragor-rubrik">
-<h2 class="h2" id="fragor-rubrik" style="margin-bottom:18px">Questions and answers</h2>
-<div class="faq">
-<details><summary>Do I get paid for walking dogs?</summary><p>Yes, for every walk. You set your own price, with a recommended price as a guide. To be paid through Koppel you need F-skatt; you then handle the tax on what you earn yourself. Koppel keeps 15%, or less with a package: 12% with Bronze, 10% with Silver and 8% with Gold.</p></details>
+<section class="faq dark" id="fragor" aria-labelledby="fragor-rubrik">
+<div class="in"><div><h2 id="fragor-rubrik">Questions and answers</h2></div><div>
+<details open><summary>Do I get paid for walking dogs?</summary><p>Yes, for every walk. You set your own price, with a recommended price as a guide. To be paid through Koppel you need F-skatt; you then handle the tax on what you earn yourself. Koppel keeps 15%, or less with a package: 12% with Bronze, 10% with Silver and 8% with Gold.</p></details>
 <details><summary>Which package should I choose as a dog walker?</summary><p>None at all if you walk now and then. Bronze pays off from about 1,300 kr in bookings a month, Silver from 2,500 kr and Gold from 4,500 kr. The app shows what you would have kept, and you can switch or stop every month.</p></details>
 <details><summary>Are the walks insured?</summary><p>No, not through Koppel. As the dog's owner, you are responsible for damage the dog causes, even when someone else is walking it. Check that your home insurance or dog insurance covers that. A dog walker with F-skatt runs their own business and should have liability insurance. <a href="../villkor.html#ansvar" hreflang="sv">Read more in the terms (in Swedish; the Swedish text applies)</a></p></details>
 <details><summary>How do I get F-skatt?</summary><p>You apply to Skatteverket, and it costs nothing. You can get F-skatt from age 16. If you are under 18, you first need consent from the överförmyndare (the guardianship authority) in your municipality, together with your guardian. Once you have it, you enter in the app whether you have a sole trader business or a company, and Koppel checks it in Skatteverket's register. <a href="https://skatteverket.se/foretag/drivaforetag/startaochregistrera/fochfaskatt" hreflang="sv">Skatteverket on F-skatt (in Swedish)</a></p></details>
@@ -1123,44 +502,27 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <details><summary>Who sees my dog's details?</summary><p>Only the people you choose. You share per recipient and can take the sharing back whenever you like. Everything is stored in the EU.</p></details>
 <details><summary>How old do you have to be?</summary><p>From 15. If you are 15–17, you need approval from a guardian, who sees your messages and is told when the walk starts and ends. Every walk is paid, and to be paid through Koppel you need F-skatt. You can get it from age 16, so under 16 you can create a profile but cannot be booked yet. <a href="../villkor.html#alder" hreflang="sv">Read more in the terms (in Swedish; the Swedish text applies)</a></p></details>
 <details><summary>How do I sign in? Do I need BankID?</summary><p>You sign in with Apple or Google and give your first name and year of birth the first time. BankID or Freja eID will come later as an extra option.</p></details>
-<details><summary>When can I start using Koppel?</summary><p data-show="waitlist">Koppel 1.0 opens across Stockholm. We don't have a date yet. Join the queue and we'll email you when the app is in the App Store and Google Play. Live outside Stockholm? Choose your city in the queue, and we'll email you when Koppel comes there.</p><p data-show="live">Now, across Stockholm. <a href="https://apps.apple.com/se/app/koppel/id6843917349">Download Koppel on the App Store</a> or <a href="https://app.koppel.nu/">open the web app</a>. Live outside Stockholm? <a href="#ko">Let us know</a> and we'll email you when Koppel comes to your city.</p></details>
-</div>
+<details><summary>When can I start using Koppel?</summary><p>Now, across Stockholm. <a href="https://apps.apple.com/se/app/koppel/id6843917349">Download Koppel on the App Store</a> or <a href="https://app.koppel.nu/">open the web app</a>. Live outside Stockholm? <a href="#ko">Let us know</a> and we'll email you when Koppel comes to your city.</p></details>
+</div></div>
 </section>
 
-<section id="ko" class="wrap" style="padding-top:88px;padding-bottom:64px" aria-labelledby="ko-rubrik">
-<div class="queue on-dark">
-<div style="flex:1 1 360px">
-<h2 id="ko-rubrik" style="margin:0 0 12px;font-size:clamp(32px,4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-0.025em"><span data-show="waitlist">Be there from the start</span><span data-show="live">Koppel is in the App Store</span></h2>
-<p class="ko-lead" data-show="waitlist">Koppel opens in Stockholm first. Join the queue for your city, and we'll email you when Koppel opens there.</p>
-<p class="ko-lead" data-show="live">Live in Stockholm? Download the app and get started.</p>
-<a class="ko-store" href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download on the App Store</a>
-<p class="ko-lead" data-show="live" style="font-weight:700;color:#FFFFFF">Live outside Stockholm? Ask us to tell you when Koppel comes to your city.</p>
-<p class="ko-small">Want to walk dogs in Stockholm? <a href="#promenadvan" style="color:#FFFFFF;font-weight:700">Sign up as a dog walker</a>. Live somewhere else? Choose your city here, and Dog walker.</p>
-<svg class="queue-dog" viewBox="20 30 210 200" aria-hidden="true" focusable="false" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M136 76C134 54 150 38 172 38C186 38 194 46 198 56C204 60 212 64 216 68C220 72 218 80 212 81C204 83 196 86 188 92C182 96 176 99 172 104"/>
-<path d="M214 68.5c3 1 4 5 1 7" stroke-width="5"/>
-<circle cx="186" cy="58" r="2.6" fill="#FFFFFF" stroke="none"/>
-<path d="M158 44C146 48 140 62 142 78C143 88 150 94 156 90C162 86 164 70 164 56"/>
-<path d="M136 78C126 104 104 126 96 156C90 178 92 196 100 212"/>
-<path d="M172 104C180 120 182 134 180 150L180 212C180 214 182 216 186 216L194 216"/>
-<path d="M164 150L164 212C164 214 166 216 170 216L174 216"/>
-<path d="M152 176C150 156 134 146 118 150C102 156 98 176 106 194C112 206 124 212 136 214L156 216"/>
-<path d="M98 208C80 208 66 198 62 182C59 170 63 160 70 155"/>
-<path d="M140 86C150 96 162 100 174 98" stroke="#F2B544" stroke-width="5"/>
-<circle cx="158" cy="106" r="5" fill="#F2B544" stroke="none"/>
-</svg>
-</div>
-<div class="ko-box">
-<noscript><p class="join-small" style="font-size:17px">The form needs JavaScript. Turn on JavaScript in your browser and reload the page, or email <a href="mailto:support@koppel.nu?subject=Queue%20for%20Koppel">support@koppel.nu</a> with the subject &ldquo;Queue for Koppel&rdquo; and your city.</p></noscript>
-<div id="ko-klart" class="join-done" role="status" tabindex="-1" hidden><h3>Thank you! You're in the queue.</h3><p><span id="ko-klart-text">We'll email you when Koppel opens in Stockholm.</span> Don't want to stay in the queue? Email <a href="mailto:support@koppel.nu?subject=Remove%20me%20from%20the%20queue">support@koppel.nu</a> and we'll remove you.</p></div>
+<section class="queue dark" id="ko" aria-labelledby="ko-rubrik">
+<div class="in"><div><h2 id="ko-rubrik">Live outside Stockholm? Ask us to tell you when Koppel comes to your city.</h2><p class="lead">Want to walk dogs in Stockholm? <a href="#promenadvan" style="color:#FFFFFF;font-weight:700">Sign up as a dog walker</a>. Live somewhere else? Choose your city here, and Dog walker.</p>
+<div id="om-oss" class="about"><h3>A Swedish company, with dogs at heart</h3><p>Koppel is developed by Raztech Innovations AB in Sweden. Every dog deserves its walks, and nobody should have to give up their dog because their body can't keep up. We start in Stockholm, then more cities in Sweden, the Nordics and the EU.</p><ol>
+<li><span>Now</span>Koppel is across Stockholm, in the App Store and on the web</li>
+<li><span>Next</span>More dog walkers near you, and more daycares and clinics in Koppel</li>
+<li><span>Then</span>More cities in Sweden, after that the Nordics and the EU</li>
+</ol><p class="src"><strong>1,151,242</strong> registered dogs in Sweden in 2024, <strong>109</strong> dogs per 1,000 inhabitants. Dogs in all of Sweden, not Koppel's users. Source: the Swedish Board of Agriculture (Jordbruksverket) via Konsumentguiden, 2024.</p></div></div>
+<div class="join-box"><noscript><p class="join-small" style="font-size:17px">The form needs JavaScript. Turn on JavaScript in your browser and reload the page, or email <a href="mailto:support@koppel.nu?subject=Queue%20for%20Koppel">support@koppel.nu</a> with the subject “Queue for Koppel” and your city.</p></noscript>
+<div id="ko-klart" class="join-done" role="status" tabindex="-1" hidden=""><h3>Thank you! You're in the queue.</h3><p><span id="ko-klart-text">We'll email you when Koppel opens in Stockholm.</span> Don't want to stay in the queue? Email <a href="mailto:support@koppel.nu?subject=Remove%20me%20from%20the%20queue">support@koppel.nu</a> and we'll remove you.</p></div>
 <!-- Posts to the Edge Function launch-waitlist on Koppel's server (koppelCode, ADR 0179), with "lang": "en". City names stay Swedish. -->
-<form id="ko-form" class="join-form" action="https://app.koppel.nu/functions/v1/launch-waitlist" method="post" novalidate hidden>
-<div id="ko-fel" class="err-summary" tabindex="-1" hidden></div>
+<form id="ko-form" class="join-form" action="https://app.koppel.nu/functions/v1/launch-waitlist" method="post" novalidate="" hidden="">
+<div id="ko-fel" class="err-summary" tabindex="-1" hidden=""></div>
 <div class="f">
 <label for="ko-epost">Email address</label>
 <span id="ko-epost-hint" class="hint">For example name@example.com</span>
-<input id="ko-epost" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="ko-epost-hint ko-epost-fel">
-<p id="ko-epost-fel" class="err" hidden></p>
+<input id="ko-epost" name="email" type="email" required="" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="ko-epost-hint ko-epost-fel">
+<p id="ko-epost-fel" class="err" hidden=""></p>
 </div>
 <div class="f">
 <label for="ko-stad">City</label>
@@ -1182,12 +544,12 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 <option>Gävle</option>
 <option value="annan">Other town</option>
 </select>
-<p id="ko-stad-fel" class="err" hidden></p>
+<p id="ko-stad-fel" class="err" hidden=""></p>
 </div>
-<div class="f" id="ko-ort-falt" hidden>
+<div class="f" id="ko-ort-falt" hidden="">
 <label for="ko-ort">Town</label>
 <input id="ko-ort" name="city_other" type="text" maxlength="60" autocomplete="address-level2" aria-describedby="ko-ort-fel">
-<p id="ko-ort-fel" class="err" hidden></p>
+<p id="ko-ort-fel" class="err" hidden=""></p>
 </div>
 <div class="f">
 <label for="ko-roll">I am interested as (optional)</label>
@@ -1200,24 +562,26 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
 </div>
 <div class="trap" aria-hidden="true"><label for="ko-webbplats">Leave empty</label><input id="ko-webbplats" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="f">
-<div class="check"><input id="ko-samtycke" name="consent" type="checkbox" required aria-describedby="ko-samtycke-hint ko-samtycke-fel"><label for="ko-samtycke"><span data-show="waitlist">Email me when Koppel opens</span><span data-show="live">Email me when Koppel comes to my city</span></label></div>
+<div class="check"><input id="ko-samtycke" name="consent" type="checkbox" required="" aria-describedby="ko-samtycke-hint ko-samtycke-fel"><label for="ko-samtycke">Email me when Koppel comes to my city</label></div>
 <span id="ko-samtycke-hint" class="hint">We use the address only to tell you when Koppel opens, and delete it when you ask us or 30 days after we have emailed you. <a href="../privacy.html#queue">How we handle your data</a></span>
-<p id="ko-samtycke-fel" class="err" hidden></p>
+<p id="ko-samtycke-fel" class="err" hidden=""></p>
 </div>
-<button type="submit" class="btn"><span data-show="waitlist">Put me in the queue</span><span data-show="live">Let me know</span></button>
-</form>
-</div>
-</div>
+<button type="submit" class="btn">Let me know</button>
+</form></div></div>
+</section>
+
+<section class="world night dark" id="kvall" data-world="night" aria-labelledby="kvall-rubrik">
+<picture><source media="(max-width:859px)" srcset="../assets/world/world-phone-night.webp"><img class="still" src="../assets/world/world-wide-night.webp" alt="The same street in the evening, with lights in the windows" loading="lazy"></picture>
+<div class="moon" aria-hidden="true"></div>
+<div class="hi"><h2 id="kvall-rubrik">Time for the evening walk?</h2><p>Koppel is available across Stockholm, on the App Store and on the web.</p><div class="cta"><a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Download on the App Store</a><a class="btn two" href="https://app.koppel.nu/">Open the web app</a></div></div>
+<div class="play"><button class="stop" type="button" data-stop="Stop the world" data-go="Start the world" hidden>Stop the world</button></div>
 </section>
 </main>
 
-<footer class="site-foot">
-<div class="wrap">
-<div><p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#16211B">Koppel</p><p style="margin:0">Raztech Innovations AB · Sweden</p></div>
-<!-- The App Store link shows with data-launch="live" on body. TODO(launch): Google Play when the app is there. -->
-<nav aria-label="Contact and terms"><a href="https://apps.apple.com/se/app/koppel/id6843917349" data-show="live">Koppel on the App Store</a><a href="https://app.koppel.nu/">The web app</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="../privacy.html">Privacy policy</a><a href="../villkor.html" hreflang="sv">Terms of use (in Swedish)</a><a href="../villkor-foretag.html" hreflang="sv">Terms for businesses (in Swedish)</a><a href="../tillganglighet.html" hreflang="sv">Accessibility statement (in Swedish)</a><a href="../press/">Press and partners (Swedish)</a></nav>
-<nav class="foot-topics" aria-label="More about Koppel, in Swedish"><a href="../hundvakt/" lang="sv" hreflang="sv">Hundvakt i Stockholm</a><a href="../hundpromenad/" lang="sv" hreflang="sv">Hundpromenad och rastning</a><a href="../hunddagis/" lang="sv" hreflang="sv">Hunddagis</a><a href="../hundapp/" lang="sv" hreflang="sv">Hundappen</a><a href="../bli-hundvakt/" lang="sv" hreflang="sv">Bli hundvakt</a></nav>
-</div>
+<footer class="dark">
+<div class="in"><div><img src="../assets/logo-white.svg" alt="Koppel" width="124" height="82"><p>Raztech Innovations AB · Sweden</p></div>
+<nav aria-label="Contact and terms"><a href="https://apps.apple.com/se/app/koppel/id6843917349">Koppel on the App Store</a><a href="https://app.koppel.nu/">The web app</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="../privacy.html">Privacy policy</a><a href="../villkor.html" hreflang="sv">Terms of use (in Swedish)</a><a href="../villkor-foretag.html" hreflang="sv">Terms for businesses (in Swedish)</a><a href="../tillganglighet.html" hreflang="sv">Accessibility statement (in Swedish)</a><a href="../press/">Press and partners (Swedish)</a></nav>
+<nav aria-label="More about Koppel, in Swedish"><a href="../hundvakt/" lang="sv" hreflang="sv">Hundvakt i Stockholm</a><a href="../hundpromenad/" lang="sv" hreflang="sv">Hundpromenad och rastning</a><a href="../hunddagis/" lang="sv" hreflang="sv">Hunddagis</a><a href="../hundapp/" lang="sv" hreflang="sv">Hundappen</a><a href="../bli-hundvakt/" lang="sv" hreflang="sv">Bli hundvakt</a></nav></div>
 </footer>
 <script>
 // Join the queue (ADR 0179 in koppelCode). Sends email, city, role (optional), consent and lang 'en'
@@ -1775,74 +1139,6 @@ body:not([data-launch="live"]) [data-show="live"],body[data-launch="live"] [data
   });
 })();
 </script>
-<script>
-document.querySelectorAll('.navmenu-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});
-</script>
-<script>
-// The hero dog gets up and hops after its tail when clicked or tapped (Enter or Space with
-// the keyboard), then sits down again.
-(function () {
-  var dog = document.querySelector('.hero-art .dogspin');
-  if (!dog) return;
-  var timer = 0;
-  // The leash follows the collar: its dog end stays on the collar's left end (where it is clipped
-  // when the dog sits) in whichever pose is on show, and is put back exactly when the dog sits.
-  var art = dog.parentNode;
-  var svg = art.querySelector('svg');
-  var leash = svg && svg.querySelector('.leash');
-  var d0 = leash ? leash.getAttribute('d') : '';
-  var m = /^M([\d.]+) ([\d.]+)C([\d.]+) ([\d.]+) /.exec(d0);
-  var rest = m ? d0.slice(m[0].length) : '';
-  var offset = null;
-  function collar() {
-    var poses = dog.querySelectorAll('.p-chase, .p-stand, .p-sit');
-    for (var i = 0; i < poses.length; i++) {
-      if (parseFloat(getComputedStyle(poses[i]).opacity) > 0.5) return poses[i].querySelector('path[stroke="#F2B544"]');
-    }
-    return dog.querySelector('.p-sit path[stroke="#F2B544"]');
-  }
-  function clipPoint() {
-    // The collar's left end on screen: the side the leash is clipped to when the dog sits, also
-    // when the chasing pose draws the collar mirrored.
-    var c = collar();
-    var toSvg = svg.getScreenCTM().inverse().multiply(c.getScreenCTM());
-    var ends = [c.getPointAtLength(0), c.getPointAtLength(c.getTotalLength())].map(function (e) {
-      var pt = svg.createSVGPoint();
-      pt.x = e.x;
-      pt.y = e.y;
-      return pt.matrixTransform(toSvg);
-    });
-    return ends[0].x <= ends[1].x ? ends[0] : ends[1];
-  }
-  var ticker = 0;
-  function follow() {
-    if (!dog.classList.contains('chase')) {
-      clearInterval(ticker);
-      leash.setAttribute('d', d0);
-      return;
-    }
-    var p = clipPoint();
-    var x = p.x + offset.x, y = p.y + offset.y;
-    leash.setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'C' + (x - 35).toFixed(1) + ' ' + (y - 24).toFixed(1) + ' ' + rest);
-  }
-  function chase() {
-    clearTimeout(timer);
-    if (leash && m && !offset) {
-      var p = clipPoint();
-      offset = { x: parseFloat(m[1]) - p.x, y: parseFloat(m[2]) - p.y };
-    }
-    dog.classList.remove('chase');
-    void dog.getBoundingClientRect();
-    dog.classList.add('chase');
-    clearInterval(ticker);
-    if (leash && m && offset && matchMedia('(prefers-reduced-motion: no-preference)').matches) ticker = setInterval(follow, 16);
-    timer = setTimeout(function () { dog.classList.remove('chase'); if (leash && m) follow(); }, 3100);
-  }
-  dog.addEventListener('click', chase);
-  dog.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chase(); }
-  });
-})();
-</script>
+<script type="module" src="../assets/world/page.js"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@ pages = {}
 for root, dirs, files in os.walk(REPO):
     dirs[:] = [d for d in dirs if d not in (".git", "docs")]
     for f in files:
-        if f.endswith(".html"):
+        if f.endswith(".html") and not f.startswith("google"):  # Google's own verification file is not a page
             path = os.path.join(root, f)
             p = P()
             p.feed(open(path, encoding="utf-8").read())

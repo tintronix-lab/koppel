@@ -4,7 +4,7 @@
 
 Koppel är appen för allt kring livet med hund: promenader, hunddagis, veterinär och försäkring, samlat kring ett digitalt hundpass. Boka en granne som gärna går ut med hunden, eller en hundvakt som andra hundägare har betygsatt. Alla som går med hundar får betalt och sätter sitt eget pris.
 
-Koppel 1.0 öppnar i hela Stockholm. För iPhone, Android och som webbapp i datorn, med samma konto. Du loggar in med Apple eller Google.
+Koppel finns i hela Stockholm: i App Store för iPhone, iPad och Mac med Apple-chip, och som webbapp i webbläsaren, med samma konto. Du loggar in med Apple eller Google.
 
 **Webbplats:** https://koppel.nu
 
@@ -46,16 +46,17 @@ Alla priser till privatpersoner är inklusive moms.
 
 | | Pris | Vad ingår |
 | --- | --- | --- |
-| **Hundägare, medlemskap** | 79 kr/mån eller 699 kr/år | Ingen bokningsavgift, försäkring under promenaden, hundpass och påminnelser. Ingen bindningstid. |
-| **Hundägare utan medlemskap** | 29 kr per bokning | Plus hundvaktens eget pris. |
-| **Hundvakt** | Koppel tar 15 % av varje bokning | Du sätter ditt eget pris och får 85 %. Ingen fast kostnad och ingen avgift för att gå med. |
-| **Hundvakt med företag** | 15 % utan paket, 12 % brons, 10 % silver, 8 % guld | Du får 85–92 % av varje bokning, beroende på företagets paket. |
+| **Hundägare** | 0 kr per månad, plus 29 kr per bokning | Hundpass, hälsa och påminnelser är gratis. Hundvaktens eget pris tillkommer. |
+| **Hundvakt** | 0 kr per månad | Du sätter ditt eget pris. Koppel tar 15 % av varje bokning. |
+| **Hundvakt med paket** | 39 kr (brons), 89 kr (silver) eller 179 kr (guld) per månad | Koppel tar 12 %, 10 % eller 8 %. Ett märke och fler sätt att visa upp dig, aldrig en bättre plats i listan. |
+
+För att få betalt via Koppel behöver hundvakten F-skatt.
 
 ## Trygghet
 
 - **Inloggning med Apple eller Google.** Profilen visar hur personen har loggat in. Verifiering med BankID eller Freja eID kommer senare.
 - **Första mötet sker alltid med ägaren på plats,** dagtid.
-- **Försäkring under promenaden** ingår i ägarens medlemskap. Försäkringsbolag och villkor meddelas innan appen öppnar.
+- **Försäkring:** promenaderna är inte försäkrade genom Koppel. Kolla att din hemförsäkring eller hundförsäkring gäller.
 - **Skydd för unga:** från 15 år med vårdnadshavarens godkännande och full insyn. Från 18 år på egen hand.
 - **Nödknapp** som ringer 112 under promenaden.
 - **Din data stannar i EU.** Platsdata bara under promenaden, och allt lagras enligt GDPR.
@@ -92,6 +93,10 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
   on one goes on the other. Both have hreflang links to each other and a language link above the header. The
   English forms post to the same Edge Functions with `"lang": "en"`; districts and city names stay Swedish.
   The terms, the accessibility statement and `pitch.html` are Swedish only; the English page says so where it links to them.
+- The look of both home pages is "Den lilla världen": a small 3D street that the dog walks through, from morning
+  to evening. Styles, script and pictures are in `assets/world/`. `world.js` is a built file (Three.js, MIT, see
+  `three-license.txt`). It loads after the page, and not at all with reduced motion or Save-Data: then the
+  still pictures show. The button "Stanna världen" stops all movement.
 - `pitch.html`: "Koppel på 60 sekunder", the elevator pitch with screenshots from the app.
 - `integritet.html` (Swedish) and `privacy.html` (English): the privacy policy.
   - https://koppel.nu/integritet
@@ -110,11 +115,7 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
 
 Packages for hundvakter (dog walkers) (39/89/179 kr a month, fee 12/10/8 %) follow ADR 0053 in the app repo.
 
-## Launch day switch
+## Forms
 
-`index.html` and `en/index.html` have `<body data-launch="waitlist">` until the App Store approves Koppel 1.0. Change it
-to `<body data-launch="live">` on launch day (one line): the header and hero button becomes
-"Ladda ner i App Store", and "Ställ dig i kö" becomes "Bor du utanför Stockholm? Säg till när
-Koppel kommer till din stad" with a city choice. Elements for one state carry `data-show="waitlist"`
-or `data-show="live"`. The queue posts to the Edge Function `launch-waitlist` on
-https://app.koppel.nu (ADR 0179 in the app repo); deploy it before publishing the form.
+The home pages post three forms to Edge Functions on https://app.koppel.nu: `walker-interest`, `launch-waitlist`
+and `founder-interest`. They go to the real lists, so do not send test entries.
