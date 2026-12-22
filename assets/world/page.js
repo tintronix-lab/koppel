@@ -12,9 +12,6 @@ const stroll = () => {
 };
 addEventListener('scroll', stroll, { passive: true }); addEventListener('resize', stroll); stroll();
 
-// A tap in the phone menu closes it.
-$$('.navmenu a').forEach((a) => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
-
 // The live world. Without WebGL, or with reduced motion, the still pictures stay.
 const scenes = $$('[data-world]');
 async function live() {
@@ -25,7 +22,8 @@ async function live() {
   const size = () => { const b = host.getBoundingClientRect(); r.setSize(b.width, b.height, false); world.size(b.width, b.height); };
   const go = (el) => { if (host === el) return; host?.classList.remove('live'); host = el; host.prepend(cv); host.insertBefore(cv, host.children[1]); world.night(el.dataset.world === 'night'); size(); };
   const eye = new IntersectionObserver((list) => { for (const e of list) seen.set(e.target, e.intersectionRatio); const [el, k] = [...seen].sort((a, b) => b[1] - a[1])[0]; if (k > 0) go(el); }, { threshold: [0, 0.1, 0.5] }); scenes.forEach((s) => eye.observe(s));
-  addEventListener('resize', () => host && size());
+  // The section grows with its text, so follow its size and not only the window's.
+  const grow = new ResizeObserver(() => host && size()); scenes.forEach((s) => grow.observe(s));
   const heart = '<path d="M12 21C5 15 2 11.500 2 7.500A5 5 0 0 1 12 6a5 5 0 0 1 10 1.500C22 11.500 19 15 12 21z"/>';
   const jump = () => { if (still) hold(false); if (hop) return; hop = 0.001; const [x, y] = world.dogAt(), b = host.getBoundingClientRect(); for (let i = 0; i < 5; i++) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'heart'); s.innerHTML = heart; Object.assign(s.style, { left: `${x * b.width}px`, top: `${y * b.height - 60}px`, animationDelay: `${i * 90}ms` }); s.style.setProperty('--x', `${(i - 2) * 38}px`); host.append(s); setTimeout(() => s.remove(), 1700); } };
   const onDog = (e) => { const b = host.getBoundingClientRect(), [x, y] = world.dogAt(); return Math.hypot(e.clientX - b.left - x * b.width, e.clientY - b.top - y * b.height) < b.height * 0.13; };

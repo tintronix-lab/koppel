@@ -26,6 +26,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/world/page.css">
+<link rel="stylesheet" href="../assets/menu.css">
 <link rel="preload" as="image" type="image/webp" href="../assets/world/world-phone-day.webp" media="(max-width:859px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="../assets/world/world-wide-day.webp" media="(min-width:860px)" fetchpriority="high">
 <!-- Structured data (SEO 2026-12-20): who runs the site, the app and the FAQ. Only facts the site already shows;
@@ -217,14 +218,21 @@
 <main id="innehall" tabindex="-1">
 <section class="world" id="top" data-world="day" aria-labelledby="hero-rubrik">
 <picture><source media="(max-width:859px)" srcset="../assets/world/world-phone-day.webp"><img class="still" src="../assets/world/world-wide-day.webp" alt="A dog and a neighbour walk past the houses in a small world" fetchpriority="high"></picture>
+<div class="up">
 <header>
 <a class="brand" href="#top" aria-label="Koppel, to the top of the page"><img src="../assets/logo.svg" alt="" width="124" height="82"></a>
 <nav class="top" aria-label="Main menu"><a href="#sa-funkar-det">How it works</a><a href="#promenadvan">Become a dog walker</a><a href="#trygghet">Safety</a><a href="#se-appen">See the app</a><a href="#medlemskap">Prices</a><a href="#partner">For businesses</a></nav>
 <div class="acts"><a class="lang" href="../" lang="sv" hreflang="sv">På svenska</a>
-<details class="navmenu"><summary>Menu</summary><ul><li><a href="#sa-funkar-det">How it works</a></li><li><a href="#promenadvan">Become a dog walker</a></li><li><a href="#trygghet">Safety</a></li><li><a href="#se-appen">See the app</a></li><li><a href="#medlemskap">Prices</a></li><li><a href="#partner">For businesses</a></li><li><a href="../pitch.html" hreflang="sv">Koppel in 60 seconds (in Swedish)</a></li><li><a href="https://app.koppel.nu/">Open the web app</a></li></ul></details>
+<details class="navmenu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span class="bars">Menu</span><span class="x">Close</span></summary>
+<nav class="menu" aria-label="Main menu">
+<div><ul><li><a href="#sa-funkar-det">How it works</a></li><li><a href="#medlemskap">Prices</a></li></ul></div>
+<div><ul><li><a href="#trygghet">Safety</a></li><li><a href="#se-appen">See the app</a></li></ul></div>
+<div class="ends"><a href="#promenadvan">Become a dog walker</a><a href="#partner">For businesses</a></div>
+</nav></details>
 <a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Download</a></div>
 </header>
 <div class="hi"><h1 id="hero-rubrik">The dog wants out.<br>The neighbour would love to go.</h1><p>Book a dog walker near you at their own price, follow the walk live and keep your whole life with a dog in one app. <strong>Now across Stockholm.</strong></p><div class="cta"><a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Download on the App Store</a><a class="btn two" href="https://app.koppel.nu/">Open the web app</a></div></div>
+</div>
 <div class="play"><button class="pat" type="button" hidden>Pat the dog</button><button class="stop" type="button" data-stop="Stop the world" data-go="Start the world" hidden>Stop the world</button></div>
 </section>
 
@@ -573,14 +581,15 @@
 <section class="world night dark" id="kvall" data-world="night" aria-labelledby="kvall-rubrik">
 <picture><source media="(max-width:859px)" srcset="../assets/world/world-phone-night.webp"><img class="still" src="../assets/world/world-wide-night.webp" alt="The same street in the evening, with lights in the windows" loading="lazy"></picture>
 <div class="moon" aria-hidden="true"></div>
-<div class="hi"><h2 id="kvall-rubrik">Time for the evening walk?</h2><p>Koppel is available across Stockholm, on the App Store and on the web.</p><div class="cta"><a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Download on the App Store</a><a class="btn two" href="https://app.koppel.nu/">Open the web app</a></div></div>
+<div class="up"><div class="hi"><h2 id="kvall-rubrik">Time for the evening walk?</h2><p>Koppel is available across Stockholm, on the App Store and on the web.</p><div class="cta"><a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Download on the App Store</a><a class="btn two" href="https://app.koppel.nu/">Open the web app</a></div></div></div>
 <div class="play"><button class="stop" type="button" data-stop="Stop the world" data-go="Start the world" hidden>Stop the world</button></div>
 </section>
 </main>
 
 <footer class="dark">
 <div class="in"><div><img src="../assets/logo-white.svg" alt="Koppel" width="124" height="82"><p>Raztech Innovations AB · Sweden</p></div>
-<nav aria-label="Contact and terms"><a href="https://apps.apple.com/se/app/koppel/id6843917349">Koppel on the App Store</a><a href="https://app.koppel.nu/">The web app</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="../privacy.html">Privacy policy</a><a href="../villkor.html" hreflang="sv">Terms of use (in Swedish)</a><a href="../villkor-foretag.html" hreflang="sv">Terms for businesses (in Swedish)</a><a href="../tillganglighet.html" hreflang="sv">Accessibility statement (in Swedish)</a><a href="../press/">Press and partners (Swedish)</a></nav>
+<nav aria-label="Contact and terms"><a href="https://apps.apple.com/se/app/koppel/id6843917349">Koppel on the App Store</a><a href="https://app.koppel.nu/">The web app</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="../privacy.html">Privacy policy</a><a href="../villkor.html" hreflang="sv">Terms of use (in Swedish)</a><a href="../villkor-foretag.html" hreflang="sv">Terms for businesses (in Swedish)</a><a href="../tillganglighet.html" hreflang="sv">Accessibility statement (in Swedish)</a>
+<a href="../pitch.html" hreflang="sv">Koppel in 60 seconds (in Swedish)</a><a href="../press/">Press and partners (Swedish)</a></nav>
 <nav aria-label="More about Koppel, in Swedish"><a href="../hundvakt/" lang="sv" hreflang="sv">Hundvakt i Stockholm</a><a href="../hundpromenad/" lang="sv" hreflang="sv">Hundpromenad och rastning</a><a href="../hunddagis/" lang="sv" hreflang="sv">Hunddagis</a><a href="../hundapp/" lang="sv" hreflang="sv">Hundappen</a><a href="../bli-hundvakt/" lang="sv" hreflang="sv">Bli hundvakt</a></nav></div>
 </footer>
 <script>
@@ -1140,5 +1149,6 @@
 })();
 </script>
 <script type="module" src="../assets/world/page.js"></script>
+<script type="module" src="../assets/menu.js"></script>
 </body>
 </html>

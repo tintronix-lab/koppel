@@ -22,6 +22,8 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/landing.css">
+<link rel="stylesheet" href="/assets/menu.css">
+<script src="/assets/menu.js" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -107,22 +109,12 @@
 <a href="/#partner">För företag</a>
 </nav>
 <div class="head-cta">
-<details class="navmenu">
-<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Meny</summary>
-<nav class="navmenu-panel" aria-label="Huvudmeny">
-<a href="/">Startsidan</a>
-<a href="/hundvakt/">Hundvakt</a>
-<a href="/sa-funkar-det/">Så fungerar det</a>
-<a href="/priser/">Priser</a>
-<a href="/trygghet/" aria-current="page">Trygghet</a>
-<a href="/vanliga-fragor/">Vanliga frågor</a>
-<a href="/bli-hundvakt/">Bli hundvakt</a>
-<a href="/hundpromenad/">Hundpromenad</a>
-<a href="/hunddagis/">Hunddagis</a>
-<a href="/hundapp/">Hundappen</a>
-<a href="/#partner">För företag</a>
-</nav>
-</details>
+<details class="navmenu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span class="bars">Meny</span><span class="x">Stäng</span></summary>
+<nav class="menu" aria-label="Huvudmeny">
+<div><p>Till din hund</p><ul><li><a href="/hundvakt/">Hitta hundvakt</a></li><li><a href="/hundpromenad/">Hundpromenad</a></li><li><a href="/hunddagis/">Hunddagis</a></li><li><a href="/hundapp/">Hundappen</a></li></ul></div>
+<div><p>Om Koppel</p><ul><li><a href="/sa-funkar-det/">Så fungerar det</a></li><li><a href="/priser/">Priser</a></li><li><a href="/trygghet/" aria-current="page">Trygghet</a></li><li><a href="/vanliga-fragor/">Vanliga frågor</a></li></ul></div>
+<div class="ends"><a href="/bli-hundvakt/">Bli hundvakt</a><a href="/#partner">För företag</a></div>
+</nav></details>
 <a class="btn btn-sm" href="https://apps.apple.com/se/app/koppel/id6843917349">Ladda ner i App Store</a>
 </div>
 </div>
@@ -222,7 +214,8 @@
 <footer class="site-foot">
 <div class="wrap">
 <div><p style="margin:0 0 4px;font-size:18px;font-weight:800;color:#16211B">Koppel</p><p style="margin:0">Raztech Innovations AB · Sverige</p></div>
-<nav aria-label="Kontakt och villkor"><a href="https://apps.apple.com/se/app/koppel/id6843917349">Koppel i App Store</a><a href="https://app.koppel.nu/">Webbappen</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="/integritet.html">Integritetspolicy</a><a href="/villkor.html">Användarvillkor</a><a href="/villkor-foretag.html">Villkor för företag</a><a href="/tillganglighet.html">Tillgänglighetsredogörelse</a></nav>
+<nav aria-label="Kontakt och villkor"><a href="https://apps.apple.com/se/app/koppel/id6843917349">Koppel i App Store</a><a href="https://app.koppel.nu/">Webbappen</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="/integritet.html">Integritetspolicy</a><a href="/villkor.html">Användarvillkor</a><a href="/villkor-foretag.html">Villkor för företag</a><a href="/tillganglighet.html">Tillgänglighetsredogörelse</a>
+<a href="/pitch.html">Koppel på 60 sekunder</a></nav>
 <nav class="foot-topics" aria-label="Koppel för hundägare och hundvakter"><a href="/hundvakt/">Hundvakt i Stockholm</a><a href="/sa-funkar-det/">Så fungerar bokningen</a><a href="/priser/">Priser och bokningsavgift</a><a href="/trygghet/" aria-current="page">Trygghet i Koppel</a><a href="/vanliga-fragor/">Vanliga frågor</a><a href="/hundpromenad/">Hundpromenad och rastning</a><a href="/hunddagis/">Hunddagis</a><a href="/hundapp/">Hundappen</a><a href="/bli-hundvakt/">Bli hundvakt</a><a href="/hittad/">Hittat en hund?</a></nav>
 <nav class="foot-topics" aria-label="Hundvakt i ditt område"><a href="/hundvakt/bromma/">Hundvakt i Bromma</a><a href="/hundvakt/hagersten/">Hundvakt i Hägersten</a><a href="/hundvakt/kungsholmen/">Hundvakt på Kungsholmen</a><a href="/hundvakt/skarpnack/">Hundvakt i Skarpnäck</a><a href="/hundvakt/skarholmen/">Hundvakt i Skärholmen</a><a href="/hundvakt/sodermalm/">Hundvakt på Södermalm</a></nav>
 </div>

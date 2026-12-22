@@ -1,0 +1,23 @@
+/* The menu, the same on every page: two short lists and two signs. The columns stand side by side as long as the
+   words fit on one line, and go below each other when the text is large. */
+.navmenu{position:static}
+.navmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 14px;border-radius:18px;background:#fff;color:#1B2A33;font-size:17px;font-weight:700;box-shadow:0 5px 0 #B9CBD0;white-space:nowrap}
+.navmenu summary::-webkit-details-marker{display:none}
+.navmenu summary:active{transform:translateY(4px);box-shadow:0 1px 0 #B9CBD0}
+.navmenu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.navmenu:not([open]) .x,.navmenu[open] .bars{display:none}
+.menu{position:absolute;z-index:20;right:clamp(10px,3vw,48px);top:calc(100% + 2px);width:min(460px,calc(100vw - 20px));max-height:calc(100svh - 120px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:20px 18px 24px;display:flex;flex-wrap:wrap;gap:22px 16px;border-radius:20px;background:#FFFBF0;color:#1B2A33;box-shadow:0 6px 0 #D9C592,0 20px 44px #1b2a3345;text-align:left}
+.menu>div{flex:1 1 auto}
+.menu p{margin:0 0 4px;font-size:16px;font-weight:600;line-height:1.4;color:#46555E}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{border-top:2px solid #DCCB9E}
+.menu li:last-child{border-bottom:2px solid #DCCB9E}
+.menu a{display:flex;align-items:center;min-height:50px;color:#1B2A33;font-size:17px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}
+.menu a:hover{text-decoration:underline;text-underline-offset:4px}
+.menu li a[aria-current]{color:#9C3A2B}
+.menu a:focus-visible,.navmenu summary:focus-visible{outline:3px solid #1B2A33;outline-offset:2px;border-radius:12px}
+.menu .ends{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:12px}
+.menu .ends a{flex:1 1 auto;justify-content:center;min-height:54px;padding:0 14px;border-radius:16px;background:#9C3A2B;color:#fff;box-shadow:0 5px 0 #6E2519}
+.menu .ends a+a{background:#2F5D7C;box-shadow:0 5px 0 #1F4058}
+@media(max-width:480px){.menu{left:10px;right:10px;width:auto}}
+@media(min-width:1241px){.navmenu{display:none}}

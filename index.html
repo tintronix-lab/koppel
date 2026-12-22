@@ -25,6 +25,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/world/page.css">
+<link rel="stylesheet" href="assets/menu.css">
 <link rel="preload" as="image" type="image/webp" href="assets/world/world-phone-day.webp" media="(max-width:859px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="assets/world/world-wide-day.webp" media="(min-width:860px)" fetchpriority="high">
 <!-- Structured data (SEO 2026-12-20): who runs the site, the app and the FAQ. Only facts the site already shows;
@@ -216,14 +217,21 @@
 <main id="innehall" tabindex="-1">
 <section class="world" id="top" data-world="day" aria-labelledby="hero-rubrik">
 <picture><source media="(max-width:859px)" srcset="assets/world/world-phone-day.webp"><img class="still" src="assets/world/world-wide-day.webp" alt="En hund och en granne går förbi husen i en liten värld" fetchpriority="high"></picture>
+<div class="up">
 <header>
 <a class="brand" href="#top" aria-label="Koppel, till början av sidan"><img src="assets/logo.svg" alt="" width="124" height="82"></a>
 <nav class="top" aria-label="Huvudmeny"><a href="hundvakt/">Hundvakt</a><a href="sa-funkar-det/">Så fungerar det</a><a href="priser/">Priser</a><a href="trygghet/">Trygghet</a><a href="vanliga-fragor/">Vanliga frågor</a><a href="bli-hundvakt/">Bli hundvakt</a><a href="#partner">För företag</a></nav>
 <div class="acts"><a class="lang" href="en/" lang="en" hreflang="en">In English</a>
-<details class="navmenu"><summary>Meny</summary><ul><li><a href="hundvakt/">Hundvakt</a></li><li><a href="sa-funkar-det/">Så fungerar det</a></li><li><a href="priser/">Priser</a></li><li><a href="trygghet/">Trygghet</a></li><li><a href="vanliga-fragor/">Vanliga frågor</a></li><li><a href="bli-hundvakt/">Bli hundvakt</a></li><li><a href="hundpromenad/">Hundpromenad</a></li><li><a href="hunddagis/">Hunddagis</a></li><li><a href="hundapp/">Hundappen</a></li><li><a href="#partner">För företag</a></li><li><a href="#se-appen">Se appen</a></li><li><a href="pitch.html">Koppel på 60 sekunder</a></li><li><a href="https://app.koppel.nu/">Webbappen</a></li></ul></details>
+<details class="navmenu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg><span class="bars">Meny</span><span class="x">Stäng</span></summary>
+<nav class="menu" aria-label="Huvudmeny">
+<div><p>Till din hund</p><ul><li><a href="hundvakt/">Hitta hundvakt</a></li><li><a href="hundpromenad/">Hundpromenad</a></li><li><a href="hunddagis/">Hunddagis</a></li><li><a href="hundapp/">Hundappen</a></li></ul></div>
+<div><p>Om Koppel</p><ul><li><a href="sa-funkar-det/">Så fungerar det</a></li><li><a href="priser/">Priser</a></li><li><a href="trygghet/">Trygghet</a></li><li><a href="vanliga-fragor/">Vanliga frågor</a></li></ul></div>
+<div class="ends"><a href="bli-hundvakt/">Bli hundvakt</a><a href="#partner">För företag</a></div>
+</nav></details>
 <a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Ladda ner</a></div>
 </header>
 <div class="hi"><h1 id="hero-rubrik">Hunden vill ut.<br>Grannen går gärna.</h1><p>Boka en hundvakt nära dig till deras eget pris, följ promenaden live och samla hela hundlivet i en app. <strong>Nu i hela Stockholm.</strong></p><div class="cta"><a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Ladda ner i App Store</a><a class="btn two" href="https://app.koppel.nu/">Öppna webbappen</a></div></div>
+</div>
 <div class="play"><button class="pat" type="button" hidden>Klappa hunden</button><button class="stop" type="button" data-stop="Stanna världen" data-go="Starta världen" hidden>Stanna världen</button></div>
 </section>
 
@@ -569,14 +577,15 @@
 <section class="world night dark" id="kvall" data-world="night" aria-labelledby="kvall-rubrik">
 <picture><source media="(max-width:859px)" srcset="assets/world/world-phone-night.webp"><img class="still" src="assets/world/world-wide-night.webp" alt="Samma gata på kvällen, med ljus i fönstren" loading="lazy"></picture>
 <div class="moon" aria-hidden="true"></div>
-<div class="hi"><h2 id="kvall-rubrik">Dags för kvällsrundan?</h2><p>Koppel finns i hela Stockholm, i App Store och på webben.</p><div class="cta"><a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Ladda ner i App Store</a><a class="btn two" href="https://app.koppel.nu/">Öppna webbappen</a></div></div>
+<div class="up"><div class="hi"><h2 id="kvall-rubrik">Dags för kvällsrundan?</h2><p>Koppel finns i hela Stockholm, i App Store och på webben.</p><div class="cta"><a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Ladda ner i App Store</a><a class="btn two" href="https://app.koppel.nu/">Öppna webbappen</a></div></div></div>
 <div class="play"><button class="stop" type="button" data-stop="Stanna världen" data-go="Starta världen" hidden>Stanna världen</button></div>
 </section>
 </main>
 
 <footer class="dark">
 <div class="in"><div><img src="assets/logo-white.svg" alt="Koppel" width="124" height="82"><p>Raztech Innovations AB · Sverige</p></div>
-<nav aria-label="Kontakt och villkor"><a href="https://apps.apple.com/se/app/koppel/id6843917349">Koppel i App Store</a><a href="https://app.koppel.nu/">Webbappen</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="integritet.html">Integritetspolicy</a><a href="villkor.html">Användarvillkor</a><a href="villkor-foretag.html">Villkor för företag</a><a href="tillganglighet.html">Tillgänglighetsredogörelse</a><a href="press/">Press och partner</a></nav>
+<nav aria-label="Kontakt och villkor"><a href="https://apps.apple.com/se/app/koppel/id6843917349">Koppel i App Store</a><a href="https://app.koppel.nu/">Webbappen</a><a href="mailto:support@koppel.nu">support@koppel.nu</a><a href="integritet.html">Integritetspolicy</a><a href="villkor.html">Användarvillkor</a><a href="villkor-foretag.html">Villkor för företag</a><a href="tillganglighet.html">Tillgänglighetsredogörelse</a>
+<a href="pitch.html">Koppel på 60 sekunder</a><a href="press/">Press och partner</a></nav>
 <nav aria-label="Koppel för hundägare och hundvakter"><a href="hundvakt/">Hundvakt i Stockholm</a><a href="sa-funkar-det/">Så fungerar bokningen</a><a href="priser/">Priser och bokningsavgift</a><a href="trygghet/">Trygghet i Koppel</a><a href="vanliga-fragor/">Vanliga frågor</a><a href="hundpromenad/">Hundpromenad och rastning</a><a href="hunddagis/">Hunddagis</a><a href="hundapp/">Hundappen</a><a href="bli-hundvakt/">Bli hundvakt</a><a href="hittad/">Hittat en hund?</a></nav>
 <nav aria-label="Hundvakt i ditt område"><a href="hundvakt/bromma/">Hundvakt i Bromma</a><a href="hundvakt/hagersten/">Hundvakt i Hägersten</a><a href="hundvakt/kungsholmen/">Hundvakt på Kungsholmen</a><a href="hundvakt/skarpnack/">Hundvakt i Skarpnäck</a><a href="hundvakt/skarholmen/">Hundvakt i Skärholmen</a><a href="hundvakt/sodermalm/">Hundvakt på Södermalm</a></nav></div>
 </footer>
@@ -1133,5 +1142,6 @@
 })();
 </script>
 <script type="module" src="assets/world/page.js"></script>
+<script type="module" src="assets/menu.js"></script>
 </body>
 </html>
