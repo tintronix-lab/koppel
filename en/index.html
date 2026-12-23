@@ -27,11 +27,12 @@
 <link rel="preload" href="../assets/fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/world/page.css?v=c279343ede">
+<!-- What the little world wears today (season, holiday): sets <html data-season>, asks for the first street's still
+     picture and defines koppelStill(). Built from koppel-tools (season-build.mjs): do not edit it here. -->
+<script data-world="../assets/world/">(()=>{var b=["winter","spring","summer","autumn","christmas","newyear","easter","midsummer"],m=(t,e,r)=>Date.UTC(t,e-1,r)/864e5;function y(t){let e=t%19,r=Math.floor(t/100),n=t%100,o=Math.floor(r/4),s=r%4,c=Math.floor((r+8)/25),a=Math.floor((r-c+1)/3),u=(19*e+r-o-a+15)%30,g=Math.floor(n/4),w=n%4,l=(32+2*s+2*g-u-w)%7,x=Math.floor((e+11*u+22*l)/451),h=u+l-7*x+114;return[Math.floor(h/31),h%31+1]}function M(t){return 19+(5-new Date(Date.UTC(t,5,19)).getUTCDay()+7)%7}function p(t,e,r){let n=e===12||e<3?"winter":e<6?"spring":e<9?"summer":"autumn",o=[];(e===12||e===1&&r<7)&&o.push("christmas"),(e===12&&r===31||e===1&&r===1)&&o.push("newyear");let[s,c]=y(t),a=m(t,e,r)-m(t,s,c);return a>=-8&&a<=1&&o.push("easter"),e===6&&Math.abs(r-M(t))<=1&&o.push("midsummer"),{season:n,holidays:o,key:o[o.length-1]||n}}function f(t,e){let r=/[?&]season=([a-z]+)/.exec(t),n=/[?&]date=(\d{4})-(\d\d)-(\d\d)/.exec(t);return r&&b.indexOf(r[1])>=0?r[1]:n?p(+n[1],+n[2],+n[3]).key:p(e.getFullYear(),e.getMonth()+1,e.getDate()).key}var d=(t,e)=>t==="summer"?"":`-${t==="newyear"&&e==="day"?"christmas":t}`;var i="summer",E=document.currentScript.getAttribute("data-world");try{i=f(location.search,new Date)}catch(t){}document.documentElement.setAttribute("data-season",i);[["phone","(max-width:860px)"],["wide","(min-width:861px)"]].forEach(function(t){var e=document.createElement("link");e.rel="preload",e.as="image",e.type="image/webp",e.media=t[1],e.setAttribute("fetchpriority","high"),e.href=E+"world-"+t[0]+"-day"+d(i,"day")+".webp",document.head.appendChild(e)});window.koppelStill=function(){var t=document.currentScript,e=t.previousElementSibling;e.outerHTML=e.textContent.replace(/-(day|night)\.webp/g,function(r,n){return"-"+n+d(i,n)+".webp"}),t.parentNode.removeChild(t)};})();</script>
+<link rel="stylesheet" href="../assets/world/page.css?v=2274c353ce">
 <link rel="stylesheet" href="../assets/menu.css?v=7fff7092be">
 <link rel="stylesheet" href="../assets/foot.css?v=05b0eeab4b">
-<link rel="preload" as="image" type="image/webp" href="../assets/world/world-phone-day.webp" media="(max-width:860px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="../assets/world/world-wide-day.webp" media="(min-width:861px)" fetchpriority="high">
 <!-- Structured data (SEO 2026-12-20): who runs the site, the app and the FAQ. Only facts the site already shows;
      no ratings or reviews. The FAQ is the visible Frågor och svar word for word (live state): change both together. -->
 <script type="application/ld+json">
@@ -221,7 +222,7 @@
 <a class="skip" href="#innehall">Skip to content</a>
 <main id="innehall" tabindex="-1">
 <section class="world" id="top" data-world="day" aria-labelledby="hero-rubrik">
-<picture><source media="(max-width:860px)" srcset="../assets/world/world-phone-day.webp" width="860" height="1800"><img class="still" src="../assets/world/world-wide-day.webp" alt="A dog and a neighbour walk past the houses in a small world" width="2600" height="1040" fetchpriority="high"></picture>
+<noscript><picture><source media="(max-width:860px)" srcset="../assets/world/world-phone-day.webp" width="860" height="1800"><img class="still" src="../assets/world/world-wide-day.webp" alt="A dog and a neighbour walk past the houses in a small world" width="2600" height="1040" fetchpriority="high"></picture></noscript><script>koppelStill()</script>
 <div class="up">
 <header>
 <a class="brand" href="#top" aria-label="Koppel, to the top of the page"><img src="../assets/logo.svg" alt="" width="124" height="82"></a>
@@ -585,7 +586,7 @@
 </section>
 
 <section class="world night dark" id="kvall" data-world="night" aria-labelledby="kvall-rubrik">
-<picture><source media="(max-width:860px)" srcset="../assets/world/world-phone-night.webp" width="860" height="1800"><img class="still" src="../assets/world/world-wide-night.webp" alt="The same street in the evening, with lights in the windows" width="2600" height="1040" loading="lazy" decoding="async"></picture>
+<noscript><picture><source media="(max-width:860px)" srcset="../assets/world/world-phone-night.webp" width="860" height="1800"><img class="still" src="../assets/world/world-wide-night.webp" alt="The same street in the evening, with lights in the windows" width="2600" height="1040" loading="lazy" decoding="async"></picture></noscript><script>koppelStill()</script>
 <div class="moon" aria-hidden="true"></div>
 <div class="up"><div class="hi"><h2 id="kvall-rubrik">Time for the evening walk?</h2><p>Koppel is available across Stockholm County, on the App Store and on the web.</p><div class="cta"><a class="btn" href="https://apps.apple.com/se/app/koppel/id6843917349">Download on the App Store</a><a class="btn two" href="https://app.koppel.nu/">Open the web app</a></div></div></div>
 <div class="play"><button class="stop" type="button" data-stop="Stop the world" data-go="Start the world" hidden>Stop the world</button></div>
@@ -1164,7 +1165,7 @@
   });
 })();
 </script>
-<script type="module" src="../assets/world/page.js?v=c24aff0c96"></script>
+<script type="module" src="../assets/world/page.js?v=9e79db10e4"></script>
 <script type="module" src="../assets/menu.js?v=db0be30d3e"></script>
 </body>
 </html>
