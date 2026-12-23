@@ -1,0 +1,55 @@
+# Koppel's uptime check (koppelCode issue #398): it runs on GitHub's own machines every five
+# minutes, so it does not depend on the Mac being awake or on the server it watches. It only asks
+# public addresses for their front doors; no key, no sign-in, no personal data.
+#
+# When something does not answer, the run fails and GitHub tells the repository's owner (mail, and
+# a notice in the GitHub app on the phone when "Actions: failed workflows" is on). It fails again
+# every five minutes until the address answers.
+name: Uptime
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Koppel answers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the website, the app, Koppel Företag, sign-in and the API
+        run: |
+          set -u
+          failed=""
+          # name | address | the status that means "it answers" | a word the page must hold (or -)
+          checks='
+          Webbplatsen|https://koppel.nu/|200|Koppel
+          Appen på webben|https://app.koppel.nu/|200|Koppel
+          Koppel Företag|https://app.koppel.nu/portal/|200|Koppel
+          Inloggningen|https://app.koppel.nu/auth/v1/health|200|-
+          API:et|https://app.koppel.nu/rest/v1/|401|-
+          '
+          while IFS='|' read -r name url want word; do
+            name=$(echo "$name" | sed 's/^ *//'); [ -n "$name" ] || continue
+            ok=""
+            for try in 1 2 3; do
+              code=$(curl -s -L -o body.txt -w '%{http_code}' --max-time 20 "$url" || echo 000)
+              if [ "$code" = "$want" ] && { [ "$word" = "-" ] || grep -qi "$word" body.txt; }; then ok=1; break; fi
+              # One slow answer is not an outage: wait and ask again.
+              [ "$try" = 3 ] || sleep 25
+            done
+            if [ -n "$ok" ]; then echo "OK    $name ($code)"; else echo "DOWN  $name: $url answered $code, wanted $want"; failed="$failed$name; "; fi
+          done <<< "$checks"
+          {
+            echo "### Koppel $( [ -z "$failed" ] && echo 'answers' || echo 'does NOT answer' )"
+            echo "Checked $(TZ=Europe/Stockholm date '+%Y-%m-%d %H:%M') Swedish time."
+            [ -z "$failed" ] || echo "Not answering after three tries: $failed"
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ -z "$failed" ]
