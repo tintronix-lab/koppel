@@ -152,7 +152,8 @@ details:not(.navmenu)[open] summary::after{content:"\2212"}
 
 /* Closing call to action: the street in the evening */
 .closing{margin:88px 0 0;max-width:none;padding:0}
-.queue{background:url(/assets/world/world-wide-night.webp) center bottom/auto clamp(300px,33vw,520px) no-repeat,linear-gradient(#1B324B,#14283F 45%,#2E4C6C);color:#FFFFFF;padding:clamp(56px,7vw,104px) max(24px,calc((100vw - 1152px)/2)) clamp(250px,25vw,390px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.queue{position:relative;overflow:hidden;background:linear-gradient(#1B324B,#14283F 45%,#2E4C6C);color:#FFFFFF;padding:clamp(56px,7vw,104px) max(24px,calc((100vw - 1152px)/2)) clamp(250px,25vw,390px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.queue>*{position:relative}.queue .dusk{position:absolute;left:50%;bottom:0;width:auto;max-width:none;height:clamp(300px,33vw,520px);transform:translateX(-50%);pointer-events:none}
 .queue h2{margin:0;font-size:clamp(36px,4.6vw,64px);line-height:1.02;font-weight:800;letter-spacing:-0.04em;text-wrap:balance}
 .queue p{margin:0;max-width:640px;font-size:18px;line-height:1.55;color:#FFFFFF}
 .queue a:not(.ko-store){color:#FFFFFF;font-weight:700}

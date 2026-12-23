@@ -47,11 +47,13 @@ addEventListener('scroll', () => { letOut(); stroll(); }, { passive: true }); ad
 if (document.readyState === 'complete') letOut(); else addEventListener('load', letOut);
 
 // The live world. Without WebGL, or with reduced motion, the still pictures stay.
-const scenes = $$('[data-world]');
+const scenes = $$('[data-world]'), quiet = () => new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 2500 }) : setTimeout(ok, 250)));
 async function live() {
-  const { WebGLRenderer, makeWorld } = await import('./world.js');
+  // Nothing is fetched or built until the page is idle and one of the two streets is on screen.
+  await quiet(); await new Promise((ok) => { const io = new IntersectionObserver((list) => { if (list.some((e) => e.isIntersecting)) { io.disconnect(); ok(); } }); scenes.forEach((s) => io.observe(s)); });
+  const { WebGLRenderer, makeWorld } = await import('./world.js'); await quiet();
   const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); let r; try { r = new WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch { return; }
-  const small = innerWidth < 860; r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2)); const world = makeWorld(r, { detail: small ? 0.044 : 0.034, shadow: small ? 1024 : 2048 });
+  const small = narrow.matches; r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2)); await quiet(); const world = makeWorld(r, { detail: small ? 0.044 : 0.034, shadow: small ? 1024 : 2048 });
   let turned = 0, host = null, hop = 0, aim = [-0.12, 0.05], slow = 0, ratio = r.getPixelRatio(), last = performance.now(); const t0 = last, pat = $('.pat'), seen = new Map();
   const size = () => { const b = host.getBoundingClientRect(); r.setSize(b.width, b.height, false); world.size(b.width, b.height); };
   const go = (el) => { if (host === el) return; host?.classList.remove('live'); host = el; host.prepend(cv); host.insertBefore(cv, host.children[1]); world.night(el.dataset.world === 'night'); size(); };
@@ -78,5 +80,7 @@ async function live() {
   };
   requestAnimationFrame(tick);
 }
-// The still pictures are enough for anyone who has asked for less motion or less data. Otherwise the world loads after the page.
-if (!calm && !navigator.connection?.saveData) { const begin = () => live().catch(() => {}); if (document.readyState === 'complete') begin(); else addEventListener('load', begin); }
+// The still pictures are enough for anyone who has asked for less motion or less data, or is on a very slow line.
+// Otherwise the world comes after the page: fetched and built in the browser's quiet moments.
+const line = navigator.connection;
+if (!calm && !line?.saveData && !/2g/.test(line?.effectiveType ?? '')) { const begin = () => live().catch(() => {}); if (document.readyState === 'complete') begin(); else addEventListener('load', begin); }
