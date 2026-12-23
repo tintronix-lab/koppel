@@ -1,6 +1,6 @@
 /* The footer, the same on every page. Phones: three headings that open on a tap. Wide screens: columns. */
 .foot{background:var(--night);color:#fff;padding:0;font-size:17px;line-height:1.4}
-.foot-in{width:min(1180px,100% - 44px);margin-inline:auto;padding:48px 0 32px}
+.foot-in{width:min(var(--foot-w,1180px),100% - 2*var(--foot-pad,22px));margin-inline:auto;padding:48px 0 32px}
 .foot :focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
 .foot a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:17px;text-decoration:none}
 .foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:.2em}
