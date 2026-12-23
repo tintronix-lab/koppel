@@ -95,8 +95,19 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
   The terms, the accessibility statement and `pitch.html` are Swedish only; the English page says so where it links to them.
 - The look of both home pages is "Den lilla världen": a small 3D street that the dog walks through, from morning
   to evening. Styles, script and pictures are in `assets/world/`. `world.js` is a built file (Three.js, MIT, see
-  `three-license.txt`). It loads after the page, and not at all with reduced motion or Save-Data: then the
+  `three-license.txt`). It is fetched and built in the browser's idle time after the page has loaded, only while
+  one of the two streets is on screen, and not at all with reduced motion, Save-Data or a 2G line: then the
   still pictures show. The button "Stanna världen" stops all movement.
+  - The road in "Så går rundan till" is laid out with the text, never as a share of the section's height: on wide
+    screens it is the band `.road` between the signs and the two lists, on phones the drawing `.p-phone` inside
+    `.walk`. `page.js` reads the drawing's own box to place the dog, so keep each `<svg>`'s `viewBox` tight
+    around its path. The dog is hidden until the script has placed it.
+- Pictures: app screenshots are in `assets/screens/` as PNG (for link previews) and lossless WebP (what the pages
+  show): `cwebp -lossless -z 9 -exact x.png -o x.webp` for a new one. Give every `<img>` its `width` and `height`,
+  and `loading="lazy"` when it is below the first screen.
+- Fonts: each page preloads the weights its first screen uses (front pages 800, 500, 700; topic pages 800, 400, 700).
+- Text: a no-break space (`&nbsp;`) between a figure and its unit and inside thousands (`1&nbsp;300&nbsp;kr`,
+  `15&nbsp;%`), in visible text only, not in the structured data. Running text is at most 34 em wide.
 - `pitch.html`: "Koppel på 60 sekunder", the elevator pitch with screenshots from the app.
 - `integritet.html` (Swedish) and `privacy.html` (English): the privacy policy.
   - https://koppel.nu/integritet
