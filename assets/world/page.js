@@ -51,7 +51,7 @@ const scenes = $$('[data-world]'), quiet = () => new Promise((ok) => (window.req
 async function live() {
   // Nothing is fetched or built until the page is idle and one of the two streets is on screen.
   await quiet(); await new Promise((ok) => { const io = new IntersectionObserver((list) => { if (list.some((e) => e.isIntersecting)) { io.disconnect(); ok(); } }); scenes.forEach((s) => io.observe(s)); });
-  const { WebGLRenderer, makeWorld } = await import('./world.js'); await quiet();
+  const { WebGLRenderer, makeWorld } = await import('./world.js?v=e04cd6a961'); await quiet();
   const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); let r; try { r = new WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch { return; }
   const small = narrow.matches; r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2)); await quiet(); const world = makeWorld(r, { detail: small ? 0.044 : 0.034, shadow: small ? 1024 : 2048 });
   let turned = 0, host = null, hop = 0, aim = [-0.12, 0.05], slow = 0, ratio = r.getPixelRatio(), last = performance.now(); const t0 = last, pat = $('.pat'), seen = new Map();
