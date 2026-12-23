@@ -98,6 +98,45 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
   `three-license.txt`). It is fetched and built in the browser's idle time after the page has loaded, only while
   one of the two streets is on screen, and not at all with reduced motion, Save-Data or a 2G line: then the
   still pictures show. The button "Stanna världen" stops all movement.
+  - The world follows the seasons and the big holidays (koppelCode #476), by the visitor's own clock. It is the
+    same street, people, dog and camera; only what the world wears changes.
+
+    | Dressing | When | What it shows |
+    | --- | --- | --- |
+    | `winter` | 1 December – end of February | Snow on roofs, sills, benches, lamps, trees and the ground; slow snowfall |
+    | `spring` | March – May | Light green, blossom on every other tree, flowers in the grass, a few petals in the air |
+    | `summer` | June – August | The look it always had |
+    | `autumn` | September – November | Yellow, orange and red trees, leaves on the ground and a few falling |
+    | `christmas` | 1 December – 6 January, on top of winter | Strings of lights, paper stars and candle arches in windows, wreaths on doors, a spruce with lights in the park |
+    | `newyear` | 31 December – 1 January, on top of Christmas | Slow fireworks over the evening street; the morning street is the Christmas one |
+    | `easter` | The Saturday before Palm Sunday – Easter Monday, on top of spring | Birch twigs with feathers, painted eggs, yellow and light purple flowers |
+    | `midsummer` | Midsummer's Eve (the Friday 19–25 June) and the day before and after | Garlands and wreaths of leaves and flowers, young birches by the doors, the midsummer pole in the park |
+
+    - How it is chosen: a small script in each home page's `<head>` (`<script data-world="…">`) sets
+      `<html data-season="christmas">` before anything is drawn, asks for the first street's still picture (what
+      the `<link rel="preload">` did before) and defines `koppelStill()`. Each street's still picture stands in a
+      `<noscript>`: the summer one, which is what shows without JavaScript. `koppelStill()`, called right after it,
+      puts the same picture for today's dressing in its place. So only that dressing's files are fetched, and no
+      summer picture shows first. `page.js` hands `data-season` on to the 3D world (`makeWorld(…, { dress })`).
+      With reduced motion, Save-Data or a 2G line the still pictures stay, in the right dressing.
+    - Still pictures: `world-{wide,phone}-{day,night}-<dressing>.webp`. Summer has no name in its files
+      (`world-wide-day.webp`, unchanged since 2026-12-22), and there is no `newyear` day file.
+    - To look at any day (not linked anywhere): `/?season=winter` (any name in the table) or `/?date=2027-04-01`.
+    - To change one or add one: the source is in `~/Projects/koppel-tools/site-styles/`. The calendar is
+      `world/lib/season.mjs` (tests: `node --test world/lib/season.test.mjs`), what the world wears is
+      `world/lib/dress.js`, and `world/lib/world.js` asks it at each house, tree and lamp. Then, in this order:
+      1. `node seasons.mjs look <folder>` and `node seasons.mjs zoom <folder>` make pictures to look at first.
+      2. Build `world.js`: in `world/lib/`, `esbuild entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=<this repo>/assets/world/world.js`.
+      3. `node seasons.mjs stills <this repo> [dressing …]` renders the still pictures (the first frame of the live world,
+         with the first walker; phone pictures with the phone's fewer flakes and leaves).
+      4. `node season-build.mjs <this repo>` builds the script in the two pages' `<head>` from `season.mjs` and checks
+         it against that file day by day. Never edit that script in the pages.
+      5. `node stamp.mjs <this repo>` last, as before every commit that changes a page, style or script: it gives
+         every link to a style or script file that file's fingerprint (`world.js` inside `page.js` too).
+      A new dressing also needs its name in `DRESSES` (in `season.mjs` and `seasons.mjs`) and a row in the table above.
+    - Rules for what the world wears: secular Swedish traditions only, no religious symbols, no flags, no brand marks,
+      no text. Nothing that moves may flash (WCAG 2.3.1), and everything follows the world's own clock, so
+      "Stanna världen" stops snow, leaves, lights and fireworks too.
   - The road in "Så går rundan till" is laid out with the text, never as a share of the section's height: on wide
     screens it is the band `.road` between the signs and the two lists, on phones the drawing `.p-phone` inside
     `.walk`. `page.js` reads the drawing's own box to place the dog, so keep each `<svg>`'s `viewBox` tight
