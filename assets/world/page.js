@@ -68,7 +68,7 @@ async function live() {
   pat.hidden = false; pat.addEventListener('click', jump);
   // Anyone can stop the world, and start it again (WCAG 2.2.2).
   let still = false, held = 0, drawn = ''; const stops = $$('.stop'), hold = (on) => { still = on; stops.forEach((s) => { s.textContent = on ? s.dataset.go : s.dataset.stop; }); };
-  stops.forEach((s) => { s.hidden = false; s.addEventListener('click', () => hold(!still)); });
+  stops.forEach((s) => { s.hidden = s.disabled = false; s.addEventListener('click', () => hold(!still)); }); hold(false);
   const picture = (el) => `${el.dataset.world}${el.clientWidth}x${el.clientHeight}`;
   const tick = (now) => {
     requestAnimationFrame(tick); const dt = Math.min(60, now - last); last = now; if (!host || !seen.get(host) || document.hidden) return; if (still) { held += dt; if (drawn === picture(host)) return; }
@@ -81,7 +81,14 @@ async function live() {
   };
   requestAnimationFrame(tick);
 }
-// The still pictures are enough for anyone who has asked for less motion or less data, or is on a very slow line.
+// The still pictures are enough for anyone who has asked for less motion or less data, or is on a very slow line:
+// they get the button that starts the world, and nothing is fetched or moves until they press it.
 // Otherwise the world comes after the page: fetched and built in the browser's quiet moments.
 const line = navigator.connection;
 if (!calm && !line?.saveData && !/2g/.test(line?.effectiveType ?? '')) { const begin = () => live().catch(() => {}); if (document.readyState === 'complete') begin(); else addEventListener('load', begin); }
+else {
+  const starts = $$('.stop'), once = new AbortController();
+  // Without WebGL (Lockdown Mode, for one) nothing can move, and the buttons go away again.
+  const start = async () => { once.abort(); starts.forEach((s) => { s.disabled = true; }); await live().catch(() => {}); starts.forEach((s) => { if (s.disabled) s.hidden = true; }); };
+  starts.forEach((s) => { s.textContent = s.dataset.go; s.hidden = false; s.addEventListener('click', start, { signal: once.signal }); });
+}
