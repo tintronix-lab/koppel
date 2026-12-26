@@ -162,7 +162,8 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
   FAQPage repeats Frågor och svar word for word, so change both together. Each topic page has its own FAQPage
   and BreadcrumbList.
 - `python3 tools/check_site.py` checks that every internal link, image and anchor resolves, that each page has
-  one h1, and that every JSON-LD block parses.
+  one h1, and that every JSON-LD block parses. It also fails when `integritet.html` and `privacy.html` differ in the
+  number of sections or table rows, and when a page other than `villkor.html` has a placeholder (`class="ph"`).
 
 Packages for hundvakter (dog walkers) (39/89/179 kr a month, fee 12/10/8 %) follow ADR 0053 in the app repo.
 
