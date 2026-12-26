@@ -2,27 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
 <loc>https://koppel.nu/</loc>
-<lastmod>2026-12-22</lastmod>
+<lastmod>2026-12-27</lastmod>
 <xhtml:link rel="alternate" hreflang="sv" href="https://koppel.nu/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://koppel.nu/en/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://koppel.nu/"/>
 </url>
 <url>
 <loc>https://koppel.nu/en/</loc>
-<lastmod>2026-12-22</lastmod>
+<lastmod>2026-12-27</lastmod>
 <xhtml:link rel="alternate" hreflang="sv" href="https://koppel.nu/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://koppel.nu/en/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://koppel.nu/"/>
 </url>
 <url><loc>https://koppel.nu/hundvakt/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://koppel.nu/hundpromenad/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://koppel.nu/hunddagis/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://koppel.nu/hundapp/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://koppel.nu/bli-hundvakt/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://koppel.nu/sa-funkar-det/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://koppel.nu/priser/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://koppel.nu/trygghet/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://koppel.nu/vanliga-fragor/</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://koppel.nu/hundpromenad/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://koppel.nu/hunddagis/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://koppel.nu/hundapp/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://koppel.nu/bli-hundvakt/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://koppel.nu/sa-funkar-det/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://koppel.nu/priser/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://koppel.nu/trygghet/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://koppel.nu/vanliga-fragor/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://koppel.nu/hundvakt/bromma/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://koppel.nu/hundvakt/hagersten/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://koppel.nu/hundvakt/kungsholmen/</loc><lastmod>2026-12-22</lastmod></url>
@@ -37,7 +37,7 @@
 <url><loc>https://koppel.nu/hundvakt/vasastan/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://koppel.nu/hundvakt/vallingby/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://koppel.nu/hundvakt/ostermalm/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://koppel.nu/pitch.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://koppel.nu/pitch.html</loc><lastmod>2026-12-27</lastmod></url>
 <url>
 <loc>https://koppel.nu/integritet.html</loc>
 <lastmod>2026-12-25</lastmod>
@@ -54,7 +54,7 @@
 </url>
 <url><loc>https://koppel.nu/villkor.html</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://koppel.nu/villkor-foretag.html</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://koppel.nu/tillganglighet.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://koppel.nu/tillganglighet.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://koppel.nu/press/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://koppel.nu/hittad/</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
 </urlset>

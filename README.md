@@ -18,7 +18,7 @@ Koppel finns i hela Stockholms län: i App Store för iPhone, iPad och Mac med A
 | **Smart matchning** | Hundens storlek, energi och dragkraft matchas mot hundvaktens takt och vana. |
 | **Promenad i realtid** | Se var hunden är, få en bild under vägen och en rapport när promenaden är klar. |
 | **Betyg** | Hundägare betygsätter med 1–5 stjärnor efter varje bokning. Bara den som har bokat kan lämna betyg. |
-| **Hunddagis** | Dagens rapport med bilder, in- och utcheckning och lediga platser nära dig. |
+| **Hunddagis** | Dagens rapport med bilder, in- och utcheckning och lediga platser nära dig. Är det fullt kan du fråga om att stå i kö. |
 | **Veterinär** | Boka tid, dela journalen före besöket och få vaccinationsintyget direkt i hundpasset. |
 | **Försäkring** | Se din försäkring, anmäl skada med kvittot bifogat och följ ärendet i appen. |
 | **Efterlysning** | Har en hund sprungit iväg? Larma alla i närheten på en gång. |
@@ -59,7 +59,7 @@ För att få betalt via Koppel behöver hundvakten F-skatt.
 - **Försäkring:** promenaderna är inte försäkrade genom Koppel. Kolla att din hemförsäkring eller hundförsäkring gäller.
 - **Skydd för unga:** från 15 år med vårdnadshavarens godkännande och full insyn. Från 18 år på egen hand.
 - **Nödknapp** som ringer 112 under promenaden.
-- **Din data stannar i EU.** Platsdata bara under promenaden, och allt lagras enligt GDPR.
+- **Din data stannar i EU.** Rutten följs bara under promenaden, och allt lagras enligt GDPR.
 
 ## Byggd för alla
 
@@ -74,6 +74,8 @@ Hunddagis, pensionat, hundvaktsföretag och veterinärkliniker möter sina kunde
 | **Brons** | 249 kr per månad (2 490 kr per år) | Kort i appen med lediga dagar och pris, ansökan och bokning direkt i kortet, hundpass och vaccinationer när ägaren delar dem, meddelanden, dagsrapporter och kalender. |
 | **Silver** | 449 kr per månad (4 490 kr per år) | Allt i brons, en stor bild, tre höjdpunkter, egen beskrivning och märket Silvermedlem. |
 | **Guld** | 699 kr per månad (6 990 kr per år) | Allt i silver, upp till tre bilder, lediga platser per dag, vanliga frågor och märket Guldmedlem. |
+
+Dessutom: kö till fast plats, klippkort och incheckning utan nät för hunddagis, kalender för kliniker, dagen och veckan för hundvaktsföretag, och notiser i webbläsaren.
 
 Ingen provision på bokningar: hundägaren betalar bokningsavgiften. Klinikkedjor: pris på förfrågan. Försäkringsbolag: partneravtal. Hundvaktsföretag får lägre avgift per bokning ju högre paket: 15 % utan paket, 12 % brons, 10 % silver, 8 % guld.
 
@@ -152,7 +154,10 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
   - https://koppel.nu/integritet
   - https://koppel.nu/privacy
   Use these as the privacy policy URL in App Store Connect and Google Play.
-- `villkor.html`, `tillganglighet.html`: terms and accessibility.
+- `villkor.html`, `tillganglighet.html`: terms and accessibility. The accessibility statement describes the app as it is
+  (`docs/accessibility-audit.md` in the app repo): update it and its date after each check.
+- `404.html`: what GitHub Pages shows for an address that does not exist, at any depth, so all its links start with `/`.
+  Not in the sitemap. It has the same header and footer as the topic pages.
 - Topic pages in Swedish, one folder each, sharing `assets/landing.css` and the home page's header and footer:
   `hundvakt/`, `hundpromenad/`, `hunddagis/`, `hundapp/`, `bli-hundvakt/`. Which search terms each page answers
   is in `docs/seo-2026-12.md`. Facts only from the site and the app's docs; no ratings in structured data.
