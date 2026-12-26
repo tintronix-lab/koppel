@@ -59,7 +59,7 @@ För att få betalt via Koppel behöver hundvakten F-skatt.
 - **Försäkring:** promenaderna är inte försäkrade genom Koppel. Kolla att din hemförsäkring eller hundförsäkring gäller.
 - **Skydd för unga:** från 15 år med vårdnadshavarens godkännande och full insyn. Från 18 år på egen hand.
 - **Nödknapp** som ringer 112 under promenaden.
-- **Din data stannar i EU.** Rutten följs bara under promenaden, och allt lagras enligt GDPR.
+- **Dina uppgifter lagras på en server inom EU.** Rutten följs bara under promenaden.
 
 ## Byggd för alla
 
@@ -77,7 +77,7 @@ Hunddagis, pensionat, hundvaktsföretag och veterinärkliniker möter sina kunde
 
 Dessutom: kö till fast plats, klippkort och incheckning utan nät för hunddagis, kalender för kliniker, dagen och veckan för hundvaktsföretag, och notiser i webbläsaren.
 
-Ingen provision på bokningar: hundägaren betalar bokningsavgiften. Klinikkedjor: pris på förfrågan. Försäkringsbolag: partneravtal. Hundvaktsföretag får lägre avgift per bokning ju högre paket: 15 % utan paket, 12 % brons, 10 % silver, 8 % guld.
+Ingen provision på bokningar: hundägaren betalar bokningsavgiften. Klinikkedjor: pris på förfrågan. Försäkringsbolag: partneravtal. Hundvaktsföretag får lägre avgift per bokning ju högre paket: 15 % utan paket, 12 % brons, 10 % silver, 8 % guld. Den lägre avgiften gäller när Koppel har kontrollerat företagets tillstånd.
 
 **Grundare i Stockholm:** brons är gratis fram till sex månader efter lanseringen, och priset 249 kr är sedan låst.
 
