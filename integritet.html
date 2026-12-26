@@ -25,7 +25,10 @@ header{padding:1.25rem 0}
 .brand img{width:2.25rem;height:2.25rem}
 h1{font-weight:800;font-size:clamp(2.2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .5rem}
 h2{font-weight:800;font-size:1.45rem;line-height:1.2;margin:2.25rem 0 .5rem}
+h3{font-weight:800;font-size:1.2rem;line-height:1.25;margin:1.75rem 0 .4rem}
 .updated{color:#4A5A50;margin:0 0 1.5rem}
+.toc ul{list-style:none;margin:0;padding:0}.toc a{display:inline-block;padding:.5rem 0}
+@media (min-width:40rem){.toc ul{columns:2;column-gap:2rem}.toc li{break-inside:avoid}}
 table{border-collapse:collapse;width:100%;font-size:1rem;margin:.5rem 0}
 .table-wrap{overflow-x:auto}
 @media (max-width:30rem){table,tbody,tr,td,th{display:block}tr:first-child{display:none}tr{border-bottom:1px solid #DCE3DA;padding:.5rem 0}td,th{border:0;padding:.15rem 0}td:first-child{font-weight:700}}
@@ -38,99 +41,140 @@ footer{margin-top:3.5rem;padding:1.5rem 0 3rem;border-top:1px solid #DCE3DA;colo
 <header style="display:flex;justify-content:space-between;align-items:center"><a class="brand" href="./" aria-label="Koppel, till startsidan"><img src="assets/logo.svg" alt="" width="120" height="79" style="width:120px;height:auto"></a><a href="privacy.html" lang="en" hreflang="en">In English</a></header>
 <main>
   <h1>Integritetspolicy</h1>
-  <p class="updated">Gäller från 25 december 2026.</p>
+  <p class="updated">Gäller från 27 december 2026.</p>
+  <p><strong>Nytt den 27 december 2026:</strong> sidan berättar mer om vilka tjänster som får uppgifter, om din adress och koder till hemmet, om hunddagis och veterinär, om säkerhetskopior och om vad som finns kvar när du tar bort hunden eller kontot. Högst upp finns nu en kort version.</p>
 
   <p>Koppel hjälper dig med allt runt din hund: promenader med grannar, hundpasset, hunddagis, veterinär och försäkring. Här står vilka uppgifter vi behandlar, varför, hur länge vi sparar dem och vad du kan göra.</p>
 
-  <h2>Vem ansvarar</h2>
+  <h2 id="kort-sagt">Kort sagt</h2>
+  <ul>
+    <li><strong>Vad vi sparar:</strong> det du skriver om dig och din hund, och dina promenader, bokningar och betalningar.</li>
+    <li><strong>Vem som ser det:</strong> du väljer vem som får se hundpasset. De du bokar ser det de behöver. Koppels personal kan se konton och bokningar för att hjälpa dig.</li>
+    <li><strong>Vi säljer aldrig dina uppgifter.</strong></li>
+    <li><strong>Var:</strong> på en server inom EU. Några tjänster, till exempel för kartor och kortbetalning, får det de behöver. En del av dem är amerikanska.</li>
+    <li><strong>Hämta eller radera allt:</strong> det gör du själv i Profil, under Integritet och data. En del finns kvar efteråt, till exempel kvitton. <a href="#ta-bort">Se vad som finns kvar</a>.</li>
+    <li><strong>Frågor?</strong> Skriv till <a href="mailto:support@koppel.nu">support@koppel.nu</a>.</li>
+  </ul>
+
+  <nav class="toc" aria-labelledby="innehall">
+  <h2 id="innehall">På den här sidan</h2>
+  <ul>
+    <li><a href="#ansvarig">Vem ansvarar</a></li>
+    <li><a href="#inloggning">Hur du loggar in</a></li>
+    <li><a href="#vem-ser">Vem som ser vad</a></li>
+    <li><a href="#delade-sidor">Sidor som alla med länken kan öppna</a></li>
+    <li><a href="#uppgifter">Vilka uppgifter och varför</a></li>
+    <li><a href="#egna-promenader">Dina egna promenader</a></li>
+    <li><a href="#rapportkarta">Promenadrapportens karta</a></li>
+    <li><a href="#utan-uppkoppling">Promenader utan uppkoppling</a></li>
+    <li><a href="#nycklar">Nycklar och koder till hemmet</a></li>
+    <li><a href="#familj">Familj</a></li>
+    <li><a href="#hittad-hund">När någon hittar en hund</a></li>
+    <li><a href="#dagis">Hunddagis och hundpensionat</a></li>
+    <li><a href="#veterinar">Veterinär</a></li>
+    <li><a href="#apple-halsa">Apple Hälsa</a></li>
+    <li><a href="#appnotiser">Notiser i appen</a></li>
+    <li><a href="#webbnotiser">Notiser i webbläsaren</a></li>
+    <li><a href="#unga">Barn och unga</a></li>
+    <li><a href="#skatteuppgifter">Hundvakter: adress och personnummer till Skatteverket</a></li>
+    <li><a href="#fskatt">F-skatt för hundvakter</a></li>
+    <li><a href="#arbete">Du som arbetar i en verksamhet i Koppel Företag</a></li>
+    <li><a href="#anmalningar">Anmälan på koppel.nu och inbjudningar</a></li>
+    <li><a href="#personalen">Koppels personal</a></li>
+    <li><a href="#var">Var uppgifterna finns</a></li>
+    <li><a href="#sakerhetskopior">Säkerhetskopior</a></li>
+    <li><a href="#ta-bort">När du tar bort hunden eller kontot</a></li>
+    <li><a href="#rattigheter">Dina rättigheter</a></li>
+    <li><a href="#andringar">Ändringar</a></li>
+  </ul>
+  </nav>
+
+  <h2 id="ansvarig">Vem ansvarar</h2>
   <p>Raztech Innovations AB (org.nr 559513-1664, Studievägen 5, 191 50 Sollentuna) är personuppgiftsansvarig. Frågor om dina uppgifter: <a href="mailto:support@koppel.nu">support@koppel.nu</a>.</p>
 
-  <h2>Hur du loggar in</h2>
+  <h2 id="inloggning">Hur du loggar in</h2>
   <p>Du loggar in med Apple eller Google. Vi får då ett konto-id och din e-postadress (med Apple kan det vara en vidarebefordrande adress som Apple skapar), och ibland ditt namn. Vi får aldrig ditt lösenord. Efter första inloggningen anger du själv förnamn och födelseår.</p>
 
-  <h2>Vilka uppgifter och varför</h2>
+  <h2 id="vem-ser">Vem som ser vad</h2>
+  <p>Hundpasset delas bara med de personer och företag du själv väljer, för de delar du väljer, och du kan när som helst ta tillbaka delningen. Varje gång ett företag öppnar passet syns det för dig i appen. Frågar du en hundvakt om en promenad ser hen, och vårdnadshavaren om hundvakten är under 18, hundens storlek, hur den är att gå med, dina tips, din vanliga mötesplats och ditt ungefärliga område. Hälsan ser hen bara om du har delat den. Annonserade promenader visar en offentlig mötesplats och ett ungefärligt område, aldrig en hemadress.</p>
+
+  <h2 id="delade-sidor">Sidor som alla med länken kan öppna</h2>
+  <p>De här sidorna finns bara om du själv skapar dem. Den som har länken kan läsa dem utan att logga in.</p>
+  <ul>
+    <li><strong>Hundvaktens sida:</strong> den är av från början, och du måste ha fyllt 18. Den visar ditt förnamn, ett ungefärligt område med en karta, din presentation, dina tjänster och priser, ditt betyg, ditt paket, hur du loggar in, att Koppel har godkänt kontot, när din F-skatt kontrollerades, hur många promenader du har gått i Koppel och hur många hundägare som har bokat dig igen. Den visar aldrig ditt efternamn, din adress, dina kontaktuppgifter eller bilder. När du stänger av sidan går den inte att öppna.</li>
+    <li><strong>Mitt hundintyg:</strong> ett intyg för hundvakter, till exempel till en jobbansökan. Det visar ditt förnamn, om du är 15&ndash;17 år eller över 18, hur du loggar in, hur många promenader, hundar och hundägare du har gått för, och ditt betyg. Du kan dra tillbaka länken. Är du under 18 får din vårdnadshavare veta att länken finns och kan dra tillbaka den.</li>
+    <li><strong>Hundägarens rader i ett intyg:</strong> har du bokat en hundvakt kan du skriva några rader till hens intyg. De visas med ditt förnamn, bara om du säger ja, och du kan ta tillbaka dem.</li>
+    <li><strong>Efterlysning:</strong> hundens ägare kan skapa en länk att sprida. Sidan visar hundens namn, ras, utseende och bild, var och när den senast sågs, och det ägaren har skrivit. Den visar aldrig ägarens namn eller adress.</li>
+  </ul>
+
+  <h2 id="uppgifter">Vilka uppgifter och varför</h2>
   <div class="table-wrap" role="region" aria-label="Uppgifter, varför och hur länge" tabindex="0">
   <table>
     <tr><th>Uppgift</th><th>Varför</th><th>Hur länge</th></tr>
     <tr><td>Förnamn, födelseår, e-post, inloggningssätt</td><td>Ditt konto, och åldersreglerna för hundvakter under 18</td><td>Så länge du har kontot</td></tr>
-    <tr><td>Ditt område, avrundat till ungefär 500 meter</td><td>Visa avstånd till hundvakter och promenader nära dig. Vi sparar aldrig din adress</td><td>Så länge du har kontot</td></tr>
-    <tr><td>Position och rutt under en pågående promenad</td><td>Trygghet: hundens ägare (och vårdnadshavare till en hundvakt under 18) kan följa promenaden</td><td>Exakta positioner raderas 30 dagar efter promenaden. En förenklad linje kan sparas i 12 månader. Sträcka och tid sparas</td></tr>
-    <tr><td>Hundpasset: chipnummer, vaccinationer, veterinär, försäkring</td><td>Hundens vård, och att dela med dem du väljer</td><td>Så länge hunden finns i Koppel</td></tr>
-    <tr><td>Meddelanden</td><td>Bestämma promenader</td><td>12 månader efter senaste meddelandet</td></tr>
+    <tr><td>Dagen då du räknas som 15 eller 18 år, om du själv anger din födelsedag det året</td><td>Åldersreglerna ska sluta gälla på rätt dag. Har du en vårdnadshavare i Koppel får hen veta att du har angett dagen</td><td>Tills året är slut</td></tr>
+    <tr><td>Din bild och det du skriver på din profil</td><td>Andra ser vem de möter. Är du under 18 ser bara du din bild. Hundvakter kan också slå på <a href="#delade-sidor">en egen sida på webben</a></td><td>Tills du tar bort det eller raderar kontot</td></tr>
+    <tr><td>Ditt område, avrundat till ungefär 500 meter</td><td>Visa avstånd till hundvakter och promenader nära dig. Området är aldrig din exakta adress. Adressen frågar vi bara efter när den behövs, till exempel om du <a href="#skatteuppgifter">får betalt som hundvakt</a> eller vill <a href="#nycklar">skriva in koder till hemmet</a></td><td>Så länge du har kontot</td></tr>
+    <tr><td>Position och rutt under en pågående promenad</td><td>Trygghet: hundens ägare (och vårdnadshavare till en hundvakt under 18) kan följa promenaden. Går hundvakten för ett hundvaktsföretag, och har sagt ja till det, ser också företaget var hen är medan promenaden pågår</td><td>Exakta positioner raderas 30 dagar efter promenaden. En förenklad linje kan sparas i 12 månader. Sträcka och tid sparas. Har något anmälts om promenaden sparas en kopia av rutten tills 90 dagar efter att ärendet är avslutat</td></tr>
+    <tr><td>Promenader utan uppkoppling: rutten, tiderna och fotona</td><td>Du kan gå ut också där det inte finns täckning. <a href="#utan-uppkoppling">Läs mer</a></td><td>På telefonen tills promenaden har skickats till Koppel, och högst omkring 30 dagar</td></tr>
+    <tr><td>Hundens GPS-halsband, om du kopplar ett: vilket det är, batteriet, när det senast hördes av, och positioner under promenader och medan hunden är efterlyst</td><td>Se var hunden är, och hitta en hund som har sprungit bort. Är hunden efterlyst ser andra bara ett område på ungefär 300 meter</td><td>Positionerna raderas 30 dagar efter promenaden, eller 30 dagar efter att hunden är hittad</td></tr>
+    <tr><td>Efterlysning: var och när hunden senast sågs, och tips från andra</td><td>Hitta hunden. De som är i närheten får en notis. Du kan också <a href="#delade-sidor">dela en sida</a> som alla med länken kan öppna</td><td>30 dagar efter att hunden är hittad</td></tr>
+    <tr><td>Meddelande från den som hittar en hund och skannar brickan: text, plats, och telefon eller e-post om hen vill</td><td>Hunden ska komma hem. <a href="#hittad-hund">Läs mer</a></td><td>Kontakten och platserna i 30 dagar, texten i 12 månader</td></tr>
+    <tr><td>Hundpasset: chipnummer, vaccinationer, veterinär, försäkring</td><td>Hundens vård, och att dela med dem du väljer</td><td>Så länge hunden finns i Koppel. <a href="#ta-bort">Så tar du bort hunden</a></td></tr>
+    <tr><td>Hundens medicinschema: medicinen, hur mycket, tiderna, och när och av vem en dos gavs</td><td>Ni som delar hunden kan ge rätt sak vid rätt tid. Bara hundens egna ägare och familjens vuxna ser det. En klinik ser doserna bara om du väljer det. <a href="#veterinar">Läs mer</a></td><td>Så länge hunden finns i Koppel, eller tills du tar bort medicinen</td></tr>
+    <tr><td>&rdquo;Vem har tittat&rdquo;: vem som har öppnat hundens uppgifter, och när</td><td>Du ska kunna se vem som har läst</td><td>24 månader</td></tr>
+    <tr><td>Meddelanden om bokade promenader och i promenadgrupper</td><td>Bestämma promenader</td><td>12 månader efter senaste meddelandet</td></tr>
+    <tr><td>Meddelanden mellan dig och Koppels support</td><td>Hjälpa dig</td><td>24 månader</td></tr>
+    <tr><td>Notiserna i Inkorgen</td><td>Berätta vad som har hänt</td><td>6 månader när du har läst dem, annars högst 12 månader</td></tr>
+    <tr><td>Träffar du ordnar eller anmäler dig till, med meddelandena om dem</td><td>Hundägare kan ses</td><td>12 månader efter träffen</td></tr>
+    <tr><td>Bokade promenader: dag, tid, pris, hundvaktens rapport och foton</td><td>Promenaden du har bokat eller gått</td><td>Så länge du har kontot. Efter det finns bokningen kvar. <a href="#ta-bort">Läs mer</a></td></tr>
+    <tr><td>Kontaktperson vid nödfall, om du lägger in en: namn och telefonnummer. Fråga personen först</td><td>Någon att ringa om det händer något. Hundvakten ser det bara medan promenaden pågår. Ett dagis eller pensionat ser den du har skrivit in hos dem</td><td>Tills du tar bort den eller raderar kontot. Hos ett dagis eller pensionat, se <a href="#dagis">Hunddagis och hundpensionat</a></td></tr>
+    <tr><td>Hundvakter: tider då du kan ta promenader, och om du är tillgänglig nu</td><td>Ägare i närheten ser vem som kan. De ser tiden och ett ungefärligt avstånd, aldrig var du är</td><td>Tills tiden har gått, eller du tar bort den</td></tr>
     <tr><td>Betyg och omdömen</td><td>Trygghet när du väljer hundvakt</td><td>Stjärnorna sparas utan namn om kontot raderas</td></tr>
     <tr><td>Betalningar och utbetalningar</td><td>Bokningar och de uppgifter bokföringslagen och lagen om plattformsrapportering (DAC7) kräver</td><td>Så länge lagen kräver</td></tr>
-    <tr><td>Hundvakter: att du har F-skatt (enskild firma eller bolag, ett bolags organisationsnummer, när du uppgav det) och Koppels kontroller av den (när och med vilket resultat; en kontroll gäller en månad). <a href="#fskatt">Läs mer</a></td><td>Bara den som har F-skatt kan få betalt via Koppel (skatteförfarandelagen; avtalet med dig)</td><td>Som uppgifterna till Skatteverket (DAC7)</td></tr>
-    <tr><td>Hunddagis, veterinärbesök, intyg, försäkringsärenden</td><td>Tjänsterna du använder med dem du har valt</td><td>Se respektive tjänst i appen</td></tr>
+    <tr><td>Hundvakter som får betalt: Koppels faktura för avgiften varje månad om du är momsregistrerad, annars en avräkning. Där står ditt namn, dagar, hundarnas namn och belopp. På en faktura står också adress och momsnummer</td><td>Koppels bokföring, och din egen</td><td>Finns kvar i bokföringen, också när kontot har raderats</td></tr>
+    <tr><td>Hundvakter som får betalt: namn, adress, personnummer eller samordningsnummer, och födelsedatum. <a href="#skatteuppgifter">Läs mer</a></td><td>Koppels rapport till Skatteverket om vad du har tjänat (DAC7)</td><td>Så länge du har kontot. Har du tjänat pengar via Koppel sparas de sedan till och med den 31 december sju år efter det år då du raderar kontot</td></tr>
+    <tr><td>Hundvakter: att du har F-skatt, och Koppels kontroller av den. <a href="#fskatt">Läs mer</a></td><td>Bara den som har F-skatt kan få betalt via Koppel (skatteförfarandelagen; avtalet med dig)</td><td>Så länge du har kontot. Kontrollerna, och intyget för varje bokning, finns kvar också när kontot har raderats</td></tr>
+    <tr><td>Nycklar och koder till hemmet, om du skriver in dem för ett hundvaktsföretag</td><td>Hundvakten ska komma in. <a href="#nycklar">Läs mer</a></td><td>Tills du tar bort dem. Vem som har haft nyckeln sparas i 24 månader, och den senaste raden så länge företaget och hunden finns i Koppel</td></tr>
+    <tr><td>Hunddagis och hundpensionat: ansökan, dagar, rapporter, foton, mat och medicin, vem som får hämta, och fakturor</td><td>Platsen eller vistelsen du har valt. <a href="#dagis">Läs mer</a></td><td>12 månader efter att platsen eller vistelsen är slut. Händelser, till exempel en skada, i 3 år. Fakturor finns kvar</td></tr>
+    <tr><td>Veterinär: besök, meddelanden, journal, intyg, kvitton och medicinplaner</td><td>Hundens vård hos kliniken du har valt. <a href="#veterinar">Läs mer</a></td><td>Så länge hunden finns i Koppel. Klinikens journal sparas i fem år</td></tr>
+    <tr><td>Försäkring och skadeanmälningar, med försäkringsbrev och kvitton</td><td>Hålla reda på försäkringen och skicka anmälan till bolaget du väljer</td><td>Så länge hunden finns i Koppel</td></tr>
     <tr><td>Promenadrapportens karta: en förenklad linje av rutten efter en bokad promenad, utan tider och utan början, slutet och områdena runt hemmen</td><td>Att du som ägare kan se promenaden du har betalat för. <a href="#rapportkarta">Läs mer</a></td><td>12 månader efter promenaden</td></tr>
-    <tr><td>Familj: vilka som är med, inbjudningskoder och promenadschemat (vems tur det är, flyttade och klara dagar). Ingen position</td><td>Dela hundarna och promenaderna i ett hushåll. <a href="#familj">Läs mer</a></td><td>Så länge familjen finns. En kod gäller i 7 dagar och kan användas en gång</td></tr>
+    <tr><td>Familj: vilka som är med, inbjudningskoder och promenadschemat (vems tur det är, flyttade och klara dagar). Ingen position</td><td>Dela hundarna och promenaderna i ett hushåll. <a href="#familj">Läs mer</a></td><td>Så länge familjen finns. Gamla dagar i schemat raderas efter 12 månader. En kod gäller i 7 dagar och kan användas en gång</td></tr>
     <tr><td>&rdquo;Orolig för hunden?&rdquo;: dina anteckningar om hur hunden mår, med foto om du vill, och klinikens telefonnummer</td><td>Skriva ner vad du ser och visa det för veterinären. Fotot delas aldrig med en klinik. Texten ser bara en klinik du har delat hundens hälsa med, och varje gång den läses loggas det</td><td>Tills du raderar anteckningen, eller så länge hunden finns i Koppel</td></tr>
     <tr><td>Promenadbehov: hund, datum, tid, längd, högsta pris om du anger det, en kort anteckning och ditt område avrundat till ungefär 500 meter</td><td>Hitta en hundvakt när sökningen inte hittar någon. Hundvakter ser stadsdelen och ett ungefärligt avstånd, aldrig ditt område. Hundvakter under 18 ser bara behov från ägare de har träffat, inom 2 km</td><td>Raderas 30 dagar efter sista datumet</td></tr>
     <tr><td>Bockar i livsfaslistan och listor du döljer. Hundens livsfas räknas fram i appen och sparas inte</td><td>En gemensam checklista för hundens ålder</td><td>Så länge hunden finns i Koppel</td></tr>
     <tr><td>Att en hund har gått bort, när och av vem det markerades</td><td>Stoppa påminnelser, planer och nya bokningar för hunden. Visas aldrig för andra</td><td>Så länge hunden finns i Koppel</td></tr>
     <tr><td>&rdquo;Där jag är nu&rdquo;: din position avrundad till ungefär 500 meter, när du själv väljer det</td><td>Visa hundvakter, promenader och annat nära där du är</td><td>Två timmar, eller tills du byter tillbaka till ditt område</td></tr>
     <tr><td>Nycklar för widgetarna på hemskärmen: bara en oläslig kontrollsumma, typ av enhet och när den skapades och användes</td><td>Att widgetarna kan visa det appen redan visar, utan att appen är öppen</td><td>Tills du stänger av dem i Profil, loggar ut på telefonen eller raderar kontot</td></tr>
+    <tr><td>Hundpasset i Apple Wallet, om du lägger det där, och kort som du delar med en hundvakt: en adress hos Apple för kortet</td><td>Kortet kan uppdateras. Ett delat kort visar det viktigaste om hunden, också allergier och medicin</td><td>Tills kortet tas bort ur Wallet. Ett delat kort slutar gälla när du stoppar det</td></tr>
+    <tr><td>Anmälningar och ärenden: vad som har anmälts, chatten och bilder från promenaden, och Koppels beslut</td><td>Trygghet, och att kunna hjälpa när något har hänt</td><td>Kopian av rutten raderas 90 dagar efter att ärendet är avslutat. Resten kan finnas kvar också när ett konto har raderats</td></tr>
+    <tr><td>Händelser i Koppel, till exempel att en promenad bokades. Aldrig texter, hälsa eller platser</td><td>Personalen kan hjälpa dig och hitta fel. <a href="#personalen">Läs mer</a></td><td>12 månader</td></tr>
+    <tr><td>Du som arbetar i en verksamhet: roll, schema, frånvaro och tider</td><td>Verksamheten kan planera arbetet. <a href="#arbete">Läs mer</a></td><td>24 månader för schema, frånvaro och tider</td></tr>
+    <tr><td>När du anmäler en verksamhet till Koppel Företag: kontaktperson, e-post, telefon, adress, organisationsnummer och tillstånd</td><td>Koppel kontrollerar verksamheten innan den syns i appen. <a href="#arbete">Läs mer</a></td><td>Så länge verksamheten finns i Koppel. Raderar du ditt konto tas kontaktpersonens namn, e-post och telefon bort</td></tr>
+    <tr><td>Kunder som ett företag själv har lagt in i sitt register: namn, e-post, telefon, hundens namn och ras, och företagets anteckning</td><td>Företaget kan bjuda in sina kunder till Koppel</td><td>90 dagar efter den första inbjudan om du inte svarar. Säger du nej tas e-post och telefon bort direkt. Säger du ja finns raden kvar tills företaget tar bort den</td></tr>
+    <tr><td>Företag som Koppel kontaktar: kontaktuppgifter som företaget själv har publicerat eller som står i bolagsregistret, och Koppels anteckningar om kontakten</td><td>Fråga om företaget vill vara med i Koppel</td><td>24 månader efter den senaste kontakten, om företaget inte har gått med. Namn, adress och telefon i appens lista över dagis och veterinärer finns kvar</td></tr>
     <tr><td>Förnamn, e-post och område från &rdquo;Vill du bli hundvakt?&rdquo; på koppel.nu</td><td>Mejla dig när promenaderna öppnar (ditt samtycke). <a href="#promenadvan">Läs mer</a></td><td>30 dagar efter mejlet, och högst 18 månader</td></tr>
     <tr><td>E-post, stad och (om du vill) roll från &rdquo;Ställ dig i kö&rdquo; på koppel.nu</td><td>Mejla dig när Koppel öppnar i din stad (ditt samtycke). <a href="#ko">Läs mer</a></td><td>30 dagar efter mejlet, när du ber oss, och högst 18 månader</td></tr>
   </table>
   </div>
 
-  <h2 id="promenadvan">Intresselistan för hundvakter</h2>
-  <p>Anmäler du dig under &rdquo;Vill du bli hundvakt?&rdquo; på koppel.nu sparar vi ditt förnamn, din e-postadress, området du valde och när du gav ditt samtycke. Inget mer. Du behöver inget konto.</p>
+  <h2 id="egna-promenader">Dina egna promenader</h2>
+  <p>När du själv går ut med hunden och startar en promenad i appen sparar Koppel hur du gick, så att du kan se promenaderna på kartan.</p>
   <ul>
-    <li><strong>Varför:</strong> för att bekräfta din anmälan med ett mejl direkt, mejla dig en gång när du kan börja gå med hundar i Koppel, och för att räkna hur många som anmält sig i varje område.</li>
-    <li><strong>Rättslig grund:</strong> ditt samtycke. Du kan ta tillbaka det när du vill genom att mejla <a href="mailto:support@koppel.nu">support@koppel.nu</a>, så tar vi bort dig från listan.</li>
-    <li><strong>Hur länge:</strong> vi tar bort uppgifterna 30 dagar efter att vi har mejlat dig, och senast 18 månader efter att du anmälde dig.</li>
-    <li><strong>Var:</strong> Raztech Innovations AB sparar uppgifterna på Koppels egen server inom EU, samma server som för appen.</li>
-    <li><strong>Vem ser dem:</strong> bara Koppels administratörer. Varje gång någon öppnar listan loggas det. Vi säljer aldrig listan och lämnar inte ut den.</li>
-    <li><strong>Mejlet:</strong> skickas från support@koppel.nu via Brevo (Brevo SAS, Frankrike, med servrar inom EU), som är personuppgiftsbiträde. Vi skickar ett mejl per person, så ingen ser någon annans adress. Mejlen har inga spårningspixlar och inga spårade länkar.</li>
-    <li><strong>Din IP-adress:</strong> används en kort stund för att stoppa upprepade anmälningar och sparas inte med anmälan.</li>
-  </ul>
-
-  <h2 id="ko">Kön till lanseringen</h2>
-  <p>Ställer du dig i kö under &rdquo;Ställ dig i kö&rdquo; på koppel.nu sparar vi din e-postadress, staden du väljer eller skriver, om du vill även om du är intresserad som hundägare, hundvakt eller företag, och när du gav ditt samtycke. Inget mer. Du behöver inget konto.</p>
-  <ul>
-    <li><strong>Varför:</strong> för att bekräfta att du står i kön med ett mejl direkt, mejla dig när Koppel öppnar i din stad, och för att räkna hur många som står i kö i varje stad.</li>
-    <li><strong>Rättslig grund:</strong> ditt samtycke. Du kan ta tillbaka det när du vill genom att mejla <a href="mailto:support@koppel.nu">support@koppel.nu</a>, så tar vi bort dig ur kön direkt.</li>
-    <li><strong>Hur länge:</strong> vi tar bort uppgifterna 30 dagar efter att vi har mejlat dig, när du ber oss, och senast 18 månader efter att du ställde dig i kö.</li>
-    <li><strong>Var:</strong> Raztech Innovations AB sparar uppgifterna på Koppels egen server inom EU, samma server som för appen.</li>
-    <li><strong>Vem ser dem:</strong> bara Koppels administratörer. Varje gång någon öppnar kön loggas det. Vi säljer aldrig kön och lämnar inte ut den.</li>
-    <li><strong>Mejlet:</strong> skickas från support@koppel.nu via Brevo (Brevo SAS, Frankrike, med servrar inom EU), som är personuppgiftsbiträde. Vi skickar ett mejl per person, så ingen ser någon annans adress. Mejlen har inga spårningspixlar och inga spårade länkar.</li>
-    <li><strong>Din IP-adress:</strong> används en kort stund för att stoppa upprepade anmälningar och sparas inte med anmälan.</li>
-  </ul>
-
-  <h2 id="inbjudan">Inbjudningar från Koppel</h2>
-  <p>Koppel kan bjuda in dig med ett mejl, till exempel om du har bett om en inbjudan eller känner till Koppel. Då sparar vi din e-postadress, ditt namn om vi fått det, vem på Koppel som skapade inbjudan och när, och om mejlet har skickats.</p>
-  <ul>
-    <li><strong>Varför:</strong> för att skicka inbjudan och öppna ditt konto direkt om du loggar in med samma e-postadress.</li>
-    <li><strong>Rättslig grund:</strong> berättigat intresse, och bara när personen på Koppel har bekräftat att du har bett om en inbjudan eller känner till Koppel. Det sparas vem som bekräftade och när.</li>
-    <li><strong>Hur länge:</strong> e-postadressen och namnet tas bort 30 dagar efter att inbjudan har gått ut eller använts.</li>
-    <li><strong>Mejlet:</strong> skickas från support@koppel.nu via Brevo (Brevo SAS, Frankrike, med servrar inom EU), som är personuppgiftsbiträde. Inga spårningspixlar och inga spårade länkar.</li>
-    <li><strong>Vill du inte ha fler mejl:</strong> varje mejl har en länk för att avregistrera dig. Då mejlar vi dig aldrig igen. För att komma ihåg det sparar vi bara en oläslig kontrollsumma av adressen, inte adressen själv.</li>
-  </ul>
-
-  <h2 id="grundare">Grundare i Koppel</h2>
-  <p>Skickar du formuläret under &rdquo;Bli grundare i Koppel&rdquo; på koppel.nu sparar vi verksamhetens namn och typ, ditt förnamn, din e-postadress, ditt telefonnummer om du skriver det, orten eller området, ditt meddelande om du skriver ett, och när du gav ditt samtycke. Du behöver inget konto.</p>
-  <ul>
-    <li><strong>Varför:</strong> för att höra av oss till dig om att bli grundare i Koppel Företag, och för att bekräfta med ett mejl direkt med en länk till anmälan av verksamheten.</li>
-    <li><strong>Rättslig grund:</strong> ditt samtycke. Du kan ta tillbaka det när du vill genom att mejla <a href="mailto:support@koppel.nu">support@koppel.nu</a>, så tar vi bort uppgifterna direkt.</li>
-    <li><strong>Hur länge:</strong> vi tar bort uppgifterna 12 månader efter att vi har kontaktat dig, när du ber oss, och senast 18 månader efter att du skickade formuläret.</li>
-    <li><strong>Var:</strong> Raztech Innovations AB sparar uppgifterna på Koppels egen server inom EU, samma server som för appen. Koppels support får också uppgifterna i ett mejl till support@koppel.nu.</li>
-    <li><strong>Vem ser dem:</strong> bara Koppels administratörer och support. Varje gång någon öppnar listan loggas det. Vi säljer aldrig uppgifterna och lämnar inte ut dem.</li>
-    <li><strong>Mejlet:</strong> skickas från support@koppel.nu via Brevo (Brevo SAS, Frankrike, med servrar inom EU), som är personuppgiftsbiträde. Inga spårningspixlar och inga spårade länkar.</li>
-    <li><strong>Din IP-adress:</strong> används en kort stund för att stoppa upprepade anmälningar och sparas inte med uppgifterna.</li>
-  </ul>
-
-  <h2 id="fskatt">F-skatt för hundvakter</h2>
-  <ul>
-    <li><strong>Vad:</strong> att du har F-skatt, om du har enskild firma eller bolag, ett bolags organisationsnummer och när du uppgav det, och när Koppels personal kontrollerade det i Skatteverkets offentliga register. Har du enskild firma är organisationsnumret ditt personnummer. Det sparas inte en gång till, utan Koppel använder personnumret du redan har lämnat i uppgifterna till Skatteverket (DAC7).</li>
-    <li><strong>Varför och rättslig grund:</strong> för att uppfylla avtalet med dig och Koppels skyldigheter enligt skattelagarna: bara hundvakter med F-skatt kan få betalt via Koppel.</li>
-    <li><strong>Vem ser det:</strong> du själv och Koppels administratörer. Varje gång en administratör ser ditt personnummer loggas det.</li>
-    <li><strong>Hur länge:</strong> lika länge som uppgifterna till Skatteverket. Koppel kontrollerar F-skatten varje månad och sparar varje kontroll. På hundägarens kvitto står ”Godkänd för F-skatt” under ditt namn.</li>
-    <li><strong>Om Koppel tillåter hundvakter utan F-skatt:</strong> Koppel kan senare tillåta betalning upp till 9 999 kr per hundägare och år utan F-skatt. Har en hundägare då betalat dig 1 000 kr eller mer under ett år, visar Koppel efter årets slut ditt namn och personnummer för just den hundägaren, så att hen kan lämna den kontrolluppgift som Skatteverket kräver. Rättslig grund: rättslig förpliktelse. Varje gång det visas loggas det, och du kan se det i din data från Koppel.</li>
+    <li><strong>Exakta positioner</strong> raderas 30 dagar efter promenaden.</li>
+    <li><strong>En förenklad linje</strong> av rutten sparas i 12 månader. Den har inga tider, och början, slutet och ett område runt ditt hem är borttagna. En kort promenad nära hemmet får därför ingen linje. Bara du som gick ser linjen. Hundens andra ägare ser kartan i 30 dagar.</li>
+    <li><strong>Området runt ditt hem:</strong> för att samma område ska döljas varje gång sparar vi ungefärliga mittpunkter för det, nära där promenaden började och slutade. De visas inte i appen, bara i din egen kopia från &rdquo;Hämta mina uppgifter&rdquo;, och raderas tillsammans med linjen.</li>
+    <li><strong>Datum, tid och sträcka</strong> sparas så länge promenaden finns kvar i Koppel. Hundens ägare ser dem.</li>
+    <li><strong>Vad vi använder dem till:</strong> att visa dina promenader och årets karta. Längre fram kan Koppel också ge råd om din hund, till exempel när hunden går mindre än den brukar, eller föreslå en runda som liknar dem du tycker om. Råden visas bara för hundens ägare. Bygger ett råd på din rutt visas det bara för dig.</li>
+    <li><strong>Rättslig grund:</strong> berättigat intresse. Du ska kunna se hundens promenader över ett helt år, och vi sparar så lite som möjligt för det.</li>
+    <li><strong>Du kan säga nej:</strong> stäng av &rdquo;Spara rutter i 12 månader&rdquo; i appen, under Profil och Integritet och data. Då raderas linjerna från dina egna promenader och inga nya sparas. Du kan också ta bort rutten från en enda promenad, eller mejla support@koppel.nu. Datum, tid och sträcka finns kvar, och även en runda som du själv har sparat från promenaden.</li>
+    <li><strong>Från vilken version:</strong> linjen sparas bara för promenader som startas i en version av appen som säger 12 månader. Startar du promenaden i en äldre version raderas hela rutten efter 30 dagar.</li>
+    <li><strong>Är du under 18 år</strong>, eller vet vi inte hur gammal du är, sparas ingen linje.</li>
   </ul>
 
   <h2 id="rapportkarta">Promenadrapportens karta</h2>
-  <p>Efter en bokad promenad ser hundens ägare rutten i promenadrapporten. Hundvaktens positioner raderas 30 dagar efter promenaden, som tidigare. Då sparar Koppel i stället en förenklad linje av rutten.</p>
+  <p>Efter en bokad promenad ser hundens ägare rutten i promenadrapporten. Hundvaktens positioner raderas 30 dagar efter promenaden. Då sparar Koppel i stället en förenklad linje av rutten.</p>
   <ul>
     <li><strong>Vad:</strong> linjen som ägaren såg den, förenklad till ungefär var 12:e meter, och dess längd. Början, slutet och områdena runt hundvaktens och ägarnas hem tas bort. Inga tider sparas, så linjen visar inte när någon var var eller hur fort det gick.</li>
     <li><strong>Varför och rättslig grund:</strong> att du som ägare kan se promenaden du har betalat för. Grunden är berättigat intresse.</li>
@@ -140,19 +184,62 @@ footer{margin-top:3.5rem;padding:1.5rem 0 3rem;border-top:1px solid #DCE3DA;colo
     <li><strong>Du som är hundvakt</strong> kan invända mot att linjen sparas genom att mejla support@koppel.nu. Då går vi igenom det och raderar linjerna om dina skäl väger tyngre.</li>
   </ul>
 
-  <h2 id="egna-promenader">Dina egna promenader</h2>
-  <p>När du själv går ut med hunden och startar en promenad i appen sparar Koppel hur du gick, så att du kan se promenaderna på kartan.</p>
+  <h2 id="utan-uppkoppling">Promenader utan uppkoppling</h2>
+  <p>Finns det ingen täckning kan promenaden sparas på telefonen tills den kan skickas till Koppel. Det gäller dina egna promenader från version 1.5 av appen, och bokade promenader från version 1.6.</p>
   <ul>
-    <li><strong>Exakta positioner</strong> raderas 30 dagar efter promenaden.</li>
-    <li><strong>En förenklad linje</strong> av rutten sparas i 12 månader. Den har inga tider, och början, slutet och ett område runt ditt hem är borttagna. En kort promenad nära hemmet får därför ingen linje. Bara du som gick ser linjen. Hundens andra ägare ser kartan i 30 dagar.</li>
-    <li><strong>Området runt ditt hem:</strong> för att samma område ska döljas varje gång sparar vi ungefärliga mittpunkter för det, nära där promenaden började och slutade. De visas inte i appen, bara i din egen kopia från &rdquo;Hämta mina data&rdquo;, och raderas tillsammans med linjen.</li>
-    <li><strong>Datum, tid och sträcka</strong> sparas så länge promenaden finns kvar i Koppel. Hundens ägare ser dem.</li>
-    <li><strong>Vad vi använder dem till:</strong> att visa dina promenader och årets karta. Längre fram kan Koppel också ge råd om din hund, till exempel när hunden går mindre än den brukar, eller föreslå en runda som liknar dem du tycker om. Råden visas bara för hundens ägare. Bygger ett råd på din rutt visas det bara för dig.</li>
-    <li><strong>Rättslig grund:</strong> berättigat intresse. Du ska kunna se hundens promenader över ett helt år, och vi sparar så lite som möjligt för det.</li>
-    <li><strong>Du kan säga nej:</strong> stäng av &rdquo;Spara rutter i 12 månader&rdquo; i appen, under Profil och Integritet och data. Då raderas linjerna från dina egna promenader och inga nya sparas. Du kan också ta bort rutten från en enda promenad, eller mejla support@koppel.nu. Datum, tid och sträcka finns kvar, och även en runda som du själv har sparat från promenaden.</li>
-    <li><strong>Från vilken version:</strong> linjen sparas bara för promenader som startas i en version av appen som säger 12 månader. Startar du promenaden i en äldre version raderas hela rutten efter 30 dagar.</li>
-    <li><strong>Är du under 18 år</strong>, eller vet vi inte hur gammal du är, sparas ingen linje.</li>
+    <li><strong>Vad:</strong> när promenaden började och slutade, rutten, markeringar, anteckning och foton. För att det ska gå att starta finns också en kopia av din profil, utan bild, och dina hundars namn på telefonen. En hundvakt har de närmaste två dygnens bokningar där: hundens och ägarens förnamn och tiden.</li>
+    <li><strong>Vem ser det:</strong> bara den som gick, och bara när hen är inloggad på den telefonen. När promenaden har skickats gäller samma regler som för andra promenader. Hundens ägare ser att en bokad promenad gjordes utan uppkoppling och när Koppel fick veta det.</li>
+    <li><strong>Hur länge:</strong> tills promenaden har skickats, eller tills du tar bort den från telefonen. Annars tas den bort omkring 30 dagar efter att promenaden började, när Koppel öppnas.</li>
+    <li><strong>Hundvakter under 18 år</strong> behöver uppkoppling för att starta, så att vårdnadshavaren får veta att promenaden har börjat.</li>
   </ul>
+
+  <h2 id="nycklar">Nycklar och koder till hemmet</h2>
+  <p>Går en hundvakt från ett hundvaktsföretag med din hund kan du skriva hur hen kommer in. Det är frivilligt.</p>
+  <ul>
+    <li><strong>Vad:</strong> portkod, larmkod, koden till ett nyckelskåp och var det sitter, uppgång, våning och namn på dörren, och anteckningar om överlämningen. Företaget kan också skriva upp vem som har din nyckel.</li>
+    <li><strong>Vem ser koderna:</strong> hundens vuxna ägare, och hundvakten som har promenaden, från en stund före promenaden tills den är slut. Varje gång syns under &rdquo;Vem har tittat&rdquo;. Företaget ser anteckningarna men aldrig koderna. En hundvakt under 18 ser larmkoden bara om du säger ja.</li>
+    <li><strong>Hur länge:</strong> tills du tar bort dem, eller tills hunden eller företaget tas bort ur Koppel. Vem som har haft nyckeln sparas i 24 månader, och den senaste raden längre än så.</li>
+  </ul>
+
+  <h2 id="familj">Familj</h2>
+  <p>I Familj kan ett hushåll dela sina hundar och promenader. Den som går med blir delägare till familjens hundar och ser deras pass, promenader och promenadschema. Bara den som är 18 år eller äldre skapar koder och bokar.</p>
+  <p>Hundarnas hälsa och försäkring är bara för de vuxna. En medlem under 18 år ser inte vaccinationer, veterinärbesök, anteckningar, foton eller försäkringar för familjens hundar, bara för sina egna. Är medlemmen ensam med hunden kan hen ändå ringa hundens klinik från &rdquo;Orolig för hunden?&rdquo;.</p>
+  <p>Den som lämnar familjen slutar vara delägare till hundar som bara kom via familjen.</p>
+  <p>En vuxen ägare kan också bjuda in en vän eller granne som &rdquo;Hjälper till med promenader&rdquo; med en hund. Hen ser hundens promenadschema med förnamnen på dem som går, och hundens namn, bild och hur den är på promenad. Hen ser inte hälsa, försäkring, chipnummer, adress eller era andra hundar. Bara vuxna kan hjälpa till, och du kan ta tillbaka det när du vill.</p>
+
+  <h2 id="hittad-hund">När någon hittar en hund</h2>
+  <p>Den som hittar en hund kan skanna hundens bricka och skriva till ägaren. Det behövs inget konto.</p>
+  <ul>
+    <li><strong>Vad vi sparar om dig som hittar:</strong> det du skriver, var hunden är, och ditt telefonnummer eller din e-post om du vill lämna det. Du kan också dela din position, avrundad till ungefär 50 meter, i högst 30 minuter i taget och bara medan sidan är öppen.</li>
+    <li><strong>Vem ser det:</strong> hundens ägare. Finns det en vuxen ägare är det bara de vuxna som ser hur de når dig och som svarar. Har en ung person hunden ensam svarar hen själv, och en vårdnadshavare som är godkänd i Koppel får veta det och kan läsa samtalet. Är hunden efterlyst och du har delat en position, ser också andra som är inloggade i Koppel och öppnar efterlysningen platsen, så som du skrev den, och när. De får inte din exakta position, ditt telefonnummer eller din e-post. Skriver du dem i texten om platsen döljs de automatiskt, men filtret kan missa något. Koppels moderatorer kan läsa ett samtal, och varje gång loggas.</li>
+    <li><strong>Hur länge:</strong> dina kontaktuppgifter och platserna raderas efter 30 dagar, texten efter 12 månader.</li>
+    <li><strong>Vad du får se:</strong> aldrig ägarens namn, adress eller nummer. Ägaren får veta att brickan har skannats.</li>
+    <li><strong>Din egen hunds bricka:</strong> skannar du den själv, inloggad på app.koppel.nu eller i appen från version 1.6, räknas det inte som en skanning och ingen får en notis.</li>
+  </ul>
+
+  <h2 id="dagis">Hunddagis och hundpensionat</h2>
+  <p>Ansöker du om en plats eller en vistelse delar du hundens grunduppgifter och vaccinationer med stället. Stället ser också hundens namn och bild, ditt förnamn och dagarna du vill ha. Resten av hundpasset, till exempel hälsan, ser de bara om du delar det.</p>
+  <ul>
+    <li><strong>Vad som sparas:</strong> dagar, in- och utcheckning, frånvaro, dagens rapport med foton, mat och medicin, meddelanden, avtal och fakturor. Lägger du in vem som får hämta hunden sparas hens förnamn, vem hen är, och telefon och bild om du vill. Du kan också skriva in en kontakt i nödfall, med förnamn och telefon. Fråga dem först.</li>
+    <li><strong>Provdag:</strong> bokar du en provdag kan du svara på frågor om hur hunden är med andra hundar och människor, vilken veterinär ni har, och om allergier och medicin. Du väljer vad du svarar på. Svaren om hälsan går bara att skicka om du delar hundens hälsa med dagiset.</li>
+    <li><strong>Kö till en plats:</strong> om dagiset har en kö ser du ditt eget nummer. Du ser aldrig andra ägare eller hundar i kön, och de ser inte dig. Dagiset ser hundens namn och bild, ditt förnamn och dagarna du vill ha. Att ställa sig i kön delar inget ur hundpasset. Det gör du först när du tackar ja till en plats.</li>
+    <li><strong>Klippkort:</strong> om dagiset säljer sådana sparas vem som köpte, antal dagar, pris och vilka dagar som har använts. Kortet raderas 12 månader efter att det är slut. Att en dag är betald sparas lika länge som platsen, så att den inte faktureras igen.</li>
+    <li><strong>Vem ser det:</strong> de som arbetar på stället. Hälsa och medicin ser bara den personal som får öppna hundpass, och bara medan du delar hundens hälsa med stället. Varje gång syns under &rdquo;Vem har tittat&rdquo;.</li>
+    <li><strong>På personalens egna enheter:</strong> har stället slagit på &rdquo;Checka in utan nät&rdquo; sparas dagens lista på personalens surfplatta, dator eller telefon, så att de kan ta emot hundarna när nätet är borta. Där står hundens namn, ägarnas förnamn, tider, mat och medicin, vem som får hämta (förnamn och vem hen är) och anteckningar om en vistelse på pensionat. Medicin står där bara medan du delar hundens hälsa med stället. Där finns aldrig telefonnummer, bilder, efternamn eller adresser. Hela dagens lista läses på en gång, och det syns under &rdquo;Vem har tittat&rdquo;. Listan tas bort när dagen är slut och när personen loggar ut. Är enheten avstängd då tas den bort nästa gång Koppel öppnas där. In- och utcheckningar som inte har skickats ligger kvar i högst 7 dagar, utan namn.</li>
+    <li><strong>I företagets egna system:</strong> företaget kan hämta uppgifter om sina bokningar och kunder till egna system eller som filer. De kopiorna finns hos företaget och raderas inte av Koppel.</li>
+    <li><strong>Hur länge:</strong> 12 månader efter att platsen eller vistelsen är slut. Det personalen skriver om en händelse, till exempel en skada, sparas i 3 år, också om du tar bort hunden. Fakturor finns kvar.</li>
+  </ul>
+
+  <h2 id="veterinar">Veterinär</h2>
+  <ul>
+    <li><strong>Vad som sparas:</strong> besöken du bokar, meddelanden, det kliniken skriver i journalen, intyg och kvitton. När du bokar ett besök delar du hundens grunduppgifter och vaccinationer med kliniken. Resten av hundpasset ser den bara om du delar det.</li>
+    <li><strong>Medicinplan:</strong> om kliniken använder det kan den efter ett besök skriva vilken medicin hunden ska ha, hur mycket och när. Hundens ägare läser planen och väljer själva om den ska in i medicinschemat. Familjens medlemmar under 18 ser den inte. Kliniken ser vad ni svarade, men inte vem av er som gjorde det.</li>
+    <li><strong>Om doserna är givna:</strong> det ser kliniken bara om du säger ja för just den medicinen. Då ser den om varje dos är given eller missad, högst 14 dagar bakåt, men aldrig vem som gav den och aldrig andra mediciner. Du kan ta tillbaka det när du vill. Varje gång kliniken tittar syns det under &rdquo;Vem har tittat&rdquo;.</li>
+    <li><strong>Hur länge:</strong> så länge hunden finns i Koppel. Klinikens journal, med medicinplanerna, sparas för kliniken i fem år från den sista anteckningen, också om du tar bort hunden eller kontot. Den är då inte längre kopplad till dig: där står hundens namn, ras, kön, födelseår och en del av chipnumret.</li>
+  </ul>
+
+  <h2 id="apple-halsa">Apple Hälsa</h2>
+  <p>Om du slår på "Spara promenader i Hälsa" i Profil sparar Koppel varje promenad som ett promenadpass i appen Hälsa på din iPhone: när den började och slutade och hur långt du gick, och vägen om du också slår på "Ta med vägen". Det sparas bara på din telefon och i Hälsa. Koppel läser ingenting från Hälsa och skickar inga uppgifter från Hälsa någonstans. Du kan stänga av det i Profil eller i appen Hälsa när du vill.</p>
 
   <h2 id="appnotiser">Notiser i appen</h2>
   <p>I appen för iPhone kan du få notiser om till exempel bokningar, promenader, dagis och påminnelser. De kommer bara om du svarar ja när telefonen frågar.</p>
@@ -160,7 +247,7 @@ footer{margin-top:3.5rem;padding:1.5rem 0 3rem;border-top:1px solid #DCE3DA;colo
     <li><strong>Vad:</strong> telefonens adress för notiser, när den sparades och senast uppdaterades. I 30 dagar sparar vi också vilken sorts notis det var och om den gick fram, så att supporten kan hjälpa dig. Notisens text sparas inte där.</li>
     <li><strong>Varför och rättslig grund:</strong> att visa notiserna du har bett om. Grunden är ditt samtycke. Du tar tillbaka det genom att stänga av notiserna i telefonens inställningar eller under Profil och Notiser.</li>
     <li><strong>Vem får uppgifterna:</strong> alla notiser till en iPhone går via Apple. Apple får telefonens adress, notisens text och när den skickas. Texten kan innehålla hundens namn och vad det gäller, och ibland en plats, ett företag eller ett belopp, men aldrig vad som står i ett meddelande. Visar du en pågående promenad eller dagisdag på låsskärmen går uppgifter som tider, sträcka och senaste händelse samma väg, men aldrig positionen. Apple är ett amerikanskt företag och kan behandla uppgifterna utanför EU.</li>
-    <li><strong>Hur länge:</strong> telefonens adress sparas tills du loggar ut i appen, raderar kontot eller Apple meddelar att den inte gäller längre.</li>
+    <li><strong>Hur länge:</strong> telefonens adress sparas tills du loggar ut i appen, raderar kontot eller Apple meddelar att den inte gäller längre. Loggar du ut på app.koppel.nu, eller i appen från version 1.6, tas adresserna bort för alla dina telefoner och webbläsare på en gång.</li>
   </ul>
 
   <h2 id="webbnotiser">Notiser i webbläsaren</h2>
@@ -170,37 +257,132 @@ footer{margin-top:3.5rem;padding:1.5rem 0 3rem;border-top:1px solid #DCE3DA;colo
     <li><strong>Varför och rättslig grund:</strong> att visa notiserna du har bett om. Grunden är ditt samtycke. Du tar tillbaka det genom att stänga av notiserna under Profil och Notiser.</li>
     <li><strong>Vem får uppgifterna:</strong> notiserna går via företaget bakom webbläsaren: Mozilla (Firefox), Google (Chrome med flera), Apple (Safari) eller Microsoft (Edge). De är amerikanska företag och kan behandla uppgifterna utanför EU. Texten är krypterad, så de kan inte läsa den. De ser webbläsarens adress, när en notis skickas och hur stor den är.</li>
     <li><strong>Hur länge:</strong> tills du stänger av notiserna, loggar ut i webbläsaren eller raderar kontot, och högst 180 dagar efter att Koppel senast öppnades i webbläsaren.</li>
+    <li><strong>Tar du bort en webbläsare, eller loggar ut,</strong> sparar vi en oläslig kontrollsumma av dess adress i ett år, eller tills du raderar kontot, så att notiserna inte slås på där igen av sig själva.</li>
+    <li><strong>I Koppel Företag</strong> slår du som arbetar i en verksamhet på verksamhetens notiser för sig. De visar bara verksamhetens namn och vad som har kommit, till exempel &rdquo;Ny ansökan om plats&rdquo;, aldrig en hund, en person eller vad någon har skrivit. Vi sparar vilka notiser som är på: dina egna, verksamhetens eller båda. De slutar när du loggar ut eller lämnar verksamheten.</li>
     <li><strong>Koppels personal</strong> ser inte uppgifterna i administrationen. Du ser själv vilka webbläsare som har notiser på under Profil och Notiser, och kan ta bort dem där.</li>
   </ul>
 
-  <h2 id="familj">Familj</h2>
-  <p>I Familj kan ett hushåll dela sina hundar och promenader. Den som går med blir delägare till familjens hundar och ser deras pass, promenader och promenadschema. Bara den som är 18 år eller äldre skapar koder och bokar.</p>
-  <p>Hundarnas hälsa och försäkring är bara för de vuxna. En medlem under 18 år ser inte vaccinationer, veterinärbesök, anteckningar, foton eller försäkringar för familjens hundar, bara för sina egna. Är medlemmen ensam med hunden kan hen ändå ringa hundens klinik från &rdquo;Orolig för hunden?&rdquo;.</p>
-  <p>Den som lämnar familjen slutar vara delägare till hundar som bara kom via familjen.</p>
+  <h2 id="unga">Barn och unga</h2>
+  <p>Du måste vara minst 13 år för att skapa ett konto. Hundvakter mellan 15 och 17 år behöver en vårdnadshavare som godkänner dem. Vårdnadshavaren ser deras meddelanden och får besked när en promenad börjar och slutar. Den första träffen sker alltid med hundens ägare på plats, i dagsljus.</p>
+  <p>Vi sparar bara födelseår. Året du fyller 15 eller 18 räknas du därför som yngre tills året är slut, om du inte själv anger att du har haft din födelsedag. När en hundvakt räknas som 18 kan vårdnadshavaren inte längre se meddelanden och promenader, och kopplingen mellan er raderas 12 månader senare.</p>
+  <p>Telefonnummer, e-postadresser, länkar och kontonamn döljs automatiskt i chattarna om promenader, träffar och promenadgrupper. Filtret kan missa något. Är någon i chatten under 18 får en godkänd vårdnadshavare och Koppels personal veta att något har dolts, men inte vad det var. Chattar med hunddagis och veterinär filtreras inte.</p>
 
-  <h2>Vem som ser vad</h2>
-  <p>Hundpasset delas bara med de personer och företag du själv väljer, för de delar du väljer, och du kan när som helst ta tillbaka delningen. Varje gång ett företag öppnar passet syns det för dig i appen. Annonserade promenader visar en offentlig mötesplats och ett ungefärligt område, aldrig en hemadress.</p>
+  <h2 id="skatteuppgifter">Hundvakter: adress och personnummer till Skatteverket</h2>
+  <p>Får du betalt för promenader i Koppel måste Koppel enligt lag berätta för Skatteverket vad du har tjänat (DAC7). Därför behöver vi några uppgifter innan din första utbetalning.</p>
+  <ul>
+    <li><strong>Vad:</strong> förnamn och efternamn, adress, personnummer eller samordningsnummer, och födelsedatum. Har du inget svenskt nummer sparas ditt utländska skattenummer och landet. Kontonumret lämnar du till Stripe, aldrig till Koppel.</li>
+    <li><strong>Vem ser dem:</strong> du själv, din vårdnadshavare om du är under 18, och Koppels administratörer. En administratör måste ha loggat in under de senaste 12 timmarna, och varje gång loggas. Skatteverket får dem en gång om året.</li>
+    <li><strong>Hur länge:</strong> så länge du har kontot. Raderar du kontot och har tjänat pengar via Koppel sparas de till och med den 31 december sju år efter det året. Annars raderas de direkt.</li>
+  </ul>
 
-  <h2>Var uppgifterna finns</h2>
-  <p>Uppgifterna lagras på en server inom EU hos one.com. Vi säljer aldrig dina uppgifter, och omdömen eller sökordning kan inte köpas. Statistiken om hur appen används innehåller inga personuppgifter.</p>
+  <h2 id="fskatt">F-skatt för hundvakter</h2>
+  <ul>
+    <li><strong>Vad:</strong> att du har F-skatt, om du har enskild firma eller bolag, ett bolags organisationsnummer och när du uppgav det, och när Koppels personal kontrollerade det i Skatteverkets offentliga register och med vilket resultat. Har du enskild firma är organisationsnumret ditt personnummer. Det sparas inte en gång till, utan Koppel använder personnumret du redan har lämnat i uppgifterna till Skatteverket (DAC7). För varje bokning sparas ett intyg om att du är godkänd för F-skatt, med ditt namn och hundägarens namn i Koppel.</li>
+    <li><strong>Varför och rättslig grund:</strong> för att uppfylla avtalet med dig och Koppels skyldigheter enligt skattelagarna: bara hundvakter med F-skatt kan få betalt via Koppel.</li>
+    <li><strong>Vem ser det:</strong> du själv och Koppels administratörer. På din profil, och på din egen sida på webben om du har slagit på den, står vilken månad Koppel kontrollerade din F-skatt. Intyget för en bokning finns med när hundägaren hämtar sina uppgifter. Där står hela ditt namn, och organisationsnumret om du har bolag. Varje gång en administratör ser ditt personnummer loggas det.</li>
+    <li><strong>Hur länge:</strong> så länge du har kontot. En kontroll gäller en månad, så Koppel kontrollerar varje månad och sparar varje kontroll. Kontrollerna och intygen finns kvar också när kontot har raderats. På hundägarens kvitto står ”Godkänd för F-skatt” under ditt namn, och organisationsnumret om du har bolag.</li>
+    <li><strong>Om Koppel tillåter hundvakter utan F-skatt:</strong> Koppel kan senare tillåta betalning upp till 9 999 kr per hundägare och år utan F-skatt. Har en hundägare då betalat dig 1 000 kr eller mer under ett år, visar Koppel efter årets slut ditt namn och personnummer för just den hundägaren, så att hen kan lämna den kontrolluppgift som Skatteverket kräver. Rättslig grund: rättslig förpliktelse. Varje gång det visas loggas det, och du kan se det i din data från Koppel.</li>
+  </ul>
+
+  <h2 id="arbete">Du som arbetar i en verksamhet i Koppel Företag</h2>
+  <ul>
+    <li><strong>Vad:</strong> att du är med i verksamheten och vilken roll du har. Använder verksamheten schema och stämpelklocka sparas också dina tider, raster, ändringar du ber om, och frånvaro. Frånvaron kan vara &rdquo;sjuk&rdquo;.</li>
+    <li><strong>Vem ser det:</strong> du själv och verksamhetens ägare och chefer. Dina kollegor ser bara vem som arbetar i dag, vilka tider och vem som är på plats, aldrig varför någon är borta.</li>
+    <li><strong>Hur länge:</strong> schema, frånvaro och tider i 24 månader, din roll så länge du är med i verksamheten.</li>
+    <li><strong>Är du hundvakt hos ett hundvaktsföretag</strong> ser företagets ägare och chefer ditt förnamn, om du är 15&ndash;17 år, sedan när du är med, hur många promenader du har gjort den här månaden och vilken avgift Koppel tar. Resten väljer du själv. Säger du ja till det ser de också när du är ledig eller tillgänglig och dina bokade promenader: tiden, hundens namn och bild, området men aldrig adressen, och var du är under promenaden. Vad du har tjänat och dina utbetalningar ser de bara om du säger ja till det också. Priset på företagets egna återkommande promenader ser de alltid. Du kan ta tillbaka båda när du vill. Är du under 18 får din vårdnadshavare veta vad du har sagt ja till.</li>
+    <li><strong>Anmäler du en verksamhet</strong> sparar vi kontaktpersonens namn, e-post och telefon, adressen, organisationsnumret, tillståndet och Koppels beslut. Har du enskild firma är organisationsnumret ditt personnummer. Kontaktuppgifterna ser du själv och Koppels personal. Tillståndet ser verksamhetens ägare och chefer och Koppels personal. Varje gång personalen öppnar en anmälan eller ett tillstånd loggas det.</li>
+    <li><strong>Notiser i webbläsaren:</strong> du slår själv på dem i varje webbläsare. Verksamhetens ägare ser inte vem som har dem på. Se <a href="#webbnotiser">Notiser i webbläsaren</a>.</li>
+  </ul>
+
+  <h2 id="anmalningar">Anmälan på koppel.nu och inbjudningar</h2>
+  <p>Du behöver inget konto. Det här gäller intresselistan, kön och grundare:</p>
+  <ul>
+    <li><strong>Rättslig grund:</strong> ditt samtycke. Du kan ta tillbaka det när du vill genom att mejla <a href="mailto:support@koppel.nu">support@koppel.nu</a>, så tar vi bort dina uppgifter direkt.</li>
+    <li><strong>Var:</strong> Raztech Innovations AB sparar uppgifterna på Koppels egen server inom EU, samma server som för appen.</li>
+    <li><strong>Vem ser dem:</strong> bara Koppels administratörer. Varje gång någon öppnar en lista loggas det. Vi säljer aldrig uppgifterna och lämnar inte ut dem.</li>
+    <li><strong>Mejlen:</strong> skickas från support@koppel.nu via Brevo (Brevo SAS, Frankrike, med servrar inom EU), som är personuppgiftsbiträde. Ingen ser någon annans adress. Mejlen har inga spårningspixlar och inga spårade länkar.</li>
+    <li><strong>Din IP-adress:</strong> används en kort stund för att stoppa upprepade anmälningar och sparas inte med anmälan.</li>
+  </ul>
+
+  <h3 id="promenadvan">Intresselistan för hundvakter</h3>
+  <ul>
+    <li><strong>Vad:</strong> ditt förnamn, din e-postadress, området du valde och när du gav ditt samtycke. Inget mer.</li>
+    <li><strong>Varför:</strong> för att bekräfta din anmälan med ett mejl direkt, mejla dig en gång när du kan börja gå med hundar i Koppel, och räkna hur många som anmält sig i varje område.</li>
+    <li><strong>Hur länge:</strong> 30 dagar efter att vi har mejlat dig, och högst 18 månader efter att du anmälde dig.</li>
+  </ul>
+
+  <h3 id="ko">Kön till lanseringen</h3>
+  <ul>
+    <li><strong>Vad:</strong> din e-postadress, staden, om du är intresserad som hundägare, hundvakt eller företag (om du vill berätta det), och när du gav ditt samtycke. Inget mer.</li>
+    <li><strong>Varför:</strong> för att bekräfta att du står i kön med ett mejl direkt, mejla dig när Koppel öppnar i din stad, och räkna hur många som står i kö i varje stad.</li>
+    <li><strong>Hur länge:</strong> 30 dagar efter att vi har mejlat dig, och högst 18 månader efter att du ställde dig i kö.</li>
+  </ul>
+
+  <h3 id="grundare">Grundare i Koppel</h3>
+  <ul>
+    <li><strong>Vad:</strong> verksamhetens namn och typ, ditt förnamn, din e-postadress, orten eller området, när du gav ditt samtycke, och telefonnummer och meddelande om du skriver det.</li>
+    <li><strong>Varför:</strong> för att höra av oss till dig om att bli grundare i Koppel Företag, och för att bekräfta med ett mejl direkt med en länk till anmälan av verksamheten.</li>
+    <li><strong>Vem ser dem:</strong> också Koppels support, som får uppgifterna i ett mejl till support@koppel.nu.</li>
+    <li><strong>Hur länge:</strong> 12 månader efter att vi har kontaktat dig, och högst 18 månader efter att du skickade formuläret.</li>
+  </ul>
+
+  <h3 id="inbjudan">Inbjudningar från Koppel</h3>
+  <p>Koppel kan bjuda in dig med ett mejl, till exempel om du har bett om en inbjudan eller känner till Koppel.</p>
+  <ul>
+    <li><strong>Vad:</strong> din e-postadress, ditt namn om vi fått det, vem på Koppel som skapade inbjudan och när, och om mejlet har skickats.</li>
+    <li><strong>Varför:</strong> för att skicka inbjudan och öppna ditt konto direkt om du loggar in med samma e-postadress.</li>
+    <li><strong>Rättslig grund:</strong> berättigat intresse, och bara när personen på Koppel har bekräftat att du har bett om en inbjudan eller känner till Koppel. Det sparas vem som bekräftade och när.</li>
+    <li><strong>Hur länge:</strong> e-postadressen och namnet tas bort 30 dagar efter att inbjudan har gått ut eller använts.</li>
+    <li><strong>Mejlet:</strong> skickas på samma sätt som ovan. Varje mejl har en länk för att avregistrera dig. Då mejlar vi dig aldrig igen. För att komma ihåg det sparar vi bara en oläslig kontrollsumma av adressen, inte adressen själv.</li>
+  </ul>
+
+  <h2 id="personalen">Koppels personal</h2>
+  <p>Koppels personal kan se konton, bokningar, betalningar och vilka hundar som finns, för att kunna hjälpa dig och hitta fel. Hundens hälsa och chipnummer finns inte i de listorna. När något har anmälts ser personalen det som hör till ärendet, till exempel chatten.</p>
+  <p>Öppnar någon i personalen en person, en promenad, en hund eller ett ärende loggas det i 12 månader. Den som slutar förlorar sin åtkomst direkt, och inbjudningar som ger tillgång till andras uppgifter slutar då att gälla.</p>
+
+  <h2 id="var">Var uppgifterna finns</h2>
+  <p>Uppgifterna lagras på en server inom EU hos one.com. Vi säljer aldrig dina uppgifter, och omdömen eller sökordning kan inte köpas. Statistiken om hur appen används skickas bara om du har sagt ja, och innehåller inte vem du är.</p>
   <p>Vi räknar också hur många som fortsätter använda Koppel, hur många borttappade hundar som kommer hem och vilka raser, åldrar och storlekar hundarna har. Vi ser bara antal, aldrig vem. Raser, åldrar och storlekar visas bara när minst tio olika ägare finns bakom siffran.</p>
   <p>De här tjänsterna utanför EU-servern får uppgifter, var och en för en enda sak. Slår du på notiser, se också <a href="#appnotiser">Notiser i appen</a> och <a href="#webbnotiser">Notiser i webbläsaren</a>.</p>
   <ul>
-    <li><strong>Kortbetalningar: Stripe</strong> (Stripe Payments Europe, Ltd., Irland). När du betalar en promenad skickar Koppel beloppet och betalningsraderna till Stripe, till exempel "Promenad med Molly, Sara" och "Koppels bokningsavgift". Raderna innehåller alltså hundens och hundvaktens förnamn i Koppel, och de syns på betalsidan och i Stripes kvitto. Kortuppgifterna skriver du direkt hos Stripe; Koppel ser dem aldrig. För uppgifter som betalningen själv kräver, till exempel kortet och kontroll mot bedrägerier, är Stripe självständigt personuppgiftsansvarig enligt sin egen integritetspolicy. Stripe kan föra över uppgifter till USA med EU:s standardavtalsklausuler.</li>
-    <li><strong>Kartor och adressförslag: Mapbox</strong> (Mapbox, Inc., USA), som är personuppgiftsbiträde. När du tittar på en karta i appen hämtas kartbilderna från Mapbox, som då ser din IP-adress. När ett företag skriver sin fakturaadress i Koppel Företag skickar Koppels server texten som skrivs till Mapbox för att få förslag på adresser; Mapbox ser då inte personens IP-adress. Överföringen till USA sker med EU:s standardavtalsklausuler i Mapbox avtal om personuppgiftsbehandling.</li>
+    <li><strong>Kortbetalningar: Stripe</strong> (Stripe Payments Europe, Ltd., Irland). När du betalar en promenad skickar Koppel beloppet och betalningsraderna till Stripe, till exempel "Promenad med Molly, Sara" och "Koppels bokningsavgift". Raderna innehåller alltså hundens och hundvaktens förnamn i Koppel, och de syns på betalsidan och i Stripes kvitto. Får du betalt som hundvakt öppnar Koppel ett konto för utbetalningar hos Stripe. Då skickar Koppel din e-postadress och ditt konto-id, och resten lämnar du direkt till Stripe. Kortuppgifterna skriver du direkt hos Stripe; Koppel ser dem aldrig. För uppgifter som betalningen själv kräver, till exempel kortet och kontroll mot bedrägerier, är Stripe självständigt personuppgiftsansvarig enligt sin egen integritetspolicy. Stripe kan föra över uppgifter till USA med EU:s standardavtalsklausuler.</li>
+    <li><strong>Kartor: OpenFreeMap</strong> (via Cloudflare, USA). Kartorna i appen för iPhone, och en del av kartorna på app.koppel.nu, hämtas från OpenFreeMap. OpenFreeMap och Cloudflare ser då din IP-adress och vilken del av kartan du tittar på. Rutten, hunden och ditt område ritas på din egen telefon eller dator och skickas inte dit.</li>
+    <li><strong>Kartor på webben och adressförslag: Mapbox</strong> (Mapbox, Inc., USA), som är personuppgiftsbiträde. På app.koppel.nu hämtas de andra kartorna som bilder från Mapbox. Mapbox ser då din IP-adress och det som bilden ska visa, till exempel linjen från en promenad, mötesplatser, ditt ungefärliga område eller platsen där någon har hittat din hund. Inga namn skickas med. När ett företag skriver sin fakturaadress i Koppel Företag skickar Koppels server texten som skrivs till Mapbox för att få förslag på adresser; Mapbox ser då inte personens IP-adress. Överföringen till USA sker med EU:s standardavtalsklausuler i Mapbox avtal om personuppgiftsbehandling.</li>
+    <li><strong>Söka plats i telefonen:</strong> när du söker en adress eller plats i appen svarar telefonens egen karttjänst, på iPhone Apples. Den får det du skriver, eller platsen när appen behöver ett namn på den. Öppnar du en plats i en annan karta, till exempel Apple Kartor, Google Maps eller OpenStreetMap, får den tjänsten platsen.</li>
+    <li><strong>Väder: SMHI.</strong> När appen visar vädret frågar din telefon eller webbläsare SMHI direkt. SMHI ser din IP-adress och platsen avrundad till ungefär en kilometer. Regnradarn är samma bild för alla och säger inget om var du är.</li>
+    <li><strong>Statistik och felrapporter: PostHog</strong> (med servrar inom EU). Vi frågar först, och inget skickas från din telefon eller webbläsare om du inte säger ja. Då skickas vilka delar av Koppel som används och när något går fel: inga namn, ingen plats och inget du skriver. PostHog får din IP-adress när uppgifterna skickas, men vi ber dem att inte ta reda på var du är. Du ändrar dig under Profil och Integritet och data, eller längst ned på sidan i Koppel Företag. När något går fel på Koppels egen server skickas en felrapport utan uppgift om vem det gällde.</li>
+    <li><strong>Prata in:</strong> när du pratar in en anteckning i appen för iPhone blir ljudet till text på telefonen. Ljudet sparas inte och lämnar inte telefonen. I webbläsaren är det webbläsarens egen tjänst som lyssnar, och ljudet kan då skickas till företaget bakom webbläsaren. Koppel får bara texten.</li>
+    <li><strong>Mejl: Brevo</strong> (Brevo SAS, Frankrike, med servrar inom EU), som är personuppgiftsbiträde. När Koppel mejlar dig, till exempel en faktura från ditt dagis, får Brevo din e-postadress och mejlets text.</li>
+    <li><strong>Webbplatsen koppel.nu: GitHub</strong> (USA). Sidorna på koppel.nu, som den här, hämtas från GitHub, som då ser din IP-adress. Appen, app.koppel.nu och det du sparar i Koppel finns inte där.</li>
     <li><strong>Kontroll av momsnummer: EU-kommissionens momsregister VIES.</strong> När ett företag skriver sitt momsnummer i Koppel Företag skickar Koppels server numret till VIES för att se att det finns. Svaret (namn och adress i registret) visas bara för företaget och sparas inte.</li>
+    <li><strong>Skatteverket</strong> får en gång om året uppgifter om hundvakter som har fått betalt. <a href="#skatteuppgifter">Läs mer</a></li>
   </ul>
 
-  <h2>Apple Hälsa</h2>
-  <p>Om du slår på "Spara promenader i Hälsa" i Profil sparar Koppel varje promenad som ett promenadpass i appen Hälsa på din iPhone: när den började och slutade och hur långt du gick, och vägen om du också slår på "Ta med vägen". Det sparas bara på din telefon och i Hälsa. Koppel läser ingenting från Hälsa och skickar inga uppgifter från Hälsa någonstans. Du kan stänga av det i Profil eller i appen Hälsa när du vill.</p>
+  <h2 id="sakerhetskopior">Säkerhetskopior</h2>
+  <p>Varje natt görs en krypterad kopia av Koppels databas och filer, så att inget går förlorat om servern går sönder. Kopian sparas normalt i 14 dagar på servern och i 60 dagar på en egen dator hos Koppel. Det du raderar försvinner alltså direkt ur Koppel, men finns kvar i de krypterade kopiorna tills de har tagits bort.</p>
+  <p>Måste vi använda en kopia raderar vi igen de konton som har raderats sedan den gjordes. För att kunna göra det sparar vi en lista med kontots id och tiden då det raderades, inget annat, i 90 dagar. Listan gäller konton. Något annat som du har tagit bort, till exempel en hund, kan komma tillbaka om kopian är äldre än så, och behöver då tas bort igen.</p>
 
-  <h2>Barn och unga</h2>
-  <p>Du måste vara minst 13 år för att skapa ett konto. Hundvakter mellan 15 och 17 år behöver en vårdnadshavare som godkänner dem. Vårdnadshavaren ser deras meddelanden och får besked när en promenad börjar och slutar. Den första träffen sker alltid med hundens ägare på plats, i dagsljus.</p>
+  <h2 id="ta-bort">När du tar bort hunden eller kontot</h2>
+  <p>Du kan ta bort en hund på app.koppel.nu, och i appen från version 1.6. Det gör hundens huvudägare. Äger någon utanför familjen också hunden behöver ni först bestämma vem som ska ha den. Finns det något på gång, till exempel en bokad promenad, en plats på dagis eller ett ärende, säger Koppel vad som behöver avslutas först. Har hunden varit på dagis eller pensionat och stället inte har gjort någon faktura i Koppel kan du behöva vänta i upp till 30 dagar.</p>
+  <ul>
+    <li><strong>Det här tas bort med hunden:</strong> hundpasset med hälsa, intyg och försäkring, dina egna promenader med hunden, rutter och foton från bokade promenader, schemat, måltiderna och medicinen, meddelanden med dagis och veterinär, delningarna och brickans nummer.</li>
+    <li><strong>Det här finns kvar:</strong> bokade och betalda promenader med kvitton, betyg och chattar. Bokningen visar inte längre hundens namn, men det ni har skrivit i chatten finns kvar. Hundens namn finns också kvar på Koppels fakturor och avräkningar till hundvakten. Fakturor från dagis och pensionat, och det de har skrivit om en händelse. Klinikens journal i fem år. Ärenden om en promenad, med hundens namn.</li>
+  </ul>
+  <p>Raderar du ditt konto tas din profil, ditt område, dina inställningar, det du har skrivit i chattar och hundar som bara du äger bort direkt. En hund som ni är flera ägare till stannar hos den andra ägaren. Det här finns kvar:</p>
+  <ul>
+    <li>Bokningar, betalningar och kvitton, så länge bokföringslagen kräver det. Namnet tas bort ur din profil, men på kvittona står hundägarens och hundvaktens namn i Koppel kvar. Hundägarens namn står också kvar i intyget om hundvaktens F-skatt.</li>
+    <li>Har du tjänat pengar som hundvakt: Koppels fakturor och avräkningar för avgiften, och intygen och kontrollerna av din <a href="#fskatt">F-skatt</a>, med ditt namn. På en faktura står också adress och momsnummer. <a href="#skatteuppgifter">Uppgifterna till Skatteverket</a>, och det som behövs för att pengar som är på väg ska komma fram till dig.</li>
+    <li>Stjärnorna du har gett, utan ditt namn och din text.</li>
+    <li>Fakturor från ett dagis eller pensionat, med ditt förnamn, det de har skrivit om en händelse, och klinikens journal i fem år.</li>
+    <li>Har en hund som ni är flera ägare till en bokad vistelse på pensionat eller en bokad provdag, finns dina anteckningar, svaren inför provdagen och din kontakt i nödfall kvar hos dem, som längst 12 månader efter att vistelsen eller platsen är slut.</li>
+    <li>Anmälningar och ärenden.</li>
+    <li>De krypterade <a href="#sakerhetskopior">säkerhetskopiorna</a>, tills de tas bort.</li>
+  </ul>
 
-  <h2>Dina rättigheter</h2>
-  <p>Du kan få veta vilka uppgifter vi har om dig, få dem rättade, flyttade eller raderade, och invända mot behandlingen. Du raderar ditt konto själv i appen under Profil, Dina data, Radera konto. Kontot och dina uppgifter tas då bort direkt, utom det lagen kräver att vi sparar, som bokföring. Kommer du inte åt appen, mejla <a href="mailto:support@koppel.nu">support@koppel.nu</a> så raderar vi det inom 30 dagar. Är du missnöjd med hur vi hanterar dina uppgifter kan du klaga hos Integritetsskyddsmyndigheten, <a href="https://www.imy.se">imy.se</a>.</p>
+  <h2 id="rattigheter">Dina rättigheter</h2>
+  <p>Du kan få veta vilka uppgifter vi har om dig, få dem rättade, flyttade eller raderade, och invända mot behandlingen. Du raderar ditt konto själv i appen under Profil, Integritet och data, Konto och dina data. Kontot och dina uppgifter tas då bort direkt, utom det som står under <a href="#ta-bort">När du tar bort hunden eller kontot</a>. På samma ställe hämtar du en kopia av dina uppgifter. Kommer du inte åt appen, mejla <a href="mailto:support@koppel.nu">support@koppel.nu</a> så raderar vi det inom 30 dagar. Är du missnöjd med hur vi hanterar dina uppgifter kan du klaga hos Integritetsskyddsmyndigheten, <a href="https://www.imy.se">imy.se</a>.</p>
 
-  <h2>Ändringar</h2>
+  <h2 id="andringar">Ändringar</h2>
   <p>Ändrar vi hur vi behandlar uppgifter uppdaterar vi den här sidan och datumet högst upp, och berättar det i appen om ändringen gäller dig.</p>
 </main>
 <footer>

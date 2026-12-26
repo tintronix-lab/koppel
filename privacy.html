@@ -25,7 +25,10 @@ header{padding:1.25rem 0}
 .brand img{width:2.25rem;height:2.25rem}
 h1{font-weight:800;font-size:clamp(2.2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .5rem}
 h2{font-weight:800;font-size:1.45rem;line-height:1.2;margin:2.25rem 0 .5rem}
+h3{font-weight:800;font-size:1.2rem;line-height:1.25;margin:1.75rem 0 .4rem}
 .updated{color:#4A5A50;margin:0 0 1.5rem}
+.toc ul{list-style:none;margin:0;padding:0}.toc a{display:inline-block;padding:.5rem 0}
+@media (min-width:40rem){.toc ul{columns:2;column-gap:2rem}.toc li{break-inside:avoid}}
 table{border-collapse:collapse;width:100%;font-size:1rem;margin:.5rem 0}
 .table-wrap{overflow-x:auto}
 @media (max-width:30rem){table,tbody,tr,td,th{display:block}tr:first-child{display:none}tr{border-bottom:1px solid #DCE3DA;padding:.5rem 0}td,th{border:0;padding:.15rem 0}td:first-child{font-weight:700}}
@@ -38,102 +41,140 @@ footer{margin-top:3.5rem;padding:1.5rem 0 3rem;border-top:1px solid #DCE3DA;colo
 <header style="display:flex;justify-content:space-between;align-items:center"><a class="brand" href="./" aria-label="Koppel, till startsidan"><img src="assets/logo.svg" alt="" width="120" height="79" style="width:120px;height:auto"></a><a href="integritet.html" lang="sv" hreflang="sv">På svenska</a></header>
 <main>
   <h1>Privacy policy</h1>
-  <p class="updated">Applies from 25 December 2026. This is a translation; the Swedish version, <a href="integritet.html" lang="sv" hreflang="sv">Integritetspolicy</a>, applies if they differ.</p>
+  <p class="updated">Applies from 27 December 2026. This is a translation; the Swedish version, <a href="integritet.html" lang="sv" hreflang="sv">Integritetspolicy</a>, applies if they differ.</p>
+  <p><strong>New on 27 December 2026:</strong> the page says more about which services receive data, about your address and codes to your home, about daycare and vets, about backups and about what is kept when you remove the dog or the account. There is now a short version at the top.</p>
 
   <p>Koppel helps you with everything around your dog: walks with neighbours, the dog passport, daycare, vet and insurance. This page says what data we handle, why, how long we keep it and what you can do.</p>
 
-  <h2>Who is responsible</h2>
+  <h2 id="in-short">In short</h2>
+  <ul>
+    <li><strong>What we store:</strong> what you write about yourself and your dog, and your walks, bookings and payments.</li>
+    <li><strong>Who sees it:</strong> you choose who may see the dog passport. Those you book see what they need. Koppel's staff can see accounts and bookings to help you.</li>
+    <li><strong>We never sell your data.</strong></li>
+    <li><strong>Where:</strong> on a server in the EU. Some services, for example for maps and card payments, get what they need. Some of them are American.</li>
+    <li><strong>Get or delete everything:</strong> you do it yourself in Profile, under Privacy and data. Some things are kept afterwards, for example receipts. <a href="#removing">See what is kept</a>.</li>
+    <li><strong>Questions?</strong> Write to <a href="mailto:support@koppel.nu">support@koppel.nu</a>.</li>
+  </ul>
+
+  <nav class="toc" aria-labelledby="contents">
+  <h2 id="contents">On this page</h2>
+  <ul>
+    <li><a href="#controller">Who is responsible</a></li>
+    <li><a href="#sign-in">How you sign in</a></li>
+    <li><a href="#who-sees">Who sees what</a></li>
+    <li><a href="#shared-pages">Pages that anyone with the link can open</a></li>
+    <li><a href="#data">What data and why</a></li>
+    <li><a href="#own-walks">Your own walks</a></li>
+    <li><a href="#report-map">The walk report's map</a></li>
+    <li><a href="#offline">Walks without a connection</a></li>
+    <li><a href="#keys">Keys and codes to your home</a></li>
+    <li><a href="#family">Family</a></li>
+    <li><a href="#found-dog">When someone finds a dog</a></li>
+    <li><a href="#daycare">Daycare and boarding</a></li>
+    <li><a href="#vet">Vet</a></li>
+    <li><a href="#apple-health">Apple Health</a></li>
+    <li><a href="#app-notices">Notifications in the app</a></li>
+    <li><a href="#browser-notices">Notifications in the browser</a></li>
+    <li><a href="#young">Children and young people</a></li>
+    <li><a href="#tax-details">Walkers: address and personal identity number for the Swedish Tax Agency</a></li>
+    <li><a href="#f-tax">F-skatt for walkers</a></li>
+    <li><a href="#work">If you work at a business in Koppel Företag</a></li>
+    <li><a href="#sign-ups">Sign-ups on koppel.nu and invitations</a></li>
+    <li><a href="#staff">Koppel's staff</a></li>
+    <li><a href="#where">Where the data is</a></li>
+    <li><a href="#backups">Backups</a></li>
+    <li><a href="#removing">When you remove the dog or the account</a></li>
+    <li><a href="#rights">Your rights</a></li>
+    <li><a href="#changes">Changes</a></li>
+  </ul>
+  </nav>
+
+  <h2 id="controller">Who is responsible</h2>
   <p>Raztech Innovations AB (reg. no. 559513-1664, Studievägen 5, 191 50 Sollentuna, Sweden) is the data controller. Questions about your data: <a href="mailto:support@koppel.nu">support@koppel.nu</a>.</p>
 
-  <h2>How you sign in</h2>
+  <h2 id="sign-in">How you sign in</h2>
   <p>You sign in with Apple or Google. We then get an account id and your email address (with Apple this can be a forwarding address that Apple creates), and sometimes your name. We never get your password. After the first sign-in you enter your first name and year of birth yourself.</p>
 
-  <h2>What data and why</h2>
+  <h2 id="who-sees">Who sees what</h2>
+  <p>The dog passport is shared only with the people and businesses you choose, only the parts you choose, and you can take the sharing back at any time. Every time a business opens the passport, you can see it in the app. If you ask a walker about a walk, they, and the guardian if the walker is under 18, see the dog's size, what it is like to walk, your tips, your usual meeting place and your approximate area. They see its health only if you have shared it. Announced walks show a public meeting place and an approximate area, never a home address.</p>
+
+  <h2 id="shared-pages">Pages that anyone with the link can open</h2>
+  <p>These pages exist only if you make them yourself. Anyone who has the link can read them without signing in.</p>
+  <ul>
+    <li><strong>The walker's page:</strong> it is off from the start, and you must be 18 or over. It shows your first name, an approximate area with a map, your presentation, your services and prices, your rating, your package, how you sign in, that Koppel has approved the account, when your F-skatt was checked, how many walks you have done in Koppel and how many dog owners have booked you again. It never shows your surname, your address, your contact details or pictures. When you turn the page off, it can no longer be opened.</li>
+    <li><strong>My walker reference (&ldquo;Mitt hundintyg&rdquo;):</strong> a reference for walkers, for example for a job application. It shows your first name, whether you are 15&ndash;17 or over 18, how you sign in, how many walks, dogs and dog owners you have walked for, and your rating. You can withdraw the link. If you are under 18, your guardian is told that the link exists and can withdraw it.</li>
+    <li><strong>The dog owner's lines in a reference:</strong> if you have booked a walker, you can write a few lines for their reference. They are shown with your first name, only if you say yes, and you can take them back.</li>
+    <li><strong>Lost-dog alert:</strong> the dog's owner can make a link to spread. The page shows the dog's name, breed, looks and picture, where and when it was last seen, and what the owner has written. It never shows the owner's name or address.</li>
+  </ul>
+
+  <h2 id="data">What data and why</h2>
   <div class="table-wrap" role="region" aria-label="Data, why and how long" tabindex="0">
   <table>
     <tr><th>Data</th><th>Why</th><th>How long</th></tr>
     <tr><td>First name, year of birth, email, sign-in method</td><td>Your account, and the age rules for walkers under 18</td><td>As long as you have the account</td></tr>
-    <tr><td>Your area, rounded to about 500 metres</td><td>Showing the distance to walkers and walks near you. We never store your address</td><td>As long as you have the account</td></tr>
-    <tr><td>Position and route during a walk in progress</td><td>Safety: the dog's owner (and the guardian of a walker under 18) can follow the walk</td><td>Exact positions are deleted 30 days after the walk. A simplified line can be kept for 12 months. Distance and time are kept</td></tr>
-    <tr><td>The dog passport: chip number, vaccinations, vet, insurance</td><td>The dog's care, and sharing with those you choose</td><td>As long as the dog is in Koppel</td></tr>
-    <tr><td>Messages</td><td>Arranging walks</td><td>12 months after the latest message</td></tr>
+    <tr><td>The day from which you count as 15 or 18, if you state your birthday yourself that year</td><td>The age rules should end on the right day. If you have a guardian in Koppel, they are told that you have stated the day</td><td>Until the year is over</td></tr>
+    <tr><td>Your picture and what you write on your profile</td><td>Others see who they are meeting. If you are under 18, only you see your picture. Walkers can also turn on <a href="#shared-pages">a page of their own on the web</a></td><td>Until you remove it or delete the account</td></tr>
+    <tr><td>Your area, rounded to about 500 metres</td><td>Showing the distance to walkers and walks near you. The area is never your exact address. We ask for the address only when it is needed, for example if you <a href="#tax-details">are paid as a walker</a> or want to <a href="#keys">write down codes to your home</a></td><td>As long as you have the account</td></tr>
+    <tr><td>Position and route during a walk in progress</td><td>Safety: the dog's owner (and the guardian of a walker under 18) can follow the walk. If the walker works with a dog-walking company, and has said yes to it, the company also sees where they are during the walk</td><td>Exact positions are deleted 30 days after the walk. A simplified line can be kept for 12 months. Distance and time are kept. If something has been reported about the walk, a copy of the route is kept until 90 days after the case is closed</td></tr>
+    <tr><td>Walks without a connection: the route, the times and the photos</td><td>You can also go out where there is no signal. <a href="#offline">Read more</a></td><td>On the phone until the walk has been sent to Koppel, and at most about 30 days</td></tr>
+    <tr><td>The dog's GPS collar, if you connect one: which one it is, the battery, when it was last heard from, and positions during walks and while the dog is reported lost</td><td>Seeing where the dog is, and finding a dog that has run away. If the dog is reported lost, others see only an area of about 300 metres</td><td>The positions are deleted 30 days after the walk, or 30 days after the dog is found</td></tr>
+    <tr><td>Lost-dog alert: where and when the dog was last seen, and tips from others</td><td>Finding the dog. People nearby get a notification. You can also <a href="#shared-pages">share a page</a> that anyone with the link can open</td><td>30 days after the dog is found</td></tr>
+    <tr><td>A message from someone who finds a dog and scans its tag: text, place, and phone or email if they like</td><td>Getting the dog home. <a href="#found-dog">Read more</a></td><td>The contact details and places for 30 days, the text for 12 months</td></tr>
+    <tr><td>The dog passport: chip number, vaccinations, vet, insurance</td><td>The dog's care, and sharing with those you choose</td><td>As long as the dog is in Koppel. <a href="#removing">How to remove the dog</a></td></tr>
+    <tr><td>The dog's medicine schedule: the medicine, how much, the times, and when and by whom a dose was given</td><td>Those who share the dog can give the right thing at the right time. Only the dog's own owners and the adults of the family see it. A clinic sees the doses only if you choose it. <a href="#vet">Read more</a></td><td>As long as the dog is in Koppel, or until you remove the medicine</td></tr>
+    <tr><td>&ldquo;Vem har tittat&rdquo; (who has looked): who has opened the dog's data, and when</td><td>You should be able to see who has read it</td><td>24 months</td></tr>
+    <tr><td>Messages about booked walks and in walk groups</td><td>Arranging walks</td><td>12 months after the latest message</td></tr>
+    <tr><td>Messages between you and Koppel's support</td><td>Helping you</td><td>24 months</td></tr>
+    <tr><td>The notifications in your inbox</td><td>Telling you what has happened</td><td>6 months once you have read them, otherwise at most 12 months</td></tr>
+    <tr><td>Meet-ups you arrange or sign up for, with the messages about them</td><td>Dog owners can meet</td><td>12 months after the meet-up</td></tr>
+    <tr><td>Booked walks: day, time, price, the walker's report and photos</td><td>The walk you have booked or walked</td><td>As long as you have the account. After that the booking is kept. <a href="#removing">Read more</a></td></tr>
+    <tr><td>An emergency contact, if you add one: name and phone number. Ask the person first</td><td>Someone to call if something happens. The walker sees it only while the walk is going on. A daycare or boarding kennel sees the one you have written down with them</td><td>Until you remove it or delete the account. At a daycare or boarding kennel, see <a href="#daycare">Daycare and boarding</a></td></tr>
+    <tr><td>Walkers: times when you can take walks, and whether you are available now</td><td>Owners nearby see who can. They see the time and an approximate distance, never where you are</td><td>Until the time has passed, or you remove it</td></tr>
     <tr><td>Ratings and reviews</td><td>Safety when you choose a walker</td><td>The stars are kept without a name if the account is deleted</td></tr>
     <tr><td>Payments and payouts</td><td>Bookings, and what the Swedish Bookkeeping Act and the platform reporting rules (DAC7) require</td><td>As long as the law requires</td></tr>
-    <tr><td>Daycare, vet visits, certificates, insurance claims</td><td>The services you use with those you have chosen</td><td>See each service in the app</td></tr>
+    <tr><td>Walkers who are paid: Koppel's invoice for its fee each month if you are VAT-registered, otherwise a statement. It has your name, days, the dogs' names and amounts. An invoice also has the address and VAT number</td><td>Koppel's bookkeeping, and your own</td><td>Kept in the books, also when the account has been deleted</td></tr>
+    <tr><td>Walkers who are paid: name, address, personal identity number or coordination number, and date of birth. <a href="#tax-details">Read more</a></td><td>Koppel's report to the Swedish Tax Agency on what you have earned (DAC7)</td><td>As long as you have the account. If you have earned money through Koppel, they are then kept until 31 December seven years after the year you delete the account</td></tr>
+    <tr><td>Walkers: that you have F-skatt (Swedish business tax approval), and Koppel's checks of it. <a href="#f-tax">Read more</a></td><td>Only a person with F-skatt can be paid through Koppel (the Swedish Tax Procedures Act; the agreement with you)</td><td>As long as you have the account. The checks, and the certificate for each booking, are kept also when the account has been deleted</td></tr>
+    <tr><td>Keys and codes to your home, if you write them down for a dog-walking company</td><td>The walker needs to get in. <a href="#keys">Read more</a></td><td>Until you remove them. Who has held the key is kept for 24 months, and the latest entry for as long as the company and the dog are in Koppel</td></tr>
+    <tr><td>Daycare and boarding: the application, days, reports, photos, food and medicine, who may pick up, and invoices</td><td>The place or stay you have chosen. <a href="#daycare">Read more</a></td><td>12 months after the place or stay has ended. Incidents, for example an injury, for 3 years. Invoices are kept</td></tr>
+    <tr><td>Vet: visits, messages, records, certificates, receipts and medicine plans</td><td>The dog's care at the clinic you have chosen. <a href="#vet">Read more</a></td><td>As long as the dog is in Koppel. The clinic's records are kept for five years</td></tr>
+    <tr><td>Insurance and claims, with insurance letters and receipts</td><td>Keeping track of the insurance and sending the claim to the company you choose</td><td>As long as the dog is in Koppel</td></tr>
     <tr><td>The walk report's map: a simplified line of the route after a booked walk, without times and without the start, the end and the areas around the homes</td><td>So that you as the owner can see the walk you paid for. <a href="#report-map">Read more</a></td><td>12 months after the walk</td></tr>
-    <tr><td>Family: who is in it, invite codes and the walk rota (whose turn it is, moved and done days). No location</td><td>Sharing the dogs and the walks in a household. <a href="#family">Read more</a></td><td>As long as the family exists. A code is valid for 7 days and can be used once</td></tr>
+    <tr><td>Family: who is in it, invite codes and the walk rota (whose turn it is, moved and done days). No location</td><td>Sharing the dogs and the walks in a household. <a href="#family">Read more</a></td><td>As long as the family exists. Past days in the rota are deleted after 12 months. A code is valid for 7 days and can be used once</td></tr>
     <tr><td>&ldquo;Orolig för hunden?&rdquo; (worried about the dog?): your notes on how the dog is, with a photo if you like, and the clinic's phone number</td><td>Writing down what you see and showing it to the vet. The photo is never shared with a clinic. Only a clinic you have shared the dog's health with sees the text, and every time it is read is logged</td><td>Until you delete the note, or as long as the dog is in Koppel</td></tr>
     <tr><td>Walk needs: the dog, dates, time, length, a highest price if you give one, a short note and your area rounded to about 500 metres</td><td>Finding a walker when a search finds nobody. Walkers see the district and an approximate distance, never your area. Walkers under 18 see only needs from owners they have met, within 2 km</td><td>Deleted 30 days after the last date</td></tr>
     <tr><td>Ticks in the life-stage list and lists you hide. The dog's life stage is worked out in the app and not stored</td><td>A shared checklist for the dog's age</td><td>As long as the dog is in Koppel</td></tr>
     <tr><td>That a dog has passed away, when and by whom it was marked</td><td>Stopping reminders, plans and new bookings for the dog. Never shown to others</td><td>As long as the dog is in Koppel</td></tr>
     <tr><td>&ldquo;Där jag är nu&rdquo; (where I am now): your position rounded to about 500 metres, when you choose it</td><td>Showing walkers, walks and more near where you are</td><td>Two hours, or until you switch back to your area</td></tr>
     <tr><td>Keys for the home screen widgets: only an unreadable checksum, the type of device and when it was made and used</td><td>So that the widgets can show what the app already shows, without the app being open</td><td>Until you turn them off in Profile, sign out on that phone or delete the account</td></tr>
+    <tr><td>The dog passport in Apple Wallet, if you add it, and cards you share with a walker: an address at Apple for the card</td><td>The card can be updated. A shared card shows the most important things about the dog, including allergies and medicine</td><td>Until the card is removed from Wallet. A shared card stops working when you stop it</td></tr>
+    <tr><td>Reports and cases: what was reported, the chat and pictures from the walk, and Koppel's decisions</td><td>Safety, and being able to help when something has happened</td><td>The copy of the route is deleted 90 days after the case is closed. The rest can be kept also when an account has been deleted</td></tr>
+    <tr><td>Events in Koppel, for example that a walk was booked. Never texts, health or places</td><td>Staff can help you and find faults. <a href="#staff">Read more</a></td><td>12 months</td></tr>
+    <tr><td>If you work at a business: role, shifts, absence and hours</td><td>The business can plan the work. <a href="#work">Read more</a></td><td>24 months for shifts, absence and hours</td></tr>
+    <tr><td>When you sign up a business for Koppel Företag: contact person, email, phone, address, registration number and permit</td><td>Koppel checks the business before it is shown in the app. <a href="#work">Read more</a></td><td>As long as the business is in Koppel. If you delete your account, the contact person's name, email and phone are removed</td></tr>
+    <tr><td>Customers that a business has added to its own register: name, email, phone, the dog's name and breed, and the business's note</td><td>The business can invite its customers to Koppel</td><td>90 days after the first invitation if you do not answer. If you say no, the email and phone are removed at once. If you say yes, the entry is kept until the business removes it</td></tr>
+    <tr><td>Businesses that Koppel contacts: contact details that the business has published itself or that are in the company register, and Koppel's notes about the contact</td><td>Asking whether the business wants to be in Koppel</td><td>24 months after the latest contact, if the business has not joined. The name, address and phone in the app's list of daycares and vets are kept</td></tr>
     <tr><td>First name, email and district from &ldquo;Vill du bli hundvakt?&rdquo; (want to be a walker?) on koppel.nu</td><td>Emailing you when walks open (your consent). <a href="#walker-list">Read more</a></td><td>30 days after the email, and at most 18 months</td></tr>
     <tr><td>Email, city and (if you like) role from &ldquo;Ställ dig i kö&rdquo; (join the queue) on koppel.nu</td><td>Emailing you when Koppel opens in your city (your consent). <a href="#queue">Read more</a></td><td>30 days after the email, when you ask us, and at most 18 months</td></tr>
   </table>
   </div>
 
-  <h2 id="walker-list">The interest list for walkers</h2>
-  <p>If you sign up under &ldquo;Vill du bli hundvakt?&rdquo; (want to be a walker?) on koppel.nu, we store your first name, your email address, the district you chose and when you gave your consent. Nothing more. You do not need an account.</p>
+  <h2 id="own-walks">Your own walks</h2>
+  <p>When you walk the dog yourself and start a walk in the app, Koppel saves the way you went so that you can see your walks on the map.</p>
   <ul>
-    <li><strong>Why:</strong> to confirm your sign-up with one email right away, to email you once when you can start walking dogs in Koppel, and to count how many have signed up in each district.</li>
-    <li><strong>Legal basis:</strong> your consent. You can withdraw it at any time by emailing <a href="mailto:support@koppel.nu">support@koppel.nu</a>, and we take you off the list.</li>
-    <li><strong>How long:</strong> we delete the data 30 days after we have emailed you, and at the latest 18 months after you signed up.</li>
-    <li><strong>Where:</strong> Raztech Innovations AB stores the data on Koppel's own server in the EU, the same server as for the app.</li>
-    <li><strong>Who sees it:</strong> only Koppel's administrators. Every time someone opens the list, it is logged. We never sell the list or hand it out.</li>
-    <li><strong>The email:</strong> is sent from support@koppel.nu through Brevo (Brevo SAS, France, with servers in the EU), which is the processor. We send one email per person, so nobody sees anyone else's address. The emails have no tracking pixels and no tracked links.</li>
-    <li><strong>Your IP address:</strong> is used briefly to stop repeated sign-ups and is not stored with the sign-up.</li>
-  </ul>
-
-  <h2 id="queue">The launch queue</h2>
-  <p>If you join the queue under &ldquo;Ställ dig i kö&rdquo; (join the queue) on koppel.nu, we store your email address, the city you choose or type, if you like also whether you are interested as a dog owner, a walker or a business, and when you gave your consent. Nothing more. You do not need an account.</p>
-  <ul>
-    <li><strong>Why:</strong> to confirm that you are in the queue with one email right away, to email you when Koppel opens in your city, and to count how many are in the queue in each city.</li>
-    <li><strong>Legal basis:</strong> your consent. You can withdraw it at any time by emailing <a href="mailto:support@koppel.nu">support@koppel.nu</a>, and we take you out of the queue at once.</li>
-    <li><strong>How long:</strong> we delete the data 30 days after we have emailed you, when you ask us, and at the latest 18 months after you joined the queue.</li>
-    <li><strong>Where:</strong> Raztech Innovations AB stores the data on Koppel's own server in the EU, the same server as for the app.</li>
-    <li><strong>Who sees it:</strong> only Koppel's administrators. Every time someone opens the queue, it is logged. We never sell the queue or hand it out.</li>
-    <li><strong>The email:</strong> is sent from support@koppel.nu through Brevo (Brevo SAS, France, with servers in the EU), which is the processor. We send one email per person, so nobody sees anyone else's address. The emails have no tracking pixels and no tracked links.</li>
-    <li><strong>Your IP address:</strong> is used briefly to stop repeated sign-ups and is not stored with the sign-up.</li>
-  </ul>
-
-  <h2 id="invitations">Invitations from Koppel</h2>
-  <p>Koppel may invite you by email, for example if you asked for an invitation or know Koppel. We then store your email address, your name if we were given it, who at Koppel created the invitation and when, and whether the email was sent.</p>
-  <ul>
-    <li><strong>Why:</strong> to send the invitation, and to open your account at once if you sign in with the same email address.</li>
-    <li><strong>Legal basis:</strong> legitimate interest, and only when the person at Koppel has confirmed that you asked for an invitation or know Koppel. Who confirmed it and when is stored.</li>
-    <li><strong>How long:</strong> the email address and name are deleted 30 days after the invitation has expired or been used.</li>
-    <li><strong>The email:</strong> is sent from support@koppel.nu through Brevo (Brevo SAS, France, with servers in the EU), which is the processor. No tracking pixels and no tracked links.</li>
-    <li><strong>If you want no more emails:</strong> every email has a link to unsubscribe. We then never email you again. To remember that, we store only an unreadable checksum of the address, not the address itself.</li>
-  </ul>
-
-  <h2 id="founders">Founders in Koppel</h2>
-  <p>If you send the form under &ldquo;Bli grundare i Koppel&rdquo; (become a founder) on koppel.nu, we store the business's name and type, your first name, your email address, your phone number if you give it, the town or area, your message if you write one, and when you gave your consent. You do not need an account.</p>
-  <ul>
-    <li><strong>Why:</strong> to get in touch with you about becoming a founding partner in Koppel Företag, and to confirm right away with one email that links to the business sign-up.</li>
-    <li><strong>Legal basis:</strong> your consent. You can withdraw it at any time by emailing <a href="mailto:support@koppel.nu">support@koppel.nu</a>, and we delete the data at once.</li>
-    <li><strong>How long:</strong> we delete the data 12 months after we have contacted you, when you ask us, and at the latest 18 months after you sent the form.</li>
-    <li><strong>Where:</strong> Raztech Innovations AB stores the data on Koppel's own server in the EU, the same server as for the app. Koppel's support also gets the details in an email to support@koppel.nu.</li>
-    <li><strong>Who sees it:</strong> only Koppel's administrators and support. Every time someone opens the list, it is logged. We never sell the data or hand it out.</li>
-    <li><strong>The email:</strong> is sent from support@koppel.nu through Brevo (Brevo SAS, France, with servers in the EU), which is the processor. No tracking pixels and no tracked links.</li>
-    <li><strong>Your IP address:</strong> is used briefly to stop repeated sign-ups and is not stored with the data.</li>
-  </ul>
-
-  <h2>Who sees what</h2>
-  <p>The dog passport is shared only with the people and businesses you choose, only the parts you choose, and you can take the sharing back at any time. Every time a business opens the passport, you can see it in the app. Announced walks show a public meeting place and an approximate area, never a home address.</p>
-
-  <h2>Where the data is</h2>
-  <p>The data is stored on a server in the EU at one.com. We never sell your data, and reviews or search order cannot be bought. The statistics on how the app is used contain no personal data.</p>
-  <p>We also count how many people keep using Koppel, how many lost dogs come home, and the breeds, ages and sizes of the dogs. We only see numbers, never who. Breeds, ages and sizes are shown only when at least ten different owners are behind the number.</p>
-  <p>These services outside the EU server receive data, each for one purpose only. If you turn on notifications, see also <a href="#app-notices">Notifications in the app</a> and <a href="#browser-notices">Notifications in the browser</a>.</p>
-  <ul>
-    <li><strong>Card payments: Stripe</strong> (Stripe Payments Europe, Ltd., Ireland). When you pay for a walk, Koppel sends the amount and the payment lines to Stripe, for example "Promenad med Molly, Sara" (walk with Molly, Sara) and "Koppels bokningsavgift" (Koppel's booking fee). So the lines contain the dog's and the walker's first names in Koppel, and they show on the payment page and in Stripe's receipt. You type your card details directly at Stripe; Koppel never sees them. For the data the payment itself needs, such as the card and fraud checks, Stripe is an independent controller under its own privacy policy. Stripe may transfer data to the USA under the EU standard contractual clauses.</li>
-    <li><strong>Maps and address suggestions: Mapbox</strong> (Mapbox, Inc., USA), a processor. When you look at a map in the app, the map images come from Mapbox, which then sees your IP address. When a business types its invoice address in Koppel Företag, Koppel's server sends the typed text to Mapbox to get address suggestions; Mapbox does not see the person's IP address then. The transfer to the USA uses the EU standard contractual clauses in Mapbox's data processing terms.</li>
-    <li><strong>VAT number check: the European Commission's VAT register VIES.</strong> When a business types its VAT number in Koppel Företag, Koppel's server sends the number to VIES to see that it exists. The answer (name and address in the register) is shown only to the business and is not stored.</li>
+    <li><strong>Exact positions</strong> are deleted 30 days after the walk.</li>
+    <li><strong>A simplified line</strong> of the route is kept for 12 months. It has no times, and the start, the end and an area around your home are removed. A short walk close to home therefore gets no line. Only you who walked can see the line. The dog's other owners see the map for 30 days.</li>
+    <li><strong>The area around your home:</strong> to hide the same area every time we store rough centre points for it, near where the walk began and ended. They are not shown in the app, only in your own copy from &ldquo;Get my data&rdquo;, and are deleted together with the line.</li>
+    <li><strong>Date, time and distance</strong> are kept for as long as the walk is in Koppel. The dog's owners see them.</li>
+    <li><strong>What we use them for:</strong> showing your walks and the map of your year. Later on Koppel may also give advice about your dog, for example when the dog walks less than usual, or suggest a round like the ones you enjoy. Only the dog's owners see the advice. Advice based on your route is shown only to you.</li>
+    <li><strong>Legal basis:</strong> legitimate interest. You should be able to see your dog's walks over a whole year, and we keep as little as possible for it.</li>
+    <li><strong>You can say no:</strong> turn off &ldquo;Keep routes for 12 months&rdquo; in the app, under Profile and Privacy and data. The lines from your own walks are then deleted and no new ones are kept. You can also remove the route of a single walk, or email support@koppel.nu. The date, time and distance stay, and so does a round you saved yourself from the walk.</li>
+    <li><strong>From which version:</strong> the line is kept only for walks started in a version of the app that says 12 months. If you start the walk in an older version, the whole route is deleted after 30 days.</li>
+    <li><strong>If you are under 18</strong>, or we do not know your age, no line is kept.</li>
   </ul>
 
   <h2 id="report-map">The walk report's map</h2>
-  <p>After a booked walk, the dog's owners see the route in the walk report. The walker's positions are deleted 30 days after the walk, as before. Koppel then keeps a simplified line of the route instead.</p>
+  <p>After a booked walk, the dog's owners see the route in the walk report. The walker's positions are deleted 30 days after the walk. Koppel then keeps a simplified line of the route instead.</p>
   <ul>
     <li><strong>What:</strong> the line as the owner saw it, simplified to about every 12 metres, and its length. The start, the end and the areas around the walker's and the owners' homes are removed. No times are kept, so the line does not show when anyone was where or how fast the walk went.</li>
     <li><strong>Why and legal basis:</strong> so that you as the owner can see the walk you paid for. The basis is legitimate interest.</li>
@@ -143,19 +184,62 @@ footer{margin-top:3.5rem;padding:1.5rem 0 3rem;border-top:1px solid #DCE3DA;colo
     <li><strong>If you are a walker</strong> you can object to the line being kept by emailing support@koppel.nu. We then look at it and delete the lines if your reasons weigh more.</li>
   </ul>
 
-  <h2 id="own-walks">Your own walks</h2>
-  <p>When you walk the dog yourself and start a walk in the app, Koppel saves the way you went so that you can see your walks on the map.</p>
+  <h2 id="offline">Walks without a connection</h2>
+  <p>If there is no signal, the walk can be kept on the phone until it can be sent to Koppel. This applies to your own walks from version 1.5 of the app, and to booked walks from version 1.6.</p>
   <ul>
-    <li><strong>Exact positions</strong> are deleted 30 days after the walk.</li>
-    <li><strong>A simplified line</strong> of the route is kept for 12 months. It has no times, and the start, the end and an area around your home are removed. A short walk close to home therefore gets no line. Only you who walked can see the line. The dog's other owners see the map for 30 days.</li>
-    <li><strong>The area around your home:</strong> to hide the same area every time we store rough centre points for it, near where the walk began and ended. They are not shown in the app, only in your own copy of your data, and are deleted together with the line.</li>
-    <li><strong>Date, time and distance</strong> are kept for as long as the walk is in Koppel. The dog's owners see them.</li>
-    <li><strong>What we use them for:</strong> showing your walks and the map of your year. Later on Koppel may also give advice about your dog, for example when the dog walks less than usual, or suggest a round like the ones you enjoy. Only the dog's owners see the advice. Advice based on your route is shown only to you.</li>
-    <li><strong>Legal basis:</strong> legitimate interest. You should be able to see your dog's walks over a whole year, and we keep as little as possible for it.</li>
-    <li><strong>You can say no:</strong> turn off &ldquo;Keep routes for 12 months&rdquo; in the app, under Profile and Privacy and data. The lines from your own walks are then deleted and no new ones are kept. You can also remove the route of a single walk, or email support@koppel.nu. The date, time and distance stay, and so does a round you saved yourself from the walk.</li>
-    <li><strong>From which version:</strong> the line is kept only for walks started in a version of the app that says 12 months. If you start the walk in an older version, the whole route is deleted after 30 days.</li>
-    <li><strong>If you are under 18</strong>, or we do not know your age, no line is kept.</li>
+    <li><strong>What:</strong> when the walk started and ended, the route, marks, the note and photos. So that you can start, there is also a copy of your profile, without the picture, and your dogs' names on the phone. A walker has the bookings of the next two days there: the first names of the dog and the owner, and the time.</li>
+    <li><strong>Who sees it:</strong> only the person who walked, and only while signed in on that phone. Once the walk has been sent, the same rules apply as for other walks. The dog's owners see that a booked walk was made without a connection and when Koppel heard of it.</li>
+    <li><strong>How long:</strong> until the walk has been sent, or until you remove it from the phone. Otherwise it is removed about 30 days after the walk started, when Koppel is opened.</li>
+    <li><strong>Walkers under 18</strong> need a connection to start, so that the guardian is told that the walk has begun.</li>
   </ul>
+
+  <h2 id="keys">Keys and codes to your home</h2>
+  <p>If a walker from a dog-walking company walks your dog, you can write down how they get in. It is up to you.</p>
+  <ul>
+    <li><strong>What:</strong> the door code, the alarm code, the code to a key box and where it is, the entrance, floor and name on the door, and notes about the handover. The company can also note who has your key.</li>
+    <li><strong>Who sees the codes:</strong> the dog's adult owners, and the walker who has the walk, from a while before the walk until it has ended. Every time shows under &ldquo;Vem har tittat&rdquo; (who has looked). The company sees the notes but never the codes. A walker under 18 sees the alarm code only if you say yes.</li>
+    <li><strong>How long:</strong> until you remove them, or until the dog or the company is removed from Koppel. Who has held the key is kept for 24 months, and the latest entry for longer.</li>
+  </ul>
+
+  <h2 id="family">Family</h2>
+  <p>In Familj a household can share its dogs and walks. A person who joins becomes a co-owner of the family's dogs and sees their passports, walks and walk rota. Only people aged 18 or over make codes and book.</p>
+  <p>The dogs' health and insurance are for the adults only. A member under 18 does not see vaccinations, vet visits, notes, photos or insurance for the family's dogs, only for their own. If the member is alone with the dog, they can still call the dog's clinic from &ldquo;Orolig för hunden?&rdquo;.</p>
+  <p>A person who leaves the family stops being a co-owner of dogs that came only through the family.</p>
+  <p>An adult owner can also invite a friend or neighbour as someone who &ldquo;Hjälper till med promenader&rdquo; (helps with walks) for a dog. They see the dog's walk rota with the first names of those who walk, and the dog's name, picture and what it is like on a walk. They do not see health, insurance, the chip number, your address or your other dogs. Only adults can help, and you can take it back at any time.</p>
+
+  <h2 id="found-dog">When someone finds a dog</h2>
+  <p>A person who finds a dog can scan the dog's tag and write to the owner. No account is needed.</p>
+  <ul>
+    <li><strong>What we store about you who find the dog:</strong> what you write, where the dog is, and your phone number or email if you want to give it. You can also share your position, rounded to about 50 metres, for at most 30 minutes at a time and only while the page is open.</li>
+    <li><strong>Who sees it:</strong> the dog's owners. If there is an adult owner, only the adults see how to reach you and answer you. If a young person has the dog alone, they answer themselves, and a guardian approved in Koppel is told and can read the conversation. If the dog is reported lost and you have shared a position, others who are signed in to Koppel and open the alert also see the place, as you wrote it, and when. They do not get your exact position, your phone number or your email. If you write them in the text about the place, they are hidden automatically, but the filter can miss something. Koppel's moderators can read a conversation, and every time is logged.</li>
+    <li><strong>How long:</strong> your contact details and the places are deleted after 30 days, the text after 12 months.</li>
+    <li><strong>What you see:</strong> never the owner's name, address or number. The owner is told that the tag has been scanned.</li>
+    <li><strong>Your own dog's tag:</strong> if you scan it yourself, signed in at app.koppel.nu or in the app from version 1.6, it does not count as a scan and nobody gets a notification.</li>
+  </ul>
+
+  <h2 id="daycare">Daycare and boarding</h2>
+  <p>If you apply for a place or a stay, you share the dog's basic details and vaccinations with the business. The business also sees the dog's name and picture, your first name and the days you want. They see the rest of the dog passport, for example the health, only if you share it.</p>
+  <ul>
+    <li><strong>What is stored:</strong> days, check-in and check-out, absence, the day's report with photos, food and medicine, messages, agreements and invoices. If you add who may pick up the dog, their first name and who they are is stored, and a phone number and picture if you like. You can also write down an emergency contact, with first name and phone. Ask them first.</li>
+    <li><strong>Trial day:</strong> if you book a trial day, you can answer questions about how the dog is with other dogs and people, which vet you have, and about allergies and medicine. You choose what you answer. The answers about health can be sent only if you share the dog's health with the daycare.</li>
+    <li><strong>The queue for a place:</strong> if the daycare has a queue, you see your own number. You never see other owners or dogs in the queue, and they do not see you. The daycare sees the dog's name and picture, your first name and the days you want. Joining the queue shares nothing from the dog passport. You do that only when you say yes to a place.</li>
+    <li><strong>Cards of days (klippkort):</strong> if the daycare sells them, we store who bought the card, the number of days, the price and which days have been used. The card is deleted 12 months after it has ended. That a day is paid is kept as long as the place, so that it is not invoiced again.</li>
+    <li><strong>Who sees it:</strong> the people who work there. Health and medicine are seen only by staff who may open dog passports, and only while you share the dog's health with the business. Every time shows under &ldquo;Vem har tittat&rdquo; (who has looked).</li>
+    <li><strong>On the staff's own devices:</strong> if the business has turned on &ldquo;Checka in utan nät&rdquo; (check in without network), the day's list is kept on the staff's tablet, computer or phone, so that they can receive the dogs when the network is gone. It has the dog's name, the owners' first names, times, food and medicine, who may pick up (first name and who they are) and notes about a stay at the boarding kennel. Medicine is there only while you share the dog's health with the business. It never has phone numbers, pictures, surnames or addresses. The whole day's list is read at once, and that shows under &ldquo;Vem har tittat&rdquo;. The list is removed when the day is over and when the person signs out. If the device is switched off then, it is removed the next time Koppel is opened there. Check-ins and check-outs that have not been sent stay for at most 7 days, without names.</li>
+    <li><strong>In the business's own systems:</strong> the business can fetch data about its bookings and customers to its own systems or as files. Those copies are at the business and are not deleted by Koppel.</li>
+    <li><strong>How long:</strong> 12 months after the place or stay has ended. What the staff write about an incident, for example an injury, is kept for 3 years, also if you remove the dog. Invoices are kept.</li>
+  </ul>
+
+  <h2 id="vet">Vet</h2>
+  <ul>
+    <li><strong>What is stored:</strong> the visits you book, messages, what the clinic writes in the records, certificates and receipts. When you book a visit, you share the dog's basic details and vaccinations with the clinic. It sees the rest of the dog passport only if you share it.</li>
+    <li><strong>Medicine plan:</strong> if the clinic uses it, it can write after a visit which medicine the dog should have, how much and when. The dog's owners read the plan and choose themselves whether it goes into the medicine schedule. Family members under 18 do not see it. The clinic sees what you answered, but not which of you did.</li>
+    <li><strong>Whether the doses are given:</strong> the clinic sees that only if you say yes for that medicine. It then sees whether each dose is given or missed, at most 14 days back, but never who gave it and never other medicines. You can take it back at any time. Every time the clinic looks shows under &ldquo;Vem har tittat&rdquo; (who has looked).</li>
+    <li><strong>How long:</strong> as long as the dog is in Koppel. The clinic's records, with the medicine plans, are kept for the clinic for five years from the last entry, also if you remove the dog or the account. They are then no longer linked to you: they have the dog's name, breed, sex, year of birth and part of the chip number.</li>
+  </ul>
+
+  <h2 id="apple-health">Apple Health</h2>
+  <p>If you turn on "Spara promenader i Hälsa" (save walks to Health) in Profil, Koppel saves each walk as a walking workout in the Health app on your iPhone: when it started and ended and how far you walked, and the route if you also turn on "Ta med vägen" (include the route). It is saved only on your phone and in Health. Koppel reads nothing from Health and sends no data from Health anywhere. You can turn it off in Profil or in the Health app at any time.</p>
 
   <h2 id="app-notices">Notifications in the app</h2>
   <p>In the iPhone app you can get notifications about, for example, bookings, walks, daycare and reminders. They only come if you say yes when the phone asks.</p>
@@ -163,7 +247,7 @@ footer{margin-top:3.5rem;padding:1.5rem 0 3rem;border-top:1px solid #DCE3DA;colo
     <li><strong>What:</strong> the phone's address for notifications, when it was stored and when it was last updated. For 30 days we also keep what kind of notification it was and whether it arrived, so that support can help you. The notification's text is not kept there.</li>
     <li><strong>Why and legal basis:</strong> to show the notifications you have asked for. The basis is your consent. You withdraw it by turning notifications off in the phone's settings or under Profile and Notifications.</li>
     <li><strong>Who receives the data:</strong> all notifications to an iPhone go through Apple. Apple gets the phone's address, the notification's text and when it is sent. The text can contain the dog's name and what it is about, and sometimes a place, a company or an amount, but never what a message says. If you show an ongoing walk or daycare day on the lock screen, data such as times, distance and the latest event goes the same way, but never the position. Apple is an American company and may process the data outside the EU.</li>
-    <li><strong>How long:</strong> the phone's address is kept until you sign out in the app, delete your account or Apple tells us that it is no longer valid.</li>
+    <li><strong>How long:</strong> the phone's address is kept until you sign out in the app, delete your account or Apple tells us that it is no longer valid. If you sign out at app.koppel.nu, or in the app from version 1.6, the addresses of all your phones and browsers are removed at once.</li>
   </ul>
 
   <h2 id="browser-notices">Notifications in the browser</h2>
@@ -173,24 +257,132 @@ footer{margin-top:3.5rem;padding:1.5rem 0 3rem;border-top:1px solid #DCE3DA;colo
     <li><strong>Why and legal basis:</strong> to show the notifications you have asked for. The basis is your consent. You withdraw it by turning notifications off under Profile and Notifications.</li>
     <li><strong>Who receives the data:</strong> the notifications go through the company behind the browser: Mozilla (Firefox), Google (Chrome and others), Apple (Safari) or Microsoft (Edge). They are American companies and may process the data outside the EU. The text is encrypted, so they cannot read it. They see the browser's address, when a notification is sent and how large it is.</li>
     <li><strong>How long:</strong> until you turn notifications off, sign out in the browser or delete your account, and at most 180 days after Koppel was last opened in the browser.</li>
+    <li><strong>If you remove a browser, or sign out</strong>, we keep an unreadable checksum of its address for a year, or until you delete the account, so that notifications are not turned on there again by themselves.</li>
+    <li><strong>In Koppel Företag</strong> you who work at a business turn on the business's notifications separately. They show only the business's name and what has come, for example &ldquo;Ny ansökan om plats&rdquo; (new application for a place), never a dog, a person or what someone has written. We store which notifications are on: your own, the business's or both. They stop when you sign out or leave the business.</li>
     <li><strong>Koppel's staff</strong> do not see the data in the administration. You can see which browsers have notifications on under Profile and Notifications, and remove them there.</li>
   </ul>
 
-  <h2 id="family">Family</h2>
-  <p>In Familj a household can share its dogs and walks. A person who joins becomes a co-owner of the family's dogs and sees their passports, walks and walk rota. Only people aged 18 or over make codes and book.</p>
-  <p>The dogs' health and insurance are for the adults only. A member under 18 does not see vaccinations, vet visits, notes, photos or insurance for the family's dogs, only for their own. If the member is alone with the dog, they can still call the dog's clinic from &ldquo;Orolig för hunden?&rdquo;.</p>
-  <p>A person who leaves the family stops being a co-owner of dogs that came only through the family.</p>
-
-  <h2>Apple Health</h2>
-  <p>If you turn on "Spara promenader i Hälsa" (save walks to Health) in Profil, Koppel saves each walk as a walking workout in the Health app on your iPhone: when it started and ended and how far you walked, and the route if you also turn on "Ta med vägen" (include the route). It is saved only on your phone and in Health. Koppel reads nothing from Health and sends no data from Health anywhere. You can turn it off in Profil or in the Health app at any time.</p>
-
-  <h2>Children and young people</h2>
+  <h2 id="young">Children and young people</h2>
   <p>You must be at least 13 to create an account. Walkers aged 15 to 17 need a guardian who approves them. The guardian sees their messages and is told when a walk starts and ends. The first meeting always takes place with the dog's owner present, in daylight.</p>
+  <p>We store only the year of birth. In the year you turn 15 or 18 you therefore count as the younger age until the year is over, unless you state yourself that you have had your birthday. When a walker counts as 18, the guardian can no longer see messages and walks, and the link between you is deleted 12 months later.</p>
+  <p>Phone numbers, email addresses, links and account names are hidden automatically in the chats about walks, meet-ups and walk groups. The filter can miss something. If someone in the chat is under 18, an approved guardian and Koppel's staff are told that something was hidden, but not what it was. Chats with daycares and vets are not filtered.</p>
 
-  <h2>Your rights</h2>
-  <p>You can find out what data we have about you, have it corrected, moved or deleted, and object to the processing. You delete your account yourself in the app under Profile, Delete account. The account and your data are then removed at once, except what the law requires us to keep, such as bookkeeping. If you cannot reach the app, email <a href="mailto:support@koppel.nu">support@koppel.nu</a> and we delete it within 30 days. If you are unhappy with how we handle your data, you can complain to the Swedish Authority for Privacy Protection (IMY), <a href="https://www.imy.se/en/">imy.se</a>.</p>
+  <h2 id="tax-details">Walkers: address and personal identity number for the Swedish Tax Agency</h2>
+  <p>If you are paid for walks in Koppel, the law requires Koppel to tell the Swedish Tax Agency (Skatteverket) what you have earned (DAC7). We therefore need some details before your first payout.</p>
+  <ul>
+    <li><strong>What:</strong> first and last name, address, personal identity number or coordination number, and date of birth. If you have no Swedish number, your foreign tax number and its country are stored. You give your bank account number to Stripe, never to Koppel.</li>
+    <li><strong>Who sees them:</strong> you, your guardian if you are under 18, and Koppel's administrators. An administrator must have signed in within the last 12 hours, and every time is logged. The Swedish Tax Agency gets them once a year.</li>
+    <li><strong>How long:</strong> as long as you have the account. If you delete the account and have earned money through Koppel, they are kept until 31 December seven years after that year. Otherwise they are deleted at once.</li>
+  </ul>
 
-  <h2>Changes</h2>
+  <h2 id="f-tax">F-skatt for walkers</h2>
+  <ul>
+    <li><strong>What:</strong> that you have F-skatt (Swedish business tax approval), whether you are a sole trader or have a company, a company's registration number and when you stated it, and when Koppel's staff checked it in the Swedish Tax Agency's public register and with what result. If you are a sole trader, the registration number is your personal identity number. It is not stored a second time; Koppel uses the number you have already given in the details for the Swedish Tax Agency (DAC7). For each booking a certificate is stored that you are approved for F-skatt, with your name and the dog owner's name in Koppel.</li>
+    <li><strong>Why and legal basis:</strong> to fulfil the agreement with you and Koppel's obligations under the tax laws: only walkers with F-skatt can be paid through Koppel.</li>
+    <li><strong>Who sees it:</strong> you and Koppel's administrators. Your profile, and your own page on the web if you have turned it on, says in which month Koppel checked your F-skatt. The certificate for a booking is included when the dog owner downloads their data. It has your full name, and the registration number if you have a company. Every time an administrator sees your personal identity number, it is logged.</li>
+    <li><strong>How long:</strong> as long as you have the account. A check is valid for one month, so Koppel checks every month and stores every check. The checks and the certificates are kept also when the account has been deleted. The dog owner's receipt says &ldquo;Godkänd för F-skatt&rdquo; (approved for F-skatt) under your name, and the registration number if you have a company.</li>
+    <li><strong>If Koppel allows walkers without F-skatt:</strong> Koppel may later allow payment of up to SEK 9,999 per dog owner and year without F-skatt. If a dog owner has then paid you SEK 1,000 or more in a year, Koppel shows your name and personal identity number to that dog owner after the end of the year, so that they can file the income statement the Swedish Tax Agency requires. Legal basis: legal obligation. Every time it is shown is logged, and you can see it in your data from Koppel.</li>
+  </ul>
+
+  <h2 id="work">If you work at a business in Koppel Företag</h2>
+  <ul>
+    <li><strong>What:</strong> that you are part of the business and which role you have. If the business uses shifts and the time clock, your hours, breaks, changes you ask for, and absence are stored too. Absence can be &ldquo;sjuk&rdquo; (sick).</li>
+    <li><strong>Who sees it:</strong> you and the business's owner and managers. Your colleagues see only who works today, which hours and who is there, never why someone is away.</li>
+    <li><strong>How long:</strong> shifts, absence and hours for 24 months, your role for as long as you are part of the business.</li>
+    <li><strong>If you are a walker with a dog-walking company</strong>, the company's owner and managers see your first name, whether you are 15&ndash;17, since when you have been with them, how many walks you have done this month and which fee Koppel takes. The rest is your choice. If you say yes to it, they also see when you are off or available and your booked walks: the time, the dog's name and picture, the area but never the address, and where you are during the walk. What you have earned and your payouts they see only if you say yes to that too. They always see the price of the company's own recurring walks. You can take both back at any time. If you are under 18, your guardian is told what you have said yes to.</li>
+    <li><strong>If you sign up a business</strong>, we store the contact person's name, email and phone, the address, the registration number, the permit and Koppel's decision. If you are a sole trader, the registration number is your personal identity number. You and Koppel's staff see the contact details. The business's owner and managers and Koppel's staff see the permit. Every time staff open a sign-up or a permit, it is logged.</li>
+    <li><strong>Notifications in the browser:</strong> you turn them on yourself in each browser. The business's owner does not see who has them on. See <a href="#browser-notices">Notifications in the browser</a>.</li>
+  </ul>
+
+  <h2 id="sign-ups">Sign-ups on koppel.nu and invitations</h2>
+  <p>You do not need an account. This applies to the interest list, the queue and founders:</p>
+  <ul>
+    <li><strong>Legal basis:</strong> your consent. You can withdraw it at any time by emailing <a href="mailto:support@koppel.nu">support@koppel.nu</a>, and we delete your data at once.</li>
+    <li><strong>Where:</strong> Raztech Innovations AB stores the data on Koppel's own server in the EU, the same server as for the app.</li>
+    <li><strong>Who sees it:</strong> only Koppel's administrators. Every time someone opens a list, it is logged. We never sell the data or hand it out.</li>
+    <li><strong>The emails:</strong> are sent from support@koppel.nu through Brevo (Brevo SAS, France, with servers in the EU), which is the processor. Nobody sees anyone else's address. The emails have no tracking pixels and no tracked links.</li>
+    <li><strong>Your IP address:</strong> is used briefly to stop repeated sign-ups and is not stored with the sign-up.</li>
+  </ul>
+
+  <h3 id="walker-list">The interest list for walkers</h3>
+  <ul>
+    <li><strong>What:</strong> your first name, your email address, the district you chose and when you gave your consent. Nothing more.</li>
+    <li><strong>Why:</strong> to confirm your sign-up with one email right away, to email you once when you can start walking dogs in Koppel, and to count how many have signed up in each district.</li>
+    <li><strong>How long:</strong> 30 days after we have emailed you, and at most 18 months after you signed up.</li>
+  </ul>
+
+  <h3 id="queue">The launch queue</h3>
+  <ul>
+    <li><strong>What:</strong> your email address, the city, whether you are interested as a dog owner, a walker or a business (if you like to tell us), and when you gave your consent. Nothing more.</li>
+    <li><strong>Why:</strong> to confirm that you are in the queue with one email right away, to email you when Koppel opens in your city, and to count how many are in the queue in each city.</li>
+    <li><strong>How long:</strong> 30 days after we have emailed you, and at most 18 months after you joined the queue.</li>
+  </ul>
+
+  <h3 id="founders">Founders in Koppel</h3>
+  <ul>
+    <li><strong>What:</strong> the business's name and type, your first name, your email address, the town or area, when you gave your consent, and a phone number and a message if you write them.</li>
+    <li><strong>Why:</strong> to get in touch with you about becoming a founding partner in Koppel Företag, and to confirm right away with one email that links to the business sign-up.</li>
+    <li><strong>Who sees it:</strong> also Koppel's support, who get the details in an email to support@koppel.nu.</li>
+    <li><strong>How long:</strong> 12 months after we have contacted you, and at most 18 months after you sent the form.</li>
+  </ul>
+
+  <h3 id="invitations">Invitations from Koppel</h3>
+  <p>Koppel may invite you by email, for example if you asked for an invitation or know Koppel.</p>
+  <ul>
+    <li><strong>What:</strong> your email address, your name if we were given it, who at Koppel created the invitation and when, and whether the email was sent.</li>
+    <li><strong>Why:</strong> to send the invitation, and to open your account at once if you sign in with the same email address.</li>
+    <li><strong>Legal basis:</strong> legitimate interest, and only when the person at Koppel has confirmed that you asked for an invitation or know Koppel. Who confirmed it and when is stored.</li>
+    <li><strong>How long:</strong> the email address and name are deleted 30 days after the invitation has expired or been used.</li>
+    <li><strong>The email:</strong> is sent in the same way as above. Every email has a link to unsubscribe. We then never email you again. To remember that, we store only an unreadable checksum of the address, not the address itself.</li>
+  </ul>
+
+  <h2 id="staff">Koppel's staff</h2>
+  <p>Koppel's staff can see accounts, bookings, payments and which dogs there are, to be able to help you and find faults. The dog's health and chip number are not in those lists. When something has been reported, staff see what belongs to the case, for example the chat.</p>
+  <p>If someone on the staff opens a person, a walk, a dog or a case, it is logged for 12 months. A person who leaves loses their access at once, and invitations that give access to other people's data then stop working.</p>
+
+  <h2 id="where">Where the data is</h2>
+  <p>The data is stored on a server in the EU at one.com. We never sell your data, and reviews or search order cannot be bought. The statistics on how the app is used are sent only if you have said yes, and do not contain who you are.</p>
+  <p>We also count how many people keep using Koppel, how many lost dogs come home, and the breeds, ages and sizes of the dogs. We only see numbers, never who. Breeds, ages and sizes are shown only when at least ten different owners are behind the number.</p>
+  <p>These services outside the EU server receive data, each for one purpose only. If you turn on notifications, see also <a href="#app-notices">Notifications in the app</a> and <a href="#browser-notices">Notifications in the browser</a>.</p>
+  <ul>
+    <li><strong>Card payments: Stripe</strong> (Stripe Payments Europe, Ltd., Ireland). When you pay for a walk, Koppel sends the amount and the payment lines to Stripe, for example "Promenad med Molly, Sara" (walk with Molly, Sara) and "Koppels bokningsavgift" (Koppel's booking fee). So the lines contain the dog's and the walker's first names in Koppel, and they show on the payment page and in Stripe's receipt. If you are paid as a walker, Koppel opens an account for payouts at Stripe. Koppel then sends your email address and your account id, and you give the rest directly to Stripe. You type your card details directly at Stripe; Koppel never sees them. For the data the payment itself needs, such as the card and fraud checks, Stripe is an independent controller under its own privacy policy. Stripe may transfer data to the USA under the EU standard contractual clauses.</li>
+    <li><strong>Maps: OpenFreeMap</strong> (through Cloudflare, USA). The maps in the iPhone app, and some of the maps at app.koppel.nu, come from OpenFreeMap. OpenFreeMap and Cloudflare then see your IP address and which part of the map you are looking at. The route, the dog and your area are drawn on your own phone or computer and are not sent there.</li>
+    <li><strong>Maps on the web and address suggestions: Mapbox</strong> (Mapbox, Inc., USA), a processor. At app.koppel.nu the other maps come as images from Mapbox. Mapbox then sees your IP address and what the image should show, for example the line of a walk, meeting places, your approximate area or the place where someone has found your dog. No names are sent. When a business types its invoice address in Koppel Företag, Koppel's server sends the typed text to Mapbox to get address suggestions; Mapbox does not see the person's IP address then. The transfer to the USA uses the EU standard contractual clauses in Mapbox's data processing terms.</li>
+    <li><strong>Searching for a place on the phone:</strong> when you search for an address or a place in the app, the phone's own map service answers, on iPhone Apple's. It gets what you type, or the place when the app needs a name for it. If you open a place in another map, for example Apple Maps, Google Maps or OpenStreetMap, that service gets the place.</li>
+    <li><strong>Weather: SMHI</strong> (the Swedish weather service). When the app shows the weather, your phone or browser asks SMHI directly. SMHI sees your IP address and the place rounded to about one kilometre. The rain radar is the same image for everyone and says nothing about where you are.</li>
+    <li><strong>Statistics and error reports: PostHog</strong> (with servers in the EU). We ask first, and nothing is sent from your phone or browser unless you say yes. We then send which parts of Koppel are used and when something goes wrong: no names, no location and nothing you write. PostHog gets your IP address when the data is sent, but we ask them not to work out where you are. You can change your mind under Profile and Privacy and data, or at the bottom of the page in Koppel Företag. When something goes wrong on Koppel's own server, an error report is sent without saying who it was about.</li>
+    <li><strong>Speaking a note (&ldquo;Prata in&rdquo;):</strong> when you speak a note in the iPhone app, the sound becomes text on the phone. The sound is not stored and does not leave the phone. In a browser it is the browser's own service that listens, and the sound can then be sent to the company behind the browser. Koppel gets only the text.</li>
+    <li><strong>Email: Brevo</strong> (Brevo SAS, France, with servers in the EU), a processor. When Koppel emails you, for example an invoice from your daycare, Brevo gets your email address and the email's text.</li>
+    <li><strong>The website koppel.nu: GitHub</strong> (USA). The pages at koppel.nu, such as this one, come from GitHub, which then sees your IP address. The app, app.koppel.nu and what you store in Koppel are not there.</li>
+    <li><strong>VAT number check: the European Commission's VAT register VIES.</strong> When a business types its VAT number in Koppel Företag, Koppel's server sends the number to VIES to see that it exists. The answer (name and address in the register) is shown only to the business and is not stored.</li>
+    <li><strong>The Swedish Tax Agency</strong> gets details once a year about walkers who have been paid. <a href="#tax-details">Read more</a></li>
+  </ul>
+
+  <h2 id="backups">Backups</h2>
+  <p>Every night an encrypted copy is made of Koppel's database and files, so that nothing is lost if the server breaks. The copy is normally kept for 14 days on the server and for 60 days on a computer of Koppel's own. What you delete therefore disappears from Koppel at once, but stays in the encrypted copies until they have been removed.</p>
+  <p>If we have to use a copy, we delete again the accounts that have been deleted since it was made. To be able to do that we keep a list with the account's id and the time it was deleted, nothing else, for 90 days. The list covers accounts. Something else that you have removed, for example a dog, can come back if the copy is older than that, and then needs to be removed again.</p>
+
+  <h2 id="removing">When you remove the dog or the account</h2>
+  <p>You can remove a dog at app.koppel.nu, and in the app from version 1.6. The dog's main owner does it. If someone outside the family also owns the dog, you first need to agree on who will have it. If something is under way, for example a booked walk, a place at a daycare or a case, Koppel says what needs to be ended first. If the dog has been at a daycare or boarding kennel that has not made an invoice in Koppel, you may have to wait for up to 30 days.</p>
+  <ul>
+    <li><strong>Removed with the dog:</strong> the dog passport with health, certificates and insurance, your own walks with the dog, routes and photos from booked walks, the rota, the meals and the medicine, messages with daycares and vets, what you have shared and the tag's number.</li>
+    <li><strong>Kept:</strong> booked and paid walks with receipts, ratings and chats. The booking no longer shows the dog's name, but what you have written in the chat is kept. The dog's name is also kept on Koppel's invoices and statements to the walker. Invoices from daycares and boarding kennels, and what they have written about an incident. The clinic's records for five years. Cases about a walk, with the dog's name.</li>
+  </ul>
+  <p>If you delete your account, your profile, your area, your settings, what you have written in chats and dogs that only you own are removed at once. A dog with several owners stays with the other owner. This is kept:</p>
+  <ul>
+    <li>Bookings, payments and receipts, for as long as the Swedish Bookkeeping Act requires. The name is removed from your profile, but the receipts keep the dog owner's and the walker's names in Koppel. The dog owner's name is also kept in the certificate of the walker's F-skatt.</li>
+    <li>If you have earned money as a walker: Koppel's invoices and statements for its fee, and the certificates and checks of your <a href="#f-tax">F-skatt</a>, with your name. An invoice also has the address and VAT number. <a href="#tax-details">The details for the Swedish Tax Agency</a>, and what is needed for money on its way to reach you.</li>
+    <li>The stars you have given, without your name and your text.</li>
+    <li>Invoices from a daycare or boarding kennel, with your first name, what they have written about an incident, and the clinic's records for five years.</li>
+    <li>If a dog with several owners has a booked stay at a boarding kennel or a booked trial day, your notes, the answers for the trial day and your emergency contact are kept there, for at most 12 months after the stay or the place has ended.</li>
+    <li>Reports and cases.</li>
+    <li>The encrypted <a href="#backups">backups</a>, until they are removed.</li>
+  </ul>
+
+  <h2 id="rights">Your rights</h2>
+  <p>You can find out what data we have about you, have it corrected, moved or deleted, and object to the processing. You delete your account yourself in the app under Profile, Privacy and data, Account and your data. The account and your data are then removed at once, except what is listed under <a href="#removing">When you remove the dog or the account</a>. You get a copy of your data in the same place. If you cannot reach the app, email <a href="mailto:support@koppel.nu">support@koppel.nu</a> and we delete it within 30 days. If you are unhappy with how we handle your data, you can complain to the Swedish Authority for Privacy Protection (IMY), <a href="https://www.imy.se/en/">imy.se</a>.</p>
+
+  <h2 id="changes">Changes</h2>
   <p>If we change how we handle data, we update this page and the date at the top, and tell you in the app if the change affects you.</p>
 </main>
 <footer>
