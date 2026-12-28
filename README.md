@@ -162,6 +162,11 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
   `hundvakt/`, `hundpromenad/`, `hunddagis/`, `hundapp/`, `bli-hundvakt/`. Which search terms each page answers
   is in `docs/seo-2026-12.md`. Facts only from the site and the app's docs; no ratings in structured data.
 - Area pages: `hundvakt/<area>/`, 13 parts of Stockholm and Sollentuna. Every fact has its source on the page and the date it was checked.
+- Guides: `guider/` (index) and `guider/<guide>/`: what a hundvakt costs, how long a dog can be alone, and what to do when
+  a dog has run away. Same styles as the topic pages, with Article, FAQPage and BreadcrumbList in JSON-LD; the author is
+  Koppel, never a person. Each guide lists its sources and says "Senast läst igenom" with a date. When you check a guide
+  again, change that date (twice on the page), `dateModified` and the page's `lastmod` in the sitemap. The price lists in
+  `vad-kostar-en-hundvakt/` and the phone numbers in `hunden-har-sprungit-bort/` go out of date first.
 - `robots.txt` and `sitemap.xml`: add a new public page to the sitemap (and its `lastmod`).
 - Structured data: the home pages carry static JSON-LD (Organization, WebSite, MobileApplication, FAQPage). The
   FAQPage repeats Frågor och svar word for word, so change both together. Each topic page has its own FAQPage
