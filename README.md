@@ -161,7 +161,9 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
 - Topic pages in Swedish, one folder each, sharing `assets/landing.css` and the home page's header and footer:
   `hundvakt/`, `hundpromenad/`, `hunddagis/`, `hundapp/`, `bli-hundvakt/`. Which search terms each page answers
   is in `docs/seo-2026-12.md`. Facts only from the site and the app's docs; no ratings in structured data.
-- Area pages: `hundvakt/<area>/`, 13 parts of Stockholm and Sollentuna. Every fact has its source on the page and the date it was checked.
+- Area pages: `hundvakt/<area>/`, 13 parts of Stockholm and nine municipalities around it (Danderyd, Huddinge, Järfälla, Lidingö,
+  Nacka, Sollentuna, Solna, Sundbyberg, Täby). Every fact has its source on the page and the date it was checked. No two pages
+  share the same sentences about searching in the app: Google counts near-identical pages as spam.
 - Guides: `guider/` (index) and `guider/<guide>/`: what a hundvakt costs, how long a dog can be alone, and what to do when
   a dog has run away. Same styles as the topic pages, with Article, FAQPage and BreadcrumbList in JSON-LD; the author is
   Koppel, never a person. Each guide lists its sources and says "Senast läst igenom" with a date. When you check a guide
