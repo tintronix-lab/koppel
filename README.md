@@ -161,7 +161,9 @@ Frågor, support och företag som vill vara med från början: [support@koppel.n
 - Topic pages in Swedish, one folder each, sharing `assets/landing.css` and the home page's header and footer:
   `hundvakt/`, `hundpromenad/`, `hunddagis/`, `hundapp/`, `bli-hundvakt/`. Which search terms each page answers
   is in `docs/seo-2026-12.md`. Facts only from the site and the app's docs; no ratings in structured data.
-- Area pages: `hundvakt/<area>/`, 13 parts of Stockholm and Sollentuna. Every fact has its source on the page and the date it was checked.
+- Area pages: `hundvakt/<area>/`, 13 parts of Stockholm and nine municipalities around it (Danderyd, Huddinge, Järfälla, Lidingö,
+  Nacka, Sollentuna, Solna, Sundbyberg, Täby). Every fact has its source on the page and the date it was checked. No two pages
+  share the same sentences about searching in the app: Google counts near-identical pages as spam.
 - `robots.txt` and `sitemap.xml`: add a new public page to the sitemap (and its `lastmod`).
 - Structured data: the home pages carry static JSON-LD (Organization, WebSite, MobileApplication, FAQPage). The
   FAQPage repeats Frågor och svar word for word, so change both together. Each topic page has its own FAQPage
