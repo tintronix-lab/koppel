@@ -65,6 +65,10 @@ a{color:var(--green)}a:hover{color:var(--green-d)}
 .shot figcaption{font-size:15px;line-height:1.45;color:var(--muted);text-align:center}
 @media (max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:28px}.shot img{width:230px}}
 
+.shotrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:28px}
+.shotrow .shot img{width:230px}
+@media (max-width:860px){.shotrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.shotrow .shot img{border-width:6px;border-radius:26px}}
+
 /* Sections and text */
 .sec{padding-top:72px}
 @media (max-width:600px){.sec{padding-top:56px}}
